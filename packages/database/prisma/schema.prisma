@@ -32,6 +32,7 @@ model Environment {
 
   variables   EnvironmentVariable[]
   credentials EnvironmentCredential[]
+  testRuns    TestRun[]
 
   @@index([name])
 }
@@ -75,6 +76,7 @@ model TestSuite {
   emailRecipients    String      @default("")
   status             String      @default("Passed")
   testCases          TestCase[]
+  testRuns           TestRun[]
   createdAt          DateTime    @default(now())
   updatedAt          DateTime    @updatedAt
 
@@ -113,18 +115,29 @@ model TestCase {
 }
 
 model TestRun {
-  id         String          @id
-  projectId  String
-  status     String          @default("queued")
-  jobPayload String
-  error      String?
-  queuedAt   DateTime        @default(now())
-  startedAt  DateTime?
-  finishedAt DateTime?
-  results    TestRunResult[]
+  id            String          @id
+  projectId     String
+  name          String          @default("")
+  suiteId       String?
+  suite         TestSuite?      @relation(fields: [suiteId], references: [id], onDelete: SetNull)
+  environmentId String?
+  environment   Environment?    @relation(fields: [environmentId], references: [id], onDelete: SetNull)
+  trigger       String          @default("Manual")
+  triggeredBy   String          @default("")
+  browsers      String[]
+  type          String          @default("Mixed")
+  status        String          @default("queued")
+  jobPayload    String
+  error         String?
+  queuedAt      DateTime        @default(now())
+  startedAt     DateTime?
+  finishedAt    DateTime?
+  results       TestRunResult[]
 
   @@index([projectId, status])
   @@index([status])
+  @@index([suiteId])
+  @@index([environmentId])
 }
 
 model TestRunResult {
