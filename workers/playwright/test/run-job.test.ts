@@ -118,6 +118,42 @@ describe('runJob', () => {
   );
 
   test.skipIf(!browserReady)(
+    'memblokir navigasi UI ke host di luar allowlist environment',
+    async () => {
+      const server = startServer();
+      const root = await mkdtemp(join(tmpdir(), 'worker-blocked-'));
+      try {
+        const result = await runJob(
+          {
+            schemaVersion: 1,
+            runId: 'run-blocked',
+            projectId: 'project-001',
+            testCaseIds: ['tc-blocked'],
+            environment: { name: 'Local' },
+            baseUrl: `http://127.0.0.1:${server.port}`,
+            timeoutMs: 10_000,
+            tests: [
+              {
+                testCaseId: 'tc-blocked',
+                name: 'Navigasi terlarang',
+                steps: [{ action: 'navigate', url: 'http://10.0.0.1' }],
+              },
+            ],
+          },
+          { config: testConfig(root), logger },
+        );
+
+        expect(result.status).toBe('failed');
+        expect(result.tests[0]?.error).toContain('diblokir');
+      } finally {
+        server.stop(true);
+        await rm(root, { recursive: true, force: true });
+      }
+    },
+    30_000,
+  );
+
+  test.skipIf(!browserReady)(
     'menandai test gagal saat timeout dan tetap membersihkan workspace',
     async () => {
       const server = startServer();

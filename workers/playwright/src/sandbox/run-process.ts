@@ -1,7 +1,10 @@
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 
 const PRLIMIT_BINARY = '/usr/bin/prlimit';
+const BWRAP_BINARY = '/usr/bin/bwrap';
+
+let bubblewrapUsable: boolean | null = null;
 
 export interface SandboxLimits {
   timeoutMs: number;
@@ -19,6 +22,7 @@ export const DEFAULT_SANDBOX_LIMITS: SandboxLimits = {
 
 export interface SandboxOptions {
   cwd: string;
+  isolateFilesystem?: boolean;
   env: Record<string, string | undefined>;
   envAllowlist: string[];
   limits?: Partial<SandboxLimits>;
@@ -53,6 +57,41 @@ export function buildSandboxEnv(
   return env;
 }
 
+export function canIsolateFilesystem(): boolean {
+  if (bubblewrapUsable !== null) {
+    return bubblewrapUsable;
+  }
+  if (!existsSync(BWRAP_BINARY)) {
+    bubblewrapUsable = false;
+    return bubblewrapUsable;
+  }
+  const probe = spawnSync(
+    BWRAP_BINARY,
+    ['--ro-bind', '/', '/', '--dev', '/dev', '--unshare-pid', '--', 'true'],
+    { stdio: 'ignore', timeout: 5_000 },
+  );
+  bubblewrapUsable = probe.status === 0;
+  return bubblewrapUsable;
+}
+
+export function buildBubblewrapCommand(command: string[], cwd: string): string[] {
+  return [
+    BWRAP_BINARY,
+    '--ro-bind', '/', '/',
+    '--dev', '/dev',
+    '--proc', '/proc',
+    '--tmpfs', '/tmp',
+    '--bind', cwd, cwd,
+    '--unshare-pid',
+    '--unshare-ipc',
+    '--unshare-uts',
+    '--die-with-parent',
+    '--chdir', cwd,
+    '--',
+    ...command,
+  ];
+}
+
 export function buildSandboxCommand(command: string[], limits: SandboxLimits): string[] {
   if (!existsSync(PRLIMIT_BINARY)) {
     return command;
@@ -85,7 +124,12 @@ export async function runSandboxed(
   const limits = resolveLimits(options.limits);
   const startedAt = Date.now();
   const env = buildSandboxEnv(options.env, options.envAllowlist);
-  const [binary, ...args] = buildSandboxCommand(command, limits);
+  const limitedCommand = buildSandboxCommand(command, limits);
+  const isolated =
+    options.isolateFilesystem !== false && canIsolateFilesystem();
+  const [binary, ...args] = isolated
+    ? buildBubblewrapCommand(limitedCommand, options.cwd)
+    : limitedCommand;
 
   let stdout = '';
   let stderr = '';

@@ -1,5 +1,6 @@
 import type { Page } from 'playwright';
 import type { TestCaseDefinition, TestStep } from '@qa/shared';
+import { resolveAndAssertTarget } from '../sandbox/network-guard';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
@@ -17,6 +18,9 @@ async function executeStep(
       if (target.protocol !== 'http:' && target.protocol !== 'https:') {
         throw new Error('URL tujuan harus http atau https');
       }
+      await resolveAndAssertTarget(target.toString(), {
+        allowedHosts: [new URL(baseUrl).hostname],
+      });
       await page.goto(target.toString(), {
         waitUntil: 'domcontentloaded',
         timeout: timeoutMs,

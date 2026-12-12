@@ -19,6 +19,9 @@ COPY workers/playwright workers/playwright
 RUN DATABASE_URL=postgresql://postgres:postgres@localhost:5432/qa_automation bun run --filter @qa/database db:generate
 RUN cd workers/playwright && bunx playwright install --with-deps chromium
 
+RUN apt-get update && apt-get install -y --no-install-recommends bubblewrap \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN chown -R bun:bun /app /ms-playwright
 USER bun
 

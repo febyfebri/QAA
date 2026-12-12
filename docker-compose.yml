@@ -48,6 +48,16 @@ services:
     image: qa-playwright-worker:test
     container_name: qaa-worker
     restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 512
+    mem_limit: 2g
+    cpus: 2.0
     depends_on:
       postgres:
         condition: service_healthy
@@ -56,6 +66,7 @@ services:
       minio:
         condition: service_started
     environment:
+      HOME: /tmp
       REDIS_URL: redis://redis:6379
       QUEUE_NAME: playwright-runs
       DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-qa_automation}?schema=public

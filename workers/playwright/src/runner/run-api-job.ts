@@ -1,6 +1,6 @@
 import type { ApiRunJob, ApiStepDefinition, TestResult } from '@qa/shared';
 import type { Logger } from '../lib/logger';
-import { assertAllowedTarget } from '../sandbox/network-guard';
+import { resolveAndAssertTarget } from '../sandbox/network-guard';
 
 export interface ApiRunDeps {
   logger: Logger;
@@ -50,7 +50,7 @@ async function guardedFetch(
   let body = init.body;
 
   for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
-    assertAllowedTarget(url.toString(), { allowedHosts });
+    await resolveAndAssertTarget(url.toString(), { allowedHosts });
     const response = await fetch(url, { ...init, method, body, redirect: 'manual' });
     if (!REDIRECT_STATUSES.has(response.status)) {
       return response;

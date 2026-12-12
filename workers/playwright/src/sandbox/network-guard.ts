@@ -1,3 +1,6 @@
+import { lookup } from 'node:dns/promises';
+import { isIP } from 'node:net';
+
 const METADATA_HOSTS = new Set([
   'metadata',
   'metadata.google.internal',
@@ -78,4 +81,48 @@ export function assertAllowedTarget(rawUrl: string, options: TargetGuardOptions)
     throw new Error(`Host ${host} diblokir oleh sandbox (alamat privat/lokal)`);
   }
   throw new Error(`Host ${host} tidak ada di allowlist environment`);
+}
+
+export type HostResolver = (host: string) => Promise<string[]>;
+
+const defaultResolver: HostResolver = async (host) => {
+  const addresses = await lookup(host, { all: true, verbatim: true });
+  return addresses.map((entry) => entry.address);
+};
+
+export interface ResolvedTargetOptions extends TargetGuardOptions {
+  allowPrivateHosts?: boolean;
+  resolver?: HostResolver;
+}
+
+export async function resolveAndAssertTarget(
+  rawUrl: string,
+  options: ResolvedTargetOptions,
+): Promise<URL> {
+  const url = assertAllowedTarget(rawUrl, options);
+  if (options.allowPrivateHosts === true) {
+    return url;
+  }
+
+  const host = url.hostname.toLowerCase();
+  if (host === 'localhost' || isIP(host) !== 0) {
+    return url;
+  }
+
+  const resolver = options.resolver ?? defaultResolver;
+  let addresses: string[];
+  try {
+    addresses = await resolver(host);
+  } catch {
+    throw new Error(`DNS lookup gagal untuk ${host}`);
+  }
+  if (addresses.length === 0) {
+    throw new Error(`DNS lookup tidak menghasilkan alamat untuk ${host}`);
+  }
+  for (const address of addresses) {
+    if (isBlockedHost(address)) {
+      throw new Error(`Host ${host} resolve ke alamat yang diblokir (${address})`);
+    }
+  }
+  return url;
 }

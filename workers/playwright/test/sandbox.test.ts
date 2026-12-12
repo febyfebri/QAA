@@ -1,6 +1,9 @@
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
-import { assertAllowedTarget, isBlockedHost } from '../src/sandbox/network-guard';
-import { buildSandboxEnv, runSandboxed } from '../src/sandbox/run-process';
+import { assertAllowedTarget, isBlockedHost, resolveAndAssertTarget } from '../src/sandbox/network-guard';
+import { buildSandboxEnv, canIsolateFilesystem, runSandboxed } from '../src/sandbox/run-process';
 import { resolveWorkspacePath } from '../src/sandbox/workspace-path';
 
 describe('resolveWorkspacePath', () => {
@@ -36,6 +39,51 @@ describe('network-guard', () => {
     expect(() => assertAllowedTarget('https://evil.example.com', { allowedHosts: ['api.example.com'] })).toThrow('allowlist');
     expect(() => assertAllowedTarget('http://169.254.169.254/latest/meta-data', { allowedHosts: ['api.example.com'] })).toThrow('diblokir');
     expect(() => assertAllowedTarget('http://localhost:3000', { allowedHosts: ['api.example.com'] })).toThrow('diblokir');
+  });
+
+  test('memblokir host yang resolve ke alamat privat (anti-rebinding)', async () => {
+    await expect(
+      resolveAndAssertTarget('https://api.example.com', {
+        allowedHosts: ['api.example.com'],
+        resolver: async () => ['169.254.169.254'],
+      }),
+    ).rejects.toThrow('diblokir');
+
+    await expect(
+      resolveAndAssertTarget('https://api.example.com', {
+        allowedHosts: ['api.example.com'],
+        resolver: async () => ['10.0.0.5'],
+      }),
+    ).rejects.toThrow('diblokir');
+
+    await expect(
+      resolveAndAssertTarget('https://api.example.com', {
+        allowedHosts: ['api.example.com'],
+        resolver: async () => ['93.184.216.34'],
+      }),
+    ).resolves.toBeInstanceOf(URL);
+  });
+
+  test('allowPrivateHosts melewati pemeriksaan hasil DNS', async () => {
+    await expect(
+      resolveAndAssertTarget('https://api.example.com', {
+        allowedHosts: ['api.example.com'],
+        allowPrivateHosts: true,
+        resolver: async () => ['10.0.0.5'],
+      }),
+    ).resolves.toBeInstanceOf(URL);
+  });
+
+  test('localhost dan IP literal tidak melakukan DNS lookup', async () => {
+    const resolver = async (): Promise<string[]> => {
+      throw new Error('tidak boleh dipanggil');
+    };
+    await expect(
+      resolveAndAssertTarget('http://127.0.0.1:3000', { allowedHosts: ['127.0.0.1'], resolver }),
+    ).resolves.toBeInstanceOf(URL);
+    await expect(
+      resolveAndAssertTarget('http://localhost:3000', { allowedHosts: ['localhost'], resolver }),
+    ).resolves.toBeInstanceOf(URL);
   });
 
   test('menolak kredensial dan protokol selain http(s)', () => {
@@ -74,6 +122,24 @@ describe('runSandboxed', () => {
     );
     expect(result.timedOut).toBe(true);
     expect(result.durationMs).toBeLessThan(5_000);
+  });
+
+  test.skipIf(!canIsolateFilesystem())('membatasi penulisan file hanya di workspace', async () => {
+    const dir = await mkdtemp(join(tmpdir(), 'sandbox-ws-'));
+    try {
+      const result = await runSandboxed(
+        [
+          process.execPath,
+          '-e',
+          "await Bun.write('inside.txt', 'ok'); try { await Bun.write('/etc/qa-sandbox-escape.txt', 'x'); console.log('outside-ok'); } catch { console.log('outside-blocked'); }",
+        ],
+        { cwd: dir, env: process.env, envAllowlist: [], limits },
+      );
+      expect(result.stdout).toContain('outside-blocked');
+      expect(await readFile(join(dir, 'inside.txt'), 'utf8')).toBe('ok');
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
   });
 
   test('membatasi ukuran output', async () => {
