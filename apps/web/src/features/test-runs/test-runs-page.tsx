@@ -14,14 +14,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { CreateRunDialog, type RunMode } from './components/create-run-dialog';
-import { testRuns, type TestRunItem } from './test-runs-data';
-
-const summaryCards = [
-  { label: 'Running now', value: 2, Icon: Loader2, iconClass: 'bg-primary/10 text-primary', valueClass: 'text-primary', spin: true },
-  { label: 'Queued', value: 3, Icon: Hourglass, iconClass: 'bg-muted text-muted-foreground', valueClass: '' },
-  { label: 'Passed today', value: 42, Icon: CheckCircle2, iconClass: 'bg-success/15 text-success', valueClass: 'text-success' },
-  { label: 'Failed today', value: 5, Icon: XCircle, iconClass: 'bg-destructive/15 text-destructive', valueClass: 'text-destructive' },
-];
+import { toRunItem, type TestRunItem } from './test-runs-data';
+import { useCancelTestRun, useCreateTestRun, useDeleteTestRun, useTestRuns } from './test-runs-api';
+import { useTestCases } from '../test-cases/test-cases-api';
+import { useEnvironments } from '../environments/environments-api';
+import { useTestSuites } from '../test-suites/test-suites-api';
 
 const typeBadgeClass: Record<TestRunItem['type'], string> = {
   Mixed: 'bg-secondary text-secondary-foreground',
@@ -29,7 +26,7 @@ const typeBadgeClass: Record<TestRunItem['type'], string> = {
   API: 'bg-success/15 text-success',
 };
 
-const envBadgeClass: Record<TestRunItem['environment'], string> = {
+const envBadgeClass: Record<string, string> = {
   Staging: 'bg-warning/15 text-warning',
   Production: 'bg-success/15 text-success',
   Development: 'bg-primary/10 text-primary',
@@ -38,7 +35,14 @@ const envBadgeClass: Record<TestRunItem['environment'], string> = {
 
 export function TestRunsPage() {
   const navigate = useNavigate();
-  const [runs, setRuns] = useState<TestRunItem[]>(testRuns);
+  const runsQuery = useTestRuns();
+  const testCasesQuery = useTestCases();
+  const environmentsQuery = useEnvironments();
+  const testSuitesQuery = useTestSuites();
+  const createRun = useCreateTestRun();
+  const cancelRun = useCancelTestRun();
+  const deleteRun = useDeleteTestRun();
+  const runs: TestRunItem[] = (runsQuery.data ?? []).map(toRunItem);
   const [createOpen, setCreateOpen] = useState(false);
   const [runMode, setRunMode] = useState<RunMode>('suite');
   const [query, setQuery] = useState('');
@@ -50,7 +54,33 @@ export function TestRunsPage() {
   const [browser, setBrowser] = useState('all');
   const [trigger, setTrigger] = useState('all');
   const [dateRange, setDateRange] = useState('24h');
-  const [selected, setSelected] = useState<Set<string>>(() => new Set(['#R-2047', '#R-2046']));
+  const [selected, setSelected] = useState<Set<string>>(() => new Set());
+
+  const summaryCards = [
+    { label: 'Running now', value: runs.filter((run) => run.status === 'Running').length, Icon: Loader2, iconClass: 'bg-primary/10 text-primary', valueClass: 'text-primary', spin: true },
+    { label: 'Queued', value: runs.filter((run) => run.status === 'Queued').length, Icon: Hourglass, iconClass: 'bg-muted text-muted-foreground', valueClass: '', spin: false },
+    { label: 'Passed runs', value: runs.filter((run) => run.status === 'Passed').length, Icon: CheckCircle2, iconClass: 'bg-success/15 text-success', valueClass: 'text-success', spin: false },
+    { label: 'Failed runs', value: runs.filter((run) => run.status === 'Failed' || run.status === 'Partially failed').length, Icon: XCircle, iconClass: 'bg-destructive/15 text-destructive', valueClass: 'text-destructive', spin: false },
+  ];
+
+  const suiteNames = new Map((testSuitesQuery.data ?? []).map((testSuite) => [testSuite.id, testSuite.name]));
+  const scopeCases = (testCasesQuery.data ?? []).map((testCase) => ({
+    id: testCase.id,
+    name: testCase.name,
+    kind: testCase.type === 'API' ? ('API' as const) : ('UI' as const),
+    suite: testCase.suiteId ? (suiteNames.get(testCase.suiteId) ?? testCase.suiteId) : 'Unassigned',
+  }));
+  const scopeEnvironments = (environmentsQuery.data ?? []).map((environment) => {
+    const baseUrlVariable = environment.variables.find(
+      (variable) => variable.key.toLowerCase() === 'baseurl' && variable.value.trim().length > 0,
+    );
+    return {
+      id: environment.id,
+      name: environment.name,
+      url: baseUrlVariable?.value ?? environment.url,
+      hasBaseUrl: Boolean(baseUrlVariable),
+    };
+  });
 
   const openCreateRun = (mode: RunMode) => { setRunMode(mode); setCreateOpen(true); };
 
@@ -93,7 +123,7 @@ export function TestRunsPage() {
     setDateRange('24h');
   };
 
-  const openRun = (id: string) => navigate(`/test-runs/${id.replace('#', '')}`);
+  const openRun = (apiId: string) => navigate(`/test-runs/${apiId}`);
 
   return (
     <AppShell pageTitle="Test Runs">
@@ -102,7 +132,7 @@ export function TestRunsPage() {
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <h1 className="text-xl font-semibold tracking-tight">Test Runs</h1>
-            <Badge variant="secondary" className="font-mono">148</Badge>
+            <Badge variant="secondary" className="font-mono">{runs.length}</Badge>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -167,11 +197,8 @@ export function TestRunsPage() {
             ['Failed', 'Failed'], ['Partially failed', 'Partially failed'], ['Cancelled', 'Cancelled'],
           ]} />
           <FilterSelect label="Type" value={type} onChange={setType} options={[['all', 'All'], ['UI', 'UI'], ['API', 'API'], ['Mixed', 'Mixed']]} />
-          <FilterSelect label="Env" value={env} onChange={setEnv} options={[['all', 'All'], ['Staging', 'Staging'], ['Production', 'Production'], ['Development', 'Development'], ['Local', 'Local']]} />
-          <FilterSelect label="Suite" value={suite} onChange={setSuite} options={[
-            ['all', 'All'], ['Core E-Commerce', 'Core E-Commerce'], ['Auth & Onboarding', 'Auth & Onboarding'],
-            ['API Contracts', 'API Contracts'], ['Visual Regression', 'Visual Regression'],
-          ]} />
+          <FilterSelect label="Env" value={env} onChange={setEnv} options={[['all', 'All'], ...[...new Set(runs.map((run) => run.environment))].map((name): [string, string] => [name, name])]} />
+          <FilterSelect label="Suite" value={suite} onChange={setSuite} options={[['all', 'All'], ...[...new Set(runs.map((run) => run.suite))].map((name): [string, string] => [name, name])]} />
           <FilterSelect label="Browser" value={browser} onChange={setBrowser} options={[['all', 'All'], ['Chromium', 'Chromium'], ['Firefox', 'Firefox'], ['WebKit', 'WebKit']]} />
           <FilterSelect label="Trigger" value={trigger} onChange={setTrigger} options={[['all', 'All'], ['Manual', 'Manual'], ['Schedule', 'Schedule'], ['CI/CD', 'CI/CD'], ['API', 'API']]} />
           <label className="inline-flex h-7 items-center gap-1 rounded border border-border bg-muted/40 px-2">
@@ -195,7 +222,7 @@ export function TestRunsPage() {
               <span className="text-xs font-medium">{selected.size} selected</span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <Button size="sm" variant="outline" className="h-7 border-primary/40 text-xs text-primary" onClick={() => openRun('#R-2047')}>
+              <Button size="sm" variant="outline" className="h-7 border-primary/40 text-xs text-primary" onClick={() => { const first = runs.find((run) => selected.has(run.id)); if (first) openRun(first.apiId); }}>
                 <GitCompareArrows className="size-3.5" />
                 Compare runs ({selected.size})
               </Button>
@@ -203,7 +230,16 @@ export function TestRunsPage() {
                 <Download className="size-3.5" />
                 Export
               </Button>
-              <Button size="sm" variant="destructive" className="h-7 text-xs">
+              <Button
+                size="sm"
+                variant="destructive"
+                className="h-7 text-xs"
+                disabled={deleteRun.isPending}
+                onClick={() => {
+                  const ids = runs.filter((run) => selected.has(run.id)).map((run) => run.apiId);
+                  void Promise.all(ids.map((id) => deleteRun.mutateAsync(id))).then(() => setSelected(new Set()));
+                }}
+              >
                 <Trash2 className="size-3.5" />
                 Delete
               </Button>
@@ -237,7 +273,17 @@ export function TestRunsPage() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filtered.length === 0 ? (
+              {runsQuery.isLoading ? (
+                <TableRow>
+                  <TableCell colSpan={12} className="py-10 text-center text-sm text-muted-foreground">Loading test runs…</TableCell>
+                </TableRow>
+              ) : runsQuery.error ? (
+                <TableRow>
+                  <TableCell colSpan={12} className="py-10 text-center text-sm text-destructive">
+                    Gagal memuat test runs: {runsQuery.error.message}
+                  </TableCell>
+                </TableRow>
+              ) : filtered.length === 0 ? (
                 <TableRow>
                   <TableCell colSpan={12} className="py-10 text-center text-sm text-muted-foreground">
                     No test runs match the active filters.
@@ -262,10 +308,10 @@ export function TestRunsPage() {
                         />
                       </TableCell>
                       <TableCell className={`font-mono text-xs ${run.status === 'Running' ? 'font-medium text-primary' : 'text-muted-foreground'}`}>
-                        <button type="button" onClick={() => openRun(run.id)} className="hover:underline">{run.id}</button>
+                        <button type="button" onClick={() => openRun(run.apiId)} className="hover:underline">{run.id}</button>
                       </TableCell>
                       <TableCell>
-                        <button type="button" onClick={() => openRun(run.id)} className="block text-left text-sm font-semibold hover:text-primary">
+                        <button type="button" onClick={() => openRun(run.apiId)} className="block text-left text-sm font-semibold hover:text-primary">
                           {run.suite}
                         </button>
                         <span className="block font-mono text-[11px] text-muted-foreground">{run.subtitle}</span>
@@ -293,7 +339,7 @@ export function TestRunsPage() {
                         <span className="text-muted-foreground">{run.skipped}</span>
                       </TableCell>
                       <TableCell>
-                        <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${envBadgeClass[run.environment]}`}>
+                        <span className={`inline-flex rounded px-2 py-0.5 text-[11px] font-medium ${envBadgeClass[run.environment] ?? 'bg-muted text-muted-foreground'}`}>
                           {run.environment}
                         </span>
                       </TableCell>
@@ -322,19 +368,25 @@ export function TestRunsPage() {
                       </TableCell>
                       <TableCell className="text-right">
                         <div className="inline-flex items-center gap-0.5">
-                          <button type="button" aria-label={`View ${run.id}`} onClick={() => openRun(run.id)} className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
+                          <button type="button" aria-label={`View ${run.id}`} onClick={() => openRun(run.apiId)} className="rounded p-1 text-muted-foreground hover:bg-muted hover:text-foreground">
                             <Eye className="size-4" />
                           </button>
                           {(run.status === 'Running' || run.status === 'Queued') ? (
-                            <button type="button" aria-label={`Cancel ${run.id}`} className="rounded p-1 text-destructive hover:bg-destructive/10">
+                            <button
+                              type="button"
+                              aria-label={`Cancel ${run.id}`}
+                              disabled={cancelRun.isPending}
+                              onClick={() => cancelRun.mutate(run.apiId)}
+                              className="rounded p-1 text-destructive hover:bg-destructive/10 disabled:opacity-50"
+                            >
                               <StopCircle className="size-4" />
                             </button>
                           ) : (run.status === 'Failed' || run.status === 'Partially failed') ? (
-                            <button type="button" aria-label={`Re-run failed for ${run.id}`} className="rounded p-1 text-destructive hover:bg-destructive/10">
+                            <button type="button" aria-label={`Re-run failed for ${run.id}`} onClick={() => openCreateRun('failed')} className="rounded p-1 text-destructive hover:bg-destructive/10">
                               <RotateCcw className="size-4" />
                             </button>
                           ) : (
-                            <button type="button" aria-label={`Re-run ${run.id}`} className="rounded p-1 text-muted-foreground hover:bg-muted">
+                            <button type="button" aria-label={`Re-run ${run.id}`} onClick={() => openCreateRun('suite')} className="rounded p-1 text-muted-foreground hover:bg-muted">
                               <Play className="size-4" />
                             </button>
                           )}
@@ -356,7 +408,22 @@ export function TestRunsPage() {
         open={createOpen}
         onOpenChange={setCreateOpen}
         initialMode={runMode}
-        onCreate={(run) => setRuns((cur) => [run, ...cur])}
+        cases={scopeCases}
+        environments={scopeEnvironments}
+        saving={createRun.isPending}
+        error={createRun.error ? createRun.error.message : null}
+        onCreate={async (input) => {
+          const suiteIds = new Set(
+            input.testCaseIds
+              .map((id) => (testCasesQuery.data ?? []).find((testCase) => testCase.id === id)?.suiteId)
+              .filter((suiteId): suiteId is string => Boolean(suiteId)),
+          );
+          await createRun.mutateAsync({
+            ...input,
+            suiteId: suiteIds.size === 1 ? [...suiteIds][0] : undefined,
+          });
+          setCreateOpen(false);
+        }}
       />
     </AppShell>
   );

@@ -1,129 +1,34 @@
+import type { TestRunContract, TestRunResultContract } from '@qa/shared';
+
+export type TestRunStatus =
+  | 'Running'
+  | 'Failed'
+  | 'Passed'
+  | 'Partially failed'
+  | 'Queued'
+  | 'Cancelled';
+
 export type TestRunItem = {
   id: string;
+  apiId: string;
   suite: string;
   subtitle: string;
   branch: string;
   type: 'Mixed' | 'UI' | 'API';
-  status: 'Running' | 'Failed' | 'Passed' | 'Partially failed' | 'Queued' | 'Cancelled';
+  status: TestRunStatus;
   progressCurrent?: number;
   progressTotal?: number;
   passed: number;
   failed: number;
   skipped: number;
-  environment: 'Staging' | 'Production' | 'Development' | 'Local';
-  browsers: ('Chromium' | 'Firefox' | 'WebKit')[];
-  triggerType: 'CI/CD' | 'Manual' | 'Schedule' | 'API';
+  environment: string;
+  browsers: string[];
+  triggerType: string;
   triggeredBy: string;
   startedAt: string;
   duration: string;
+  error: string | null;
 };
-
-export const testRuns: TestRunItem[] = [
-  {
-    id: '#R-2048',
-    suite: 'Core E-Commerce',
-    subtitle: 'feat/3ds-retry · a94f21c',
-    branch: 'feat/3ds-retry',
-    type: 'Mixed',
-    status: 'Running',
-    progressCurrent: 34,
-    progressTotal: 120,
-    passed: 32,
-    failed: 2,
-    skipped: 0,
-    environment: 'Staging',
-    browsers: ['Chromium', 'Firefox'],
-    triggerType: 'CI/CD',
-    triggeredBy: 'GitHub Actions',
-    startedAt: '1m ago',
-    duration: '48s…',
-  },
-  {
-    id: '#R-2047',
-    suite: 'Core E-Commerce',
-    subtitle: 'main · 4e109bc',
-    branch: 'main',
-    type: 'UI',
-    status: 'Failed',
-    passed: 41,
-    failed: 3,
-    skipped: 2,
-    environment: 'Staging',
-    browsers: ['Chromium', 'Firefox', 'WebKit'],
-    triggerType: 'Manual',
-    triggeredBy: 'Sarah Kim',
-    startedAt: '12m ago',
-    duration: '2m 14s',
-  },
-  {
-    id: '#R-2046',
-    suite: 'API Contracts',
-    subtitle: 'Cron · Every 30m',
-    branch: 'main',
-    type: 'API',
-    status: 'Passed',
-    passed: 64,
-    failed: 0,
-    skipped: 0,
-    environment: 'Production',
-    browsers: [],
-    triggerType: 'Schedule',
-    triggeredBy: 'Scheduled',
-    startedAt: '34m ago',
-    duration: '18.4s',
-  },
-  {
-    id: '#R-2045',
-    suite: 'Auth & Onboarding',
-    subtitle: 'fix/pkce-cookie · 8c72d01',
-    branch: 'fix/pkce-cookie',
-    type: 'UI',
-    status: 'Partially failed',
-    passed: 19,
-    failed: 1,
-    skipped: 1,
-    environment: 'Development',
-    browsers: ['Chromium'],
-    triggerType: 'CI/CD',
-    triggeredBy: 'GitHub Actions',
-    startedAt: '1h ago',
-    duration: '54.2s',
-  },
-  {
-    id: '#R-2044',
-    suite: 'Visual Regression',
-    subtitle: 'Webhook · release-v2.4',
-    branch: 'main',
-    type: 'UI',
-    status: 'Queued',
-    passed: 0,
-    failed: 0,
-    skipped: 0,
-    environment: 'Staging',
-    browsers: ['WebKit'],
-    triggerType: 'API',
-    triggeredBy: 'REST API',
-    startedAt: 'Just now',
-    duration: '—',
-  },
-  {
-    id: '#R-2043',
-    suite: 'Core E-Commerce',
-    subtitle: 'chore/deps · 3b9a10e',
-    branch: 'chore/deps',
-    type: 'UI',
-    status: 'Cancelled',
-    passed: 8,
-    failed: 0,
-    skipped: 14,
-    environment: 'Local',
-    browsers: ['Chromium'],
-    triggerType: 'Manual',
-    triggeredBy: 'David Park',
-    startedAt: '2h ago',
-    duration: '19.0s',
-  },
-];
 
 export type RunResultItem = {
   id: string;
@@ -133,19 +38,107 @@ export type RunResultItem = {
   status: 'Passed' | 'Failed' | 'Flaky' | 'Skipped';
   duration: string;
   note?: string;
+  error: string | null;
+  artifacts: string[];
 };
 
-export const runResults: RunResultItem[] = [
-  { id: 'TC-1024', title: 'TC-1024 · Checkout with Visa & 3DS', suite: 'Core E-Commerce', kind: 'UI', status: 'Failed', duration: '14.2s', note: '3 attempts' },
-  { id: 'TC-1028', title: 'TC-1028 · Guest checkout address', suite: 'Core E-Commerce', kind: 'UI', status: 'Skipped', duration: '—' },
-  { id: 'TC-1025', title: 'TC-1025 · POST /v2/cart/apply-promo', suite: 'API Contracts', kind: 'API', status: 'Failed', duration: '0.84s', note: '500' },
-  { id: 'TC-1027', title: 'TC-1027 · Stripe webhook verify', suite: 'API Contracts', kind: 'API', status: 'Passed', duration: '0.21s' },
-  { id: 'TC-1026', title: 'TC-1026 · OAuth2 SSO redirect', suite: 'Auth & Onboarding', kind: 'UI', status: 'Flaky', duration: '3.18s', note: 'Passed on Attempt 2' },
-];
+function toStatus(status: string, passed: number, failed: number): TestRunStatus {
+  switch (status) {
+    case 'running':
+      return 'Running';
+    case 'queued':
+      return 'Queued';
+    case 'passed':
+      return 'Passed';
+    case 'failed':
+      return failed > 0 && passed > 0 ? 'Partially failed' : 'Failed';
+    case 'cancelled':
+      return 'Cancelled';
+    default:
+      return 'Queued';
+  }
+}
 
-export const workerTimelines = [
-  { worker: 'Worker 1', segments: [{ w: '30%', cls: 'bg-success' }, { w: '25%', cls: 'bg-destructive', title: 'TC-1024 Failed' }, { w: '40%', cls: 'bg-success' }] },
-  { worker: 'Worker 2', segments: [{ w: '45%', cls: 'bg-success' }, { w: '15%', cls: 'bg-destructive', title: 'TC-1025 Failed' }, { w: '30%', cls: 'bg-success' }] },
-  { worker: 'Worker 3', segments: [{ w: '55%', cls: 'bg-success' }, { w: '25%', cls: 'bg-warning', title: 'TC-1026 Flaky' }, { w: '15%', cls: 'bg-success' }] },
-  { worker: 'Worker 4', segments: [{ w: '75%', cls: 'bg-success' }, { w: '15%', cls: 'bg-muted-foreground/40', title: 'Skipped' }] },
-];
+export function formatDuration(ms: number | null | undefined): string {
+  if (ms === null || ms === undefined) return '—';
+  if (ms < 1000) return `${ms}ms`;
+  if (ms < 60_000) return `${(ms / 1000).toFixed(1)}s`;
+  const minutes = Math.floor(ms / 60_000);
+  const seconds = Math.round((ms % 60_000) / 1000);
+  return `${minutes}m ${seconds}s`;
+}
+
+export function formatRelativeTime(iso: string | null): string {
+  if (!iso) return 'Just now';
+  const diffMs = Date.now() - new Date(iso).getTime();
+  if (Number.isNaN(diffMs) || diffMs < 0) return 'Just now';
+  const minutes = Math.floor(diffMs / 60_000);
+  if (minutes < 1) return 'Just now';
+  if (minutes < 60) return `${minutes}m ago`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours}h ago`;
+  return `${Math.floor(hours / 24)}d ago`;
+}
+
+export function formatDateTime(iso: string | null): string {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleString('id-ID', {
+    dateStyle: 'medium',
+    timeStyle: 'short',
+  });
+}
+
+export function toRunItem(run: TestRunContract): TestRunItem {
+  const status = toStatus(run.status, run.passed, run.failed);
+  const total = run.testCaseIds.length;
+
+  return {
+    id: `#${run.id}`,
+    apiId: run.id,
+    suite: run.suiteName ?? 'Ad-hoc run',
+    subtitle: run.name,
+    branch: '',
+    type: run.type,
+    status,
+    progressCurrent: status === 'Running' ? run.results.length : undefined,
+    progressTotal: status === 'Running' ? total : undefined,
+    passed: run.passed,
+    failed: run.failed,
+    skipped: run.skipped,
+    environment: run.environmentName ?? 'Custom',
+    browsers: run.browsers,
+    triggerType: run.trigger,
+    triggeredBy: run.triggeredBy,
+    startedAt: formatRelativeTime(run.startedAt ?? run.queuedAt),
+    duration:
+      run.durationMs !== null
+        ? formatDuration(run.durationMs)
+        : status === 'Running' || status === 'Queued'
+          ? '…'
+          : '—',
+    error: run.error,
+  };
+}
+
+export function toRunResultItem(run: TestRunContract, result: TestRunResultContract): RunResultItem {
+  const status: RunResultItem['status'] =
+    result.status === 'passed'
+      ? 'Passed'
+      : result.status === 'failed'
+        ? 'Failed'
+        : result.status === 'skipped'
+          ? 'Skipped'
+          : 'Flaky';
+
+  return {
+    id: result.id,
+    title: `${result.testCaseId.slice(0, 12)} · ${result.name}`,
+    suite: run.suiteName ?? 'Ad-hoc run',
+    kind: run.type === 'API' ? 'API' : 'UI',
+    status,
+    duration: formatDuration(result.durationMs),
+    note: result.error ? result.error.split('\n')[0].slice(0, 80) : undefined,
+    error: result.error,
+    artifacts: result.artifacts,
+  };
+}
