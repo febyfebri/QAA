@@ -1,0 +1,1344 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestFlow — Test Cases</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'pane-resize': '200ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pane-resize': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pane-resize': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; }
+    #left-sidebar.collapsed { width: 64px; }
+    #left-sidebar.collapsed .sidebar-label { display: none; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Root 1440x900 Workspace Shell -->
+  <div id="app-shell" class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BAR (Shell Parity) -->
+    <header class="h-12 shrink-0 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 min-w-0">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Acme Storefront</span>
+          <span class="material-symbols-outlined text-[14px] text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Test Cases</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+          <label for="env-select" class="sr-only">Environment</label>
+          <select id="env-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="staging" selected>Staging</option>
+            <option value="production">Production</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary" aria-hidden="true">public</span>
+          <label for="browser-select" class="sr-only">Browser engine</label>
+          <select id="browser-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="chromium" selected>Chromium</option>
+            <option value="firefox">Firefox</option>
+            <option value="webkit">WebKit</option>
+          </select>
+        </div>
+
+        <span id="top-run-status" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 Failed · 1.42s</span>
+        </span>
+
+        <button id="theme-toggle-btn" data-component-id="button-icon-theme" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button type="button" aria-label="Sarah Kim account menu" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">SK</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE BODY -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- LEFT SIDEBAR (240px, collapsible — Shell Parity) -->
+      <aside id="left-sidebar" class="w-[240px] shrink-0 min-h-[1024px] border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between transition-all duration-pane-resize ease-pane-resize" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              </div>
+              <span class="sidebar-label font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight truncate" data-design-text-token="title-md">TestFlow</span>
+            </div>
+            <span class="sidebar-label font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container" data-design-text-token="mono-sm">v2.4</span>
+          </div>
+
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-sm bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+              <span class="sidebar-label font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Acme Storefront</span>
+            </div>
+            <span class="sidebar-label material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+          </button>
+
+          <nav aria-label="Main navigation">
+            <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-0.5">
+              <li>
+                <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">space_dashboard</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-suites" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Suites</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-cases" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">checklist</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Cases</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-runs" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">play_circle</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Runs</span>
+                </a>
+              </li>
+              <li>
+                <a href="#environments" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dns</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Environments</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">analytics</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Reports</span>
+                </a>
+              </li>
+              <li>
+                <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar-label p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Suite Health</span>
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">94.2%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[94%] bg-light-success dark:bg-dark-success rounded-full"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN TEST CASES CONTENT -->
+      <main class="flex-1 min-w-0 p-gutter-lg bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-md">
+
+        <!-- PAGE HEADER -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Test Cases</h1>
+            <span id="total-count-badge" class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">90</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <!-- Search Input -->
+            <div class="w-64 flex items-center gap-1.5 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container focus-within:border-light-primary dark:focus-within:border-dark-primary">
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">search</span>
+              <label for="case-search" class="sr-only">Search by name, tag, or ID</label>
+              <input id="case-search" type="text" placeholder="Search by name, tag, or ID" class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            </div>
+
+            <!-- Secondary: Run Selected -->
+            <button id="run-selected-btn" data-component-id="button-secondary-run" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-1.5 px-gutter-md py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-md transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-md">Run Selected</span>
+            </button>
+
+            <!-- Primary: + New Test Case with Dropdown -->
+            <div class="relative">
+              <div class="inline-flex rounded overflow-hidden">
+                <button id="new-case-btn" data-component-id="button-primary-new" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-md transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-md">New Test Case</span>
+                </button>
+                <button id="new-case-dropdown-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="New test case options" class="inline-flex items-center justify-center px-1.5 py-1.5 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-l border-light-on-primary/20 dark:border-dark-on-primary/20 hover:opacity-90 transition-opacity duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+                </button>
+              </div>
+
+              <div id="new-case-menu" hidden role="menu" class="absolute right-0 mt-1 w-44 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container shadow-lg py-1 z-30">
+                <button type="button" role="menuitem" class="new-case-option w-full px-gutter-md py-1.5 text-left flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">web</span>
+                  <span>UI Test</span>
+                </button>
+                <button type="button" role="menuitem" class="new-case-option w-full px-gutter-md py-1.5 text-left flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success" aria-hidden="true">electrical_services</span>
+                  <span>API Test</span>
+                </button>
+                <button type="button" role="menuitem" class="new-case-option w-full px-gutter-md py-1.5 text-left flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">upload_file</span>
+                  <span>Import</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILTER BAR -->
+        <section aria-label="Filter test cases" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <!-- Type Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Type:</span>
+              <label for="filter-type" class="sr-only">Filter by Type</label>
+              <select id="filter-type" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="UI">UI</option>
+                <option value="API">API</option>
+              </select>
+            </div>
+
+            <!-- Suite Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Suite:</span>
+              <label for="filter-suite" class="sr-only">Filter by Suite</label>
+              <select id="filter-suite" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="Core E-Commerce">Core E-Commerce</option>
+                <option value="Auth &amp; Onboarding">Auth &amp; Onboarding</option>
+                <option value="API Contracts">API Contracts</option>
+                <option value="Visual Regression">Visual Regression</option>
+              </select>
+            </div>
+
+            <!-- Status Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Status:</span>
+              <label for="filter-status" class="sr-only">Filter by Status</label>
+              <select id="filter-status" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="Ready">Ready</option>
+                <option value="Draft">Draft</option>
+                <option value="Deprecated">Deprecated</option>
+              </select>
+            </div>
+
+            <!-- Priority Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Priority:</span>
+              <label for="filter-priority" class="sr-only">Filter by Priority</label>
+              <select id="filter-priority" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="Critical">Critical</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
+              </select>
+            </div>
+
+            <!-- Tag Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Tag:</span>
+              <label for="filter-tag" class="sr-only">Filter by Tag</label>
+              <select id="filter-tag" class="bg-transparent border-0 p-0 pr-4 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="@checkout">@checkout</option>
+                <option value="@payments">@payments</option>
+                <option value="@auth">@auth</option>
+                <option value="@smoke">@smoke</option>
+                <option value="@regression">@regression</option>
+                <option value="@api">@api</option>
+              </select>
+            </div>
+
+            <!-- Owner Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Owner:</span>
+              <label for="filter-owner" class="sr-only">Filter by Owner</label>
+              <select id="filter-owner" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="SK">Sarah Kim</option>
+                <option value="MC">Marcus Chen</option>
+                <option value="ER">Elena Rostova</option>
+                <option value="DP">David Park</option>
+              </select>
+            </div>
+
+            <!-- Last Result Chip -->
+            <div class="flex items-center gap-1 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Last Result:</span>
+              <label for="filter-result" class="sr-only">Filter by Last Result</label>
+              <select id="filter-result" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>All</option>
+                <option value="Passed">Passed</option>
+                <option value="Failed">Failed</option>
+                <option value="Flaky">Flaky</option>
+                <option value="Not run">Not run</option>
+              </select>
+            </div>
+
+            <button id="clear-filters-btn" type="button" class="px-2 py-1 rounded text-light-primary dark:text-dark-primary hover:bg-light-primary/10 dark:hover:bg-dark-primary/15 font-label text-label-sm transition-colors">Clear filters</button>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <!-- Saved Views Dropdown -->
+            <div class="flex items-center gap-1.5 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <span class="material-symbols-outlined text-[14px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">bookmark</span>
+              <label for="saved-views" class="sr-only">Saved views</label>
+              <select id="saved-views" class="bg-transparent border-0 p-0 pr-4 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                <option value="all" selected>Saved views</option>
+                <option value="failing">My Failing Tests</option>
+                <option value="critical">Critical Checkout</option>
+                <option value="flaky">Flaky Watchlist</option>
+                <option value="empty">Empty State Preview</option>
+              </select>
+            </div>
+
+            <!-- Toggle: Table View vs Grouped-by-Suite View -->
+            <div role="group" aria-label="View mode" class="inline-flex p-0.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+              <button id="view-table-btn" type="button" aria-pressed="true" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm shadow-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">table_rows</span>
+                <span>Table</span>
+              </button>
+              <button id="view-grouped-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">account_tree</span>
+                <span>Grouped</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- BULK ACTION BAR (Visible when rows selected) -->
+        <div id="bulk-action-bar" class="rounded border border-light-primary/30 dark:border-dark-primary/30 bg-light-primary/5 dark:bg-dark-primary/10 px-gutter-md py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-5 h-5 rounded-sm bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm" id="selected-count-pill">2</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" id="selected-count-label" data-design-text-token="label-md">2 selected</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" class="bulk-btn inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary" aria-hidden="true">play_arrow</span>
+              <span>Run</span>
+            </button>
+            <button type="button" class="bulk-btn inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">drive_file_move</span>
+              <span>Move to Suite</span>
+            </button>
+            <button type="button" class="bulk-btn inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">label</span>
+              <span>Add Tag</span>
+            </button>
+            <button type="button" class="bulk-btn inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">published_with_changes</span>
+              <span>Change Status</span>
+            </button>
+            <button type="button" class="bulk-btn inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-error/30 dark:border-dark-error/30 bg-light-error-container/50 dark:bg-dark-error-container/40 text-light-error dark:text-dark-error hover:opacity-85 font-label text-label-sm">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">delete</span>
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TABLE VIEW -->
+        <section id="table-view-container" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden flex flex-col">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <th class="w-9 px-gutter-sm py-2.5">
+                    <label for="select-all-cases" class="sr-only">Select all test cases</label>
+                    <input id="select-all-cases" type="checkbox" class="rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary">
+                  </th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">ID</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant min-w-[210px]" data-design-text-token="label-sm">Name</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Type</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Suite</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Priority</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Status</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Tags</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Last Result</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Last Run</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Owner</th>
+                  <th class="px-gutter-sm py-2.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right whitespace-nowrap" data-design-text-token="label-sm">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cases-table-body" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+
+                <!-- Row 1: TC-1024 (Selected, UI, Failed) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 bg-light-primary/5 dark:bg-dark-primary/10 transition-colors" data-id="TC-1024" data-name="Checkout with saved Visa &amp; 3DS" data-type="UI" data-suite="Core E-Commerce" data-priority="Critical" data-status="Ready" data-tags="@checkout @payments @smoke" data-owner="SK" data-result="Failed">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" checked class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1024">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1024</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1024" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">Checkout with saved Visa &amp; 3DS</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Completes 3DS challenge modal and asserts order confirmation</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">web</span>
+                      <span>UI</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">Core E-Commerce</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-error dark:text-dark-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+                      <span>Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-success-container/60 dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Ready</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@checkout</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@payments</span>
+                      <span class="px-1 py-0.5 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-error dark:text-dark-error">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>
+                        <span>Failed</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: 8 passed, 2 failed">
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">12m ago</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.42s</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="Sarah Kim" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">SK</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1024" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1024" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1024" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 2: TC-1025 (Selected, API, Passed) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 bg-light-primary/5 dark:bg-dark-primary/10 transition-colors" data-id="TC-1025" data-name="POST /v2/cart/apply-promo" data-type="API" data-suite="API Contracts" data-priority="High" data-status="Ready" data-tags="@api @checkout" data-owner="MC" data-result="Passed">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" checked class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1025">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1025</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1025" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">POST /v2/cart/apply-promo</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Verifies 20% discount calculation and expired code 422 response</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-success-container/50 dark:bg-dark-success-container/60 text-light-success dark:text-dark-success font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">electrical_services</span>
+                      <span>API</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">API Contracts</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-warning dark:text-dark-warning">
+                      <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+                      <span>High</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-success-container/60 dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Ready</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@api</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@checkout</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-success dark:text-dark-success">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                        <span>Passed</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: 10 passed">
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">18m ago</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.34s</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="Marcus Chen" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">MC</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1025" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1025" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1025" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 3: TC-1026 (UI, Flaky) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 transition-colors" data-id="TC-1026" data-name="OAuth2 SSO redirect &amp; session" data-type="UI" data-suite="Auth &amp; Onboarding" data-priority="Critical" data-status="Ready" data-tags="@auth @smoke @regression" data-owner="ER" data-result="Flaky">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1026">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1026</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1026" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">OAuth2 SSO redirect &amp; session</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Validates PKCE callback token exchange and cookie persistence</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">web</span>
+                      <span>UI</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">Auth &amp; Onboarding</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-error dark:text-dark-error">
+                      <span class="w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>
+                      <span>Critical</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-success-container/60 dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Ready</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@auth</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@smoke</span>
+                      <span class="px-1 py-0.5 rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+1</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-warning dark:text-dark-warning">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">warning</span>
+                        <span>Flaky</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: intermittent failures">
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2.5 rounded-sm bg-light-warning dark:bg-dark-warning"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2.5 rounded-sm bg-light-warning dark:bg-dark-warning"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-2.5 rounded-sm bg-light-warning dark:bg-dark-warning"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">41m ago</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3.18s</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="Elena Rostova" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container font-label text-label-sm">ER</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1026" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1026" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1026" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 4: TC-1027 (API, Passed) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 transition-colors" data-id="TC-1027" data-name="Stripe webhook signature verify" data-type="API" data-suite="API Contracts" data-priority="High" data-status="Ready" data-tags="@api @payments" data-owner="MC" data-result="Passed">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1027">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1027</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1027" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">Stripe webhook signature verify</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Rejects tampered HMAC payloads and processes payment_intent.succeeded</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-success-container/50 dark:bg-dark-success-container/60 text-light-success dark:text-dark-success font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">electrical_services</span>
+                      <span>API</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">API Contracts</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-warning dark:text-dark-warning">
+                      <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+                      <span>High</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-success-container/60 dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-label text-label-sm">Ready</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@api</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@payments</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-success dark:text-dark-success">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                        <span>Passed</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: 10 passed">
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">1h ago</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.21s</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="Marcus Chen" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">MC</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1027" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1027" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1027" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 5: TC-1028 (UI, Draft, Not run) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 transition-colors" data-id="TC-1028" data-name="Guest checkout address autocomplete" data-type="UI" data-suite="Core E-Commerce" data-priority="Medium" data-status="Draft" data-tags="@checkout @regression" data-owner="DP" data-result="Not run">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1028">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1028</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1028" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">Guest checkout address autocomplete</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Selects Google Places suggestion and populates postal code</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">web</span>
+                      <span>UI</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">Core E-Commerce</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-primary">
+                      <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+                      <span>Medium</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm">Draft</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@checkout</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@regression</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span>
+                        <span>Not run</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: not run">
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                        <span class="w-1 h-1.5 rounded-sm bg-light-outline-variant dark:bg-dark-outline-variant"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">—</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">—</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="David Park" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">DP</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1028" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1028" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1028" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- Row 6: TC-1029 (UI, Deprecated, Passed) -->
+                <tr class="case-row hover:bg-light-surface-container-low/60 dark:hover:bg-dark-surface-container-high/50 transition-colors" data-id="TC-1029" data-name="Legacy v1 login banner check" data-type="UI" data-suite="Visual Regression" data-priority="Low" data-status="Deprecated" data-tags="@auth @regression" data-owner="SK" data-result="Passed">
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <input type="checkbox" class="row-checkbox rounded-sm text-light-primary dark:text-dark-primary focus:ring-light-primary dark:focus:ring-dark-primary" aria-label="Select TC-1029">
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="mono-sm">TC-1029</td>
+                  <td class="px-gutter-sm py-2.5 align-top">
+                    <a href="#edit-tc-1029" class="block font-title text-title-md text-light-on-surface dark:text-dark-on-surface hover:text-light-primary dark:hover:text-dark-primary" data-design-text-token="title-md">Legacy v1 login banner check</a>
+                    <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Captures full-page screenshot diff on deprecated /v1/login route</p>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm">
+                      <span class="material-symbols-outlined text-[13px]" aria-hidden="true">web</span>
+                      <span>UI</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top font-body text-body-sm text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="body-sm">Visual Regression</td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <span class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline" aria-hidden="true"></span>
+                      <span>Low</span>
+                    </span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-warning-container/60 dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-label text-label-sm">Deprecated</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-1">
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@auth</span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">@regression</span>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <div class="flex items-center gap-2">
+                      <span class="inline-flex items-center gap-1 font-label text-label-sm text-light-success dark:text-dark-success">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                        <span>Passed</span>
+                      </span>
+                      <div class="flex items-end gap-0.5 h-3.5" aria-label="Last 10 runs: 10 passed">
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span class="block font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">3d ago</span>
+                    <span class="block font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2.05s</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top whitespace-nowrap">
+                    <span title="Sarah Kim" class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">SK</span>
+                  </td>
+                  <td class="px-gutter-sm py-2.5 align-top text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-0.5">
+                      <button type="button" aria-label="Run TC-1029" class="row-run-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-primary dark:hover:text-dark-primary">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                      </button>
+                      <button type="button" aria-label="Edit TC-1029" class="p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                      </button>
+                      <button type="button" aria-label="More actions for TC-1029" class="row-menu-btn p-1 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface">
+                        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">more_horiz</span>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+
+          <!-- FOOTER: Pagination, Rows per page, Column visibility -->
+          <div class="px-gutter-md py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span id="pagination-summary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1–6 of 90</span>
+              <div class="flex items-center gap-1.5">
+                <label for="rows-per-page" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Rows:</label>
+                <select id="rows-per-page" class="px-2 py-0.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+                  <option value="10" selected>10</option>
+                  <option value="25">25</option>
+                  <option value="50">50</option>
+                  <option value="100">100</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- Column Visibility Settings -->
+              <div class="relative">
+                <button id="col-visibility-btn" type="button" aria-haspopup="true" aria-expanded="false" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">view_column</span>
+                  <span>Columns</span>
+                </button>
+                <div id="col-visibility-menu" hidden class="absolute right-0 bottom-full mb-1 w-44 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container shadow-lg p-gutter-sm z-30 flex flex-col gap-1">
+                  <label class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer"><input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary"> Suite</label>
+                  <label class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer"><input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary"> Priority</label>
+                  <label class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer"><input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary"> Tags</label>
+                  <label class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer"><input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary"> Sparkline</label>
+                  <label class="flex items-center gap-2 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface cursor-pointer"><input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary"> Owner</label>
+                </div>
+              </div>
+
+              <!-- Pagination Controls -->
+              <nav aria-label="Pagination" class="inline-flex items-center gap-1">
+                <button type="button" aria-label="Previous page" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                </button>
+                <button type="button" aria-current="page" class="inline-flex items-center justify-center w-7 h-7 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm">1</button>
+                <button type="button" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-mono text-mono-sm">2</button>
+                <button type="button" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-mono text-mono-sm">3</button>
+                <span class="px-1 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">…</span>
+                <button type="button" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-mono text-mono-sm">15</button>
+                <button type="button" aria-label="Next page" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                </button>
+              </nav>
+            </div>
+          </div>
+        </section>
+
+        <!-- GROUPED-BY-SUITE VIEW (Hidden by default, toggled via View Mode) -->
+        <section id="grouped-view-container" hidden class="flex flex-col gap-gutter-md">
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden">
+            <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">folder_open</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Core E-Commerce</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1024, TC-1028</span>
+            </div>
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1024</span>
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Checkout with saved Visa &amp; 3DS</span>
+                </div>
+                <span class="font-label text-label-sm text-light-error dark:text-dark-error">Failed</span>
+              </div>
+              <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1028</span>
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Guest checkout address autocomplete</span>
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Not run</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden">
+            <div class="px-gutter-md py-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">folder_open</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">API Contracts</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1025, TC-1027</span>
+            </div>
+            <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1025</span>
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">POST /v2/cart/apply-promo</span>
+                </div>
+                <span class="font-label text-label-sm text-light-success dark:text-dark-success">Passed</span>
+              </div>
+              <div class="px-gutter-md py-2.5 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1027</span>
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Stripe webhook signature verify</span>
+                </div>
+                <span class="font-label text-label-sm text-light-success dark:text-dark-success">Passed</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EMPTY STATE (Shown when filters match 0 rows or "Empty State Preview" selected) -->
+        <section id="empty-state" hidden class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container py-section px-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+          <div class="w-20 h-20 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center justify-center text-light-primary dark:text-dark-primary">
+            <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="8" y="10" width="32" height="28" rx="4" stroke="currentColor" stroke-width="2.5"></rect>
+              <path d="M16 20h16M16 26h10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+              <circle cx="34" cy="30" r="6" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M34 27.5v5M31.5 30h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+
+          <div class="max-w-md flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">No test cases yet</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Create your first automated UI or API test case, or clear your active filters to view existing tests.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+            <button type="button" class="empty-create-btn inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">web</span>
+              <span data-design-text-token="label-md">Create UI Test</span>
+            </button>
+            <button type="button" class="empty-create-btn inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success" aria-hidden="true">electrical_services</span>
+              <span data-design-text-token="label-md">Create API Test</span>
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Row Action Context Menu (shared popover) -->
+  <div id="row-context-menu" hidden role="menu" class="fixed z-40 w-40 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container shadow-lg py-1">
+    <button type="button" role="menuitem" class="row-ctx-item w-full px-gutter-md py-1.5 text-left font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Duplicate</button>
+    <button type="button" role="menuitem" class="row-ctx-item w-full px-gutter-md py-1.5 text-left font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Move</button>
+    <button type="button" role="menuitem" class="row-ctx-item w-full px-gutter-md py-1.5 text-left font-body text-body-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">Archive</button>
+    <button type="button" role="menuitem" class="row-ctx-item w-full px-gutter-md py-1.5 text-left font-body text-body-sm text-light-error dark:text-dark-error hover:bg-light-error-container/40 dark:hover:bg-dark-error-container/40">Delete</button>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+      const leftSidebar = document.getElementById('left-sidebar');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      if (sidebarToggleBtn && leftSidebar) {
+        sidebarToggleBtn.addEventListener('click', function () {
+          leftSidebar.classList.toggle('collapsed');
+        });
+      }
+
+      // New Test Case dropdown
+      const newCaseDropdownBtn = document.getElementById('new-case-dropdown-btn');
+      const newCaseMenu = document.getElementById('new-case-menu');
+      if (newCaseDropdownBtn && newCaseMenu) {
+        newCaseDropdownBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = newCaseMenu.hidden;
+          newCaseMenu.hidden = !open;
+          newCaseDropdownBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      // Column visibility popover
+      const colBtn = document.getElementById('col-visibility-btn');
+      const colMenu = document.getElementById('col-visibility-menu');
+      if (colBtn && colMenu) {
+        colBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = colMenu.hidden;
+          colMenu.hidden = !open;
+          colBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
+
+      // Row context menu
+      const rowCtxMenu = document.getElementById('row-context-menu');
+      document.querySelectorAll('.row-menu-btn').forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          if (!rowCtxMenu) return;
+          const rect = btn.getBoundingClientRect();
+          rowCtxMenu.style.top = (rect.bottom + 4) + 'px';
+          rowCtxMenu.style.left = Math.max(8, rect.right - 160) + 'px';
+          rowCtxMenu.hidden = false;
+        });
+      });
+
+      document.addEventListener('click', function () {
+        if (newCaseMenu) newCaseMenu.hidden = true;
+        if (colMenu) colMenu.hidden = true;
+        if (rowCtxMenu) rowCtxMenu.hidden = true;
+      });
+
+      // Selection & Bulk action bar
+      const selectAll = document.getElementById('select-all-cases');
+      const bulkBar = document.getElementById('bulk-action-bar');
+      const selectedPill = document.getElementById('selected-count-pill');
+      const selectedLabel = document.getElementById('selected-count-label');
+      const checkboxes = Array.from(document.querySelectorAll('.row-checkbox'));
+
+      function updateBulkBar() {
+        const checked = checkboxes.filter(function (cb) { return cb.checked; });
+        const count = checked.length;
+        if (bulkBar) bulkBar.hidden = count === 0;
+        if (selectedPill) selectedPill.textContent = String(count);
+        if (selectedLabel) selectedLabel.textContent = count + ' selected';
+        checkboxes.forEach(function (cb) {
+          const row = cb.closest('tr');
+          if (row) {
+            row.classList.toggle('bg-light-primary/5', cb.checked);
+            row.classList.toggle('dark:bg-dark-primary/10', cb.checked);
+          }
+        });
+      }
+
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateBulkBar);
+      });
+
+      if (selectAll) {
+        selectAll.addEventListener('change', function () {
+          checkboxes.forEach(function (cb) { cb.checked = selectAll.checked; });
+          updateBulkBar();
+        });
+      }
+
+      // View mode toggle (Table vs Grouped)
+      const viewTableBtn = document.getElementById('view-table-btn');
+      const viewGroupedBtn = document.getElementById('view-grouped-btn');
+      const tableContainer = document.getElementById('table-view-container');
+      const groupedContainer = document.getElementById('grouped-view-container');
+      const emptyState = document.getElementById('empty-state');
+
+      function setViewMode(mode) {
+        const isTable = mode === 'table';
+        if (viewTableBtn && viewGroupedBtn) {
+          viewTableBtn.setAttribute('aria-pressed', isTable ? 'true' : 'false');
+          viewGroupedBtn.setAttribute('aria-pressed', isTable ? 'false' : 'true');
+          viewTableBtn.classList.toggle('bg-light-surface-container-lowest', isTable);
+          viewTableBtn.classList.toggle('dark:bg-dark-surface-container-high', isTable);
+          viewTableBtn.classList.toggle('shadow-sm', isTable);
+          viewGroupedBtn.classList.toggle('bg-light-surface-container-lowest', !isTable);
+          viewGroupedBtn.classList.toggle('dark:bg-dark-surface-container-high', !isTable);
+          viewGroupedBtn.classList.toggle('shadow-sm', !isTable);
+        }
+        if (tableContainer) tableContainer.hidden = !isTable;
+        if (groupedContainer) groupedContainer.hidden = isTable;
+        if (emptyState) emptyState.hidden = true;
+      }
+
+      if (viewTableBtn) viewTableBtn.addEventListener('click', function () { setViewMode('table'); });
+      if (viewGroupedBtn) viewGroupedBtn.addEventListener('click', function () { setViewMode('grouped'); });
+
+      // Filtering
+      const searchInput = document.getElementById('case-search');
+      const filterType = document.getElementById('filter-type');
+      const filterSuite = document.getElementById('filter-suite');
+      const filterStatus = document.getElementById('filter-status');
+      const filterPriority = document.getElementById('filter-priority');
+      const filterTag = document.getElementById('filter-tag');
+      const filterOwner = document.getElementById('filter-owner');
+      const filterResult = document.getElementById('filter-result');
+      const savedViews = document.getElementById('saved-views');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+      const rows = Array.from(document.querySelectorAll('.case-row'));
+
+      function applyFilters() {
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const t = filterType ? filterType.value : 'all';
+        const s = filterSuite ? filterSuite.value : 'all';
+        const st = filterStatus ? filterStatus.value : 'all';
+        const p = filterPriority ? filterPriority.value : 'all';
+        const tg = filterTag ? filterTag.value : 'all';
+        const o = filterOwner ? filterOwner.value : 'all';
+        const r = filterResult ? filterResult.value : 'all';
+
+        let visibleCount = 0;
+        rows.forEach(function (row) {
+          const matchQ = !q ||
+            row.dataset.id.toLowerCase().includes(q) ||
+            row.dataset.name.toLowerCase().includes(q) ||
+            row.dataset.tags.toLowerCase().includes(q);
+          const matchT = t === 'all' || row.dataset.type === t;
+          const matchS = s === 'all' || row.dataset.suite === s;
+          const matchSt = st === 'all' || row.dataset.status === st;
+          const matchP = p === 'all' || row.dataset.priority === p;
+          const matchTg = tg === 'all' || row.dataset.tags.includes(tg);
+          const matchO = o === 'all' || row.dataset.owner === o;
+          const matchR = r === 'all' || row.dataset.result === r;
+
+          const show = matchQ && matchT && matchS && matchSt && matchP && matchTg && matchO && matchR;
+          row.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        const isEmpty = visibleCount === 0 || (savedViews && savedViews.value === 'empty');
+        if (tableContainer) tableContainer.hidden = isEmpty;
+        if (groupedContainer) groupedContainer.hidden = true;
+        if (emptyState) emptyState.hidden = !isEmpty;
+      }
+
+      [searchInput, filterType, filterSuite, filterStatus, filterPriority, filterTag, filterOwner, filterResult].forEach(function (el) {
+        if (el) el.addEventListener('input', applyFilters);
+        if (el) el.addEventListener('change', applyFilters);
+      });
+
+      if (savedViews) {
+        savedViews.addEventListener('change', function () {
+          const v = savedViews.value;
+          if (filterResult) filterResult.value = v === 'failing' ? 'Failed' : (v === 'flaky' ? 'Flaky' : 'all');
+          if (filterPriority) filterPriority.value = v === 'critical' ? 'Critical' : 'all';
+          applyFilters();
+        });
+      }
+
+      if (clearFiltersBtn) {
+        clearFiltersBtn.addEventListener('click', function () {
+          if (searchInput) searchInput.value = '';
+          [filterType, filterSuite, filterStatus, filterPriority, filterTag, filterOwner, filterResult, savedViews].forEach(function (el) {
+            if (el) el.value = 'all';
+          });
+          applyFilters();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

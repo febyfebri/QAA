@@ -1,0 +1,741 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestFlow — QA Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'pane-resize': '200ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pane-resize': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pane-resize': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Root 1440x900 IDE Workspace Shell -->
+  <div id="app-shell" class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BAR (Shell Parity) -->
+    <header class="h-12 shrink-0 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+      <!-- Left: Sidebar toggle + Breadcrumb -->
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 min-w-0">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Acme Storefront</span>
+          <span class="material-symbols-outlined text-[14px] text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Dashboard</span>
+        </nav>
+      </div>
+
+      <!-- Right: Environment, Browser, Run Status Pill, Theme Toggle, Avatar -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- Environment Selector -->
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+          <label for="env-select" class="sr-only">Environment</label>
+          <select id="env-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="staging" selected>Staging</option>
+            <option value="production">Production</option>
+          </select>
+        </div>
+
+        <!-- Browser Selector -->
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary" aria-hidden="true">public</span>
+          <label for="browser-select" class="sr-only">Browser engine</label>
+          <select id="browser-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="chromium" selected>Chromium</option>
+            <option value="firefox">Firefox</option>
+            <option value="webkit">WebKit</option>
+          </select>
+        </div>
+
+        <!-- Run Status Pill -->
+        <span id="top-run-status" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 Failed · 1.42s</span>
+        </span>
+
+        <!-- Theme Toggle (Light / Dark) -->
+        <button id="theme-toggle-btn" data-component-id="button-icon-theme" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <!-- User Avatar -->
+        <button type="button" aria-label="Sarah Kim account menu" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">SK</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE BODY -->
+    <div class="flex-1 flex min-h-0 overflow-hidden">
+
+      <!-- LEFT SIDEBAR (240px, collapsible — Shell Parity) -->
+      <aside id="left-sidebar" class="w-[240px] shrink-0 min-h-[1024px] border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between transition-all duration-pane-resize ease-pane-resize" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Brand Logo -->
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              </div>
+              <span class="sidebar-label font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight truncate" data-design-text-token="title-md">TestFlow</span>
+            </div>
+            <span class="sidebar-label font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container" data-design-text-token="mono-sm">v2.4</span>
+          </div>
+
+          <!-- Project Switcher -->
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-sm bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+              <span class="sidebar-label font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Acme Storefront</span>
+            </div>
+            <span class="sidebar-label material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+          </button>
+
+          <!-- Navigation -->
+          <nav aria-label="Main navigation">
+            <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-0.5">
+              <li>
+                <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">space_dashboard</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-suites" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Suites</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-cases" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">checklist</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Cases</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-runs" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">play_circle</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Runs</span>
+                </a>
+              </li>
+              <li>
+                <a href="#environments" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dns</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Environments</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">analytics</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Reports</span>
+                </a>
+              </li>
+              <li>
+                <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Sidebar Footer: Quick Suite Info -->
+        <div class="sidebar-label p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Suite Health</span>
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">94.2%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[94%] bg-light-success dark:bg-dark-success rounded-full"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <main class="flex-1 min-w-0 overflow-y-auto p-gutter-lg bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-lg">
+
+        <!-- Dashboard Header Row -->
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Quality Overview</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Automated regression telemetry across 6 test suites · Last synced 2m ago</p>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm shrink-0">
+            <span class="px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Last 30 Days</span>
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Trigger Suite Run</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ROW 1: KPI CARDS (4 Columns) -->
+        <section aria-label="Key metrics" class="grid grid-cols-4 items-stretch gap-gutter-md">
+          <!-- Total Tests -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Total Tests</span>
+              <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">fact_check</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">1,248</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">+34 wk</span>
+            </div>
+          </div>
+
+          <!-- Pass Rate -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Pass Rate</span>
+              <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">94.2%</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">+1.8%</span>
+            </div>
+          </div>
+
+          <!-- Failed -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Failed</span>
+              <span class="material-symbols-outlined text-[18px] text-light-error dark:text-dark-error" aria-hidden="true">error</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-error dark:text-dark-error tabular-nums" data-design-text-token="headline-lg">18</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">-4 today</span>
+            </div>
+          </div>
+
+          <!-- Avg Duration -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Avg Duration</span>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">timer</span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">1m 42s</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">-12s</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 2: PASS RATE LINE CHART + CI/CD PIPELINE STATUS WIDGET -->
+        <section class="grid grid-cols-[1.55fr_1fr] items-stretch gap-gutter-md">
+
+          <!-- Line Chart: Pass Rate Over Last 30 Days -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pass Rate — Last 30 Days</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Daily aggregated E2E suite pass percentage across Staging</p>
+              </div>
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                Target 95.0%
+              </span>
+            </div>
+
+            <!-- Inline SVG Line Chart -->
+            <div class="w-full">
+              <svg viewBox="0 0 640 190" class="w-full h-[180px] overflow-visible" role="img" aria-label="Line chart showing pass rate between 87% and 97% over the last 30 days">
+                <!-- Horizontal Gridlines -->
+                <line x1="36" y1="20" x2="628" y2="20" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="36" y1="60" x2="628" y2="60" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="36" y1="100" x2="628" y2="100" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-dasharray="3 3" stroke-width="1"></line>
+                <line x1="36" y1="140" x2="628" y2="140" stroke="currentColor" class="text-light-outline-variant dark:text-dark-outline-variant" stroke-width="1"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="0" y="24" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">100%</text>
+                <text x="6" y="64" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">95%</text>
+                <text x="6" y="104" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">90%</text>
+                <text x="6" y="144" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">85%</text>
+
+                <!-- Area Fill -->
+                <polygon points="36,112 78,96 120,104 162,84 204,88 246,72 288,120 330,92 372,76 414,68 456,74 498,58 540,62 582,52 628,66 628,140 36,140" class="fill-light-primary/10 dark:fill-dark-primary/15"></polygon>
+
+                <!-- Pass Rate Line -->
+                <polyline fill="none" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" class="stroke-light-primary dark:stroke-dark-primary" points="36,112 78,96 120,104 162,84 204,88 246,72 288,120 330,92 372,76 414,68 456,74 498,58 540,62 582,52 628,66"></polyline>
+
+                <!-- Key Data Points -->
+                <circle cx="288" cy="120" r="3.5" class="fill-light-error dark:fill-dark-error"></circle>
+                <circle cx="582" cy="52" r="3.5" class="fill-light-success dark:fill-dark-success"></circle>
+                <circle cx="628" cy="66" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+
+                <!-- X-Axis Labels -->
+                <text x="36" y="164" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">Nov 12</text>
+                <text x="184" y="164" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">Nov 20</text>
+                <text x="332" y="164" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">Nov 28</text>
+                <text x="480" y="164" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">Dec 05</text>
+                <text x="592" y="164" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant font-mono text-[11px]">Dec 11</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- CI/CD Pipeline Status Widget -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">CI/CD Pipeline Status</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">GitHub Actions</span>
+            </div>
+
+            <ul class="flex flex-col gap-gutter-sm">
+              <!-- Pipeline 1: Running -->
+              <li class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-md">feat/coupon-v2</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">#a84f2c</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Running</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1 font-mono text-mono-sm">
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container text-center">Build</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container text-center">Unit</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-center">E2E</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">Report</span>
+                </div>
+              </li>
+
+              <!-- Pipeline 2: Passed -->
+              <li class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-sm flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="material-symbols-outlined text-[15px] text-light-success dark:text-dark-success shrink-0" aria-hidden="true">check_circle</span>
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-md">main</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">#91d04e</span>
+                  </div>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">2m 14s</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span data-design-text-token="body-sm">All 4 stages passed</span>
+                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">18m ago</span>
+                </div>
+              </li>
+
+              <!-- Pipeline 3: Failed -->
+              <li class="rounded border border-light-error dark:border-dark-error bg-light-error-container/20 dark:bg-dark-error-container/20 p-gutter-sm flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="material-symbols-outlined text-[15px] text-light-error dark:text-dark-error shrink-0" aria-hidden="true">cancel</span>
+                    <span class="font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-md">fix/cart-tax-calc</span>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">#3c71b9</span>
+                  </div>
+                  <span class="px-1.5 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Failed</span>
+                </div>
+                <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  <span data-design-text-token="body-sm">2 assertions failed in E2E</span>
+                  <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">44m ago</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ROW 3: RECENT TEST RUNS LIST + FLAKY TESTS TABLE -->
+        <section class="grid grid-cols-[1fr_1.35fr] items-stretch gap-gutter-md">
+
+          <!-- Recent Test Runs List -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Recent Test Runs</h2>
+              <a href="#test-runs" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">View all</a>
+            </div>
+
+            <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#4812</span>
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Checkout &amp; Promo</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Staging · Chromium · 13/14 passed · 2m ago</div>
+                </div>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container shrink-0">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">error</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Failed</span>
+                </span>
+              </li>
+
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#4811</span>
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Auth &amp; SSO Session</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Staging · WebKit · 22/22 passed · 18m ago</div>
+                </div>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Passed</span>
+                </span>
+              </li>
+
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#4810</span>
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Catalog Search &amp; Filters</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Production · Chromium · 38/38 passed · 1h ago</div>
+                </div>
+                <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container shrink-0">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Passed</span>
+                </span>
+              </li>
+
+              <li class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#4809</span>
+                    <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Payment Gateway Webhooks</span>
+                  </div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="body-sm">Staging · Firefox · 15/16 passed · 2h ago</div>
+                </div>
+                <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container shrink-0">
+                  <span class="material-symbols-outlined text-[13px]" aria-hidden="true">warning</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Flaky</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Flaky Tests Table -->
+          <div class="h-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Flaky Tests</h2>
+              <span class="font-mono text-mono-sm text-light-warning dark:text-dark-warning tabular-nums" data-design-text-token="mono-sm">4 quarantined</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    <th class="py-1.5 pr-3 font-label text-label-sm" data-design-text-token="label-sm">Test Case</th>
+                    <th class="py-1.5 px-2 font-label text-label-sm" data-design-text-token="label-sm">Suite</th>
+                    <th class="py-1.5 px-2 font-label text-label-sm text-right" data-design-text-token="label-sm">Flake %</th>
+                    <th class="py-1.5 px-2 font-label text-label-sm" data-design-text-token="label-sm">Last 10</th>
+                    <th class="py-1.5 pl-2 font-label text-label-sm text-right" data-design-text-token="label-sm">Retries</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60">
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">TC-104 Apply Expired Coupon</td>
+                    <td class="py-2 px-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Checkout</td>
+                    <td class="py-2 px-2 font-mono text-mono-sm text-light-error dark:text-dark-error text-right tabular-nums" data-design-text-token="mono-sm">24.0%</td>
+                    <td class="py-2 px-2">
+                      <div class="flex items-center gap-0.5" aria-label="7 passed, 3 failed">
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </td>
+                    <td class="py-2 pl-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">1.6</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">TC-219 OAuth Token Refresh</td>
+                    <td class="py-2 px-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Auth</td>
+                    <td class="py-2 px-2 font-mono text-mono-sm text-light-warning dark:text-dark-warning text-right tabular-nums" data-design-text-token="mono-sm">14.5%</td>
+                    <td class="py-2 px-2">
+                      <div class="flex items-center gap-0.5" aria-label="8 passed, 2 failed">
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </td>
+                    <td class="py-2 pl-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">1.2</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">TC-308 Stripe 3DS Modal</td>
+                    <td class="py-2 px-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Payments</td>
+                    <td class="py-2 px-2 font-mono text-mono-sm text-light-warning dark:text-dark-warning text-right tabular-nums" data-design-text-token="mono-sm">11.0%</td>
+                    <td class="py-2 px-2">
+                      <div class="flex items-center gap-0.5" aria-label="9 passed, 1 failed">
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </td>
+                    <td class="py-2 pl-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">0.9</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-3 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">TC-087 Faceted Price Slider</td>
+                    <td class="py-2 px-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Search</td>
+                    <td class="py-2 px-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">6.2%</td>
+                    <td class="py-2 px-2">
+                      <div class="flex items-center gap-0.5" aria-label="9 passed, 1 failed">
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-error dark:bg-dark-error"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                        <span class="w-1.5 h-3 rounded-sm bg-light-success dark:bg-dark-success"></span>
+                      </div>
+                    </td>
+                    <td class="py-2 pl-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums" data-design-text-token="mono-sm">0.4</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- BOTTOM STATUS BAR (Shell Parity) -->
+    <footer class="h-7 shrink-0 px-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Execution</span>
+          <div class="w-36 h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[85%] bg-light-primary dark:bg-dark-primary rounded-full"></div>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6/7 steps</span>
+        </div>
+        <div class="flex items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1.42s</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-1 text-light-success dark:text-dark-success font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">5 Passed</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-light-error dark:text-dark-error font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>
+          <span data-design-text-token="label-sm">1 Failed</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-light-warning dark:text-dark-warning font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">skip_next</span>
+          <span data-design-text-token="label-sm">1 Skipped</span>
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      themeBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      const sidebar = document.getElementById('left-sidebar');
+      const sidebarToggle = document.getElementById('sidebar-toggle-btn');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      sidebarToggle.addEventListener('click', function () {
+        collapsed = !collapsed;
+        sidebar.style.width = collapsed ? '56px' : '240px';
+        sidebarLabels.forEach(function (el) {
+          el.hidden = collapsed;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

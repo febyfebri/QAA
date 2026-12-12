@@ -1,0 +1,11 @@
+{
+  "name": "qa-automation-management",
+  "private": true,
+  "packageManager": "bun@1.4.2",
+  "workspaces": ["apps/*", "workers/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter @qa/web dev",
+    "build": "bun run --filter '*' build",
+    "typecheck": "bun run --filter '*' typecheck"
+  }
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestFlow — Create Test Case Modal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'pane-resize': '200ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pane-resize': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pane-resize': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="modal-backdrop-root" class="relative min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DIMMED BACKGROUND: Test Cases List Shell -->
+    <div id="app-shell" aria-hidden="true" class="absolute inset-0 flex flex-col bg-light-surface dark:bg-dark-surface pointer-events-none select-none overflow-hidden">
+
+      <!-- Top Bar -->
+      <header class="h-12 shrink-0 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </div>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Acme Storefront</span>
+            <span class="material-symbols-outlined text-[14px] text-light-outline dark:text-dark-outline">chevron_right</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Test Cases</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+            <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning"></span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Staging</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary">public</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Chromium</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+            <span class="material-symbols-outlined text-[14px]">error</span>
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 Failed · 1.42s</span>
+          </span>
+          <div class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">SK</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex min-h-0">
+        <!-- Left Sidebar -->
+        <aside class="w-[240px] shrink-0 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between p-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">bolt</span>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">TestFlow</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container" data-design-text-token="mono-sm">v2.4</span>
+            </div>
+
+            <div class="w-full flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-light-primary dark:bg-dark-primary"></span>
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Acme Storefront</span>
+              </div>
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant">unfold_more</span>
+            </div>
+
+            <ul class="flex flex-col gap-0.5">
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">space_dashboard</span>
+                <span data-design-text-token="label-md">Dashboard</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">folder_open</span>
+                <span data-design-text-token="label-md">Test Suites</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">checklist</span>
+                <span data-design-text-token="label-md">Test Cases</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">play_circle</span>
+                <span data-design-text-token="label-md">Test Runs</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">dns</span>
+                <span data-design-text-token="label-md">Environments</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">analytics</span>
+                <span data-design-text-token="label-md">Reports</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <span data-design-text-token="label-md">Settings</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Suite Health</span>
+              <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">94.2%</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+              <div class="h-full w-[94%] bg-light-success dark:bg-dark-success rounded-full"></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Dimmed Test Cases List Content -->
+        <main class="flex-1 p-gutter-lg bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Test Cases</p>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">90</span>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]">add</span>
+              <span>New Test Case</span>
+            </div>
+          </div>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex items-center gap-gutter-sm">
+            <span class="px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Type: All</span>
+            <span class="px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Suite: All</span>
+            <span class="px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Status: All</span>
+          </div>
+
+          <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1024</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Checkout with saved Visa &amp; 3DS</span>
+              </div>
+              <span class="font-label text-label-sm text-light-error dark:text-dark-error">Failed</span>
+            </div>
+            <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1025</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">POST /v2/cart/apply-promo</span>
+              </div>
+              <span class="font-label text-label-sm text-light-success dark:text-dark-success">Passed</span>
+            </div>
+            <div class="px-gutter-md py-gutter-md flex items-center justify-between">
+              <div class="flex items-center gap-gutter-md">
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1026</span>
+                <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">OAuth2 SSO redirect &amp; session</span>
+              </div>
+              <span class="font-label text-label-sm text-light-warning dark:text-dark-warning">Flaky</span>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- SCRIM BACKDROP -->
+    <div class="absolute inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60 backdrop-blur-[1px]" aria-hidden="true"></div>
+
+    <!-- MODAL LAYER (560px) -->
+    <div class="relative z-20 min-h-[1024px] w-full flex items-center justify-center py-gutter-xl px-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div id="create-case-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle" class="w-full max-w-[560px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl flex flex-col">
+        <!-- MODAL HEADER -->
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-start justify-between gap-gutter-md">
+          <div>
+            <h1 id="modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Create Test Case</h1>
+            <p id="modal-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Choose how you want to test</p>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="theme-toggle-btn" data-component-id="button-icon-theme" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            </button>
+
+            <button id="modal-close-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- MODAL BODY -->
+        <div class="px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- Two Large Selectable Cards Side by Side -->
+          <div role="radiogroup" aria-label="Test case type" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+
+            <!-- Card 1: UI Test -->
+            <button id="card-ui-test" type="button" role="radio" aria-checked="false" data-type="ui" class="type-card group text-left p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary/5 dark:hover:bg-dark-primary/10 transition-all duration-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">web</span>
+                  </div>
+                  <span class="card-check material-symbols-outlined text-[20px] text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">UI Test</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Test user flows in a real browser</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Type</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Assert</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Screenshot</span>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-1.5 text-light-primary dark:text-dark-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">dock_to_left</span>
+                <span data-design-text-token="label-sm">Includes Aside Browser</span>
+              </div>
+            </button>
+
+            <!-- Card 2: API Test -->
+            <button id="card-api-test" type="button" role="radio" aria-checked="false" data-type="api" class="type-card group text-left p-gutter-lg rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-light-primary dark:hover:border-dark-primary hover:bg-light-primary/5 dark:hover:bg-dark-primary/10 transition-all duration-state-change flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <div class="w-10 h-10 rounded bg-light-success-container/50 dark:bg-dark-success-container/60 text-light-success dark:text-dark-success flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">electrical_services</span>
+                  </div>
+                  <span class="card-check material-symbols-outlined text-[20px] text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">radio_button_unchecked</span>
+                </div>
+
+                <div>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">API Test</h2>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Test endpoints without a browser</p>
+                </div>
+
+                <div class="flex flex-wrap gap-1 pt-1">
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Request</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Assertions</span>
+                  <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Chaining</span>
+                </div>
+              </div>
+
+              <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center gap-1.5 text-light-success dark:text-dark-success font-label text-label-sm">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bolt</span>
+                <span data-design-text-token="label-sm">No browser needed</span>
+              </div>
+            </button>
+
+          </div>
+
+          <!-- Secondary Row: Or start from -->
+          <div class="flex flex-col gap-gutter-sm pt-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Or start from</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+              <button type="button" class="start-from-btn flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-light-error dark:text-dark-error shrink-0" aria-hidden="true">radio_button_checked</span>
+                <span>Record from browser</span>
+              </button>
+
+              <button type="button" class="start-from-btn flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">upload_file</span>
+                <span>Import from Postman/OpenAPI</span>
+              </button>
+
+              <button type="button" class="start-from-btn flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">description</span>
+                <span>Import from Gherkin/CSV</span>
+              </button>
+
+              <button type="button" class="start-from-btn flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high text-left font-label text-label-sm text-light-on-surface dark:text-dark-on-surface transition-colors">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">content_copy</span>
+                <span>Duplicate existing</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- MODAL FOOTER -->
+        <div class="px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-b flex items-center justify-end gap-gutter-sm">
+          <button id="cancel-btn" data-component-id="button-ghost" data-component-type="button" data-component-variant="ghost" type="button" class="inline-flex items-center justify-center px-gutter-md py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Cancel</span>
+          </button>
+
+          <button id="continue-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-1.5 px-gutter-lg py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-label text-label-md transition-opacity duration-state-change">
+            <span data-design-text-token="label-md">Continue</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      const cards = Array.from(document.querySelectorAll('.type-card'));
+      const continueBtn = document.getElementById('continue-btn');
+
+      cards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          cards.forEach(function (c) {
+            const isSelected = c === card;
+            c.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+            c.classList.toggle('border-light-primary', isSelected);
+            c.classList.toggle('dark:border-dark-primary', isSelected);
+            c.classList.toggle('bg-light-primary/5', isSelected);
+            c.classList.toggle('dark:bg-dark-primary/10', isSelected);
+            c.classList.toggle('ring-1', isSelected);
+            c.classList.toggle('ring-light-primary', isSelected);
+            c.classList.toggle('dark:ring-dark-primary', isSelected);
+            c.classList.toggle('border-light-outline-variant', !isSelected);
+            c.classList.toggle('dark:border-dark-outline-variant', !isSelected);
+
+            const checkIcon = c.querySelector('.card-check');
+            if (checkIcon) {
+              checkIcon.textContent = isSelected ? 'check_circle' : 'radio_button_unchecked';
+              checkIcon.classList.toggle('text-light-primary', isSelected);
+              checkIcon.classList.toggle('dark:text-dark-primary', isSelected);
+              checkIcon.classList.toggle('text-light-outline-variant', !isSelected);
+              checkIcon.classList.toggle('dark:text-dark-outline-variant', !isSelected);
+            }
+          });
+
+          if (continueBtn) {
+            continueBtn.disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

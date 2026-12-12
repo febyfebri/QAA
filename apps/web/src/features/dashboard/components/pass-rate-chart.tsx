@@ -1,0 +1,8 @@
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { passRate } from '../dashboard-data';
+
+export function PassRateChart() {
+  return <Card className="rounded-lg shadow-none"><CardHeader className="flex-row items-start justify-between gap-3 p-3"><div><CardTitle className="text-sm">Pass Rate — Last 30 Days</CardTitle><CardDescription className="mt-1 text-xs">Daily E2E suite pass percentage across Staging</CardDescription></div><Badge variant="secondary" className="font-mono">Target 95.0%</Badge></CardHeader><CardContent className="h-52 px-2 pb-3"><ResponsiveContainer width="100%" height="100%"><AreaChart data={passRate} margin={{ top: 8, right: 12, bottom: 0, left: -18 }}><defs><linearGradient id="passArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--color-primary)" stopOpacity={0.2}/><stop offset="100%" stopColor="var(--color-primary)" stopOpacity={0.01}/></linearGradient></defs><CartesianGrid vertical={false} strokeDasharray="3 3" stroke="var(--color-border)"/><XAxis dataKey="day" tickLine={false} axisLine={false} tick={{ fontSize: 10 }} interval={3}/><YAxis domain={[85, 100]} tickLine={false} axisLine={false} tick={{ fontSize: 10 }} tickFormatter={(value: number) => value + '%'}/><Tooltip formatter={(value) => [value + '%', 'Pass rate']}/><Area type="monotone" dataKey="rate" stroke="var(--color-primary)" strokeWidth={2} fill="url(#passArea)"/></AreaChart></ResponsiveContainer></CardContent></Card>;
+}

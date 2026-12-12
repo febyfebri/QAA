@@ -1,0 +1,664 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestFlow — New Run Dialog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'pane-resize': '200ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pane-resize': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pane-resize': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="modal-backdrop-root" class="relative min-h-[1024px] w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- DIMMED BACKGROUND: Test Runs Page Shell -->
+    <div id="app-shell" aria-hidden="true" class="absolute inset-0 flex flex-col bg-light-surface dark:bg-dark-surface pointer-events-none select-none overflow-hidden">
+
+      <!-- Top Bar -->
+      <header class="h-12 shrink-0 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <div class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]">dock_to_right</span>
+          </div>
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Acme Storefront</span>
+            <span class="material-symbols-outlined text-[14px] text-light-outline dark:text-dark-outline">chevron_right</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Test Runs</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+            <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning"></span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Staging</span>
+          </div>
+          <div class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">SK</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Workspace Body -->
+      <div class="flex-1 flex min-h-0">
+        <!-- Left Sidebar -->
+        <aside class="w-[240px] shrink-0 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between p-gutter-md">
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]">bolt</span>
+                </div>
+                <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">TestFlow</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container" data-design-text-token="mono-sm">v2.4</span>
+            </div>
+
+            <ul class="flex flex-col gap-0.5">
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">space_dashboard</span>
+                <span>Dashboard</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">folder_open</span>
+                <span>Test Suites</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">checklist</span>
+                <span>Test Cases</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">play_circle</span>
+                <span>Test Runs</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">dns</span>
+                <span>Environments</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">analytics</span>
+                <span>Reports</span>
+              </li>
+              <li class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md">
+                <span class="material-symbols-outlined text-[18px]">settings</span>
+                <span>Settings</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Dimmed Test Runs Content -->
+        <main class="flex-1 p-gutter-lg bg-light-surface dark:bg-dark-surface flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <p class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Test Runs</p>
+            <div class="px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">+ New Run</div>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <div class="h-16 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container"></div>
+            <div class="h-16 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container"></div>
+            <div class="h-16 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container"></div>
+            <div class="h-16 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container"></div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- SCRIM BACKDROP -->
+    <div class="absolute inset-0 bg-light-scrim/50 dark:bg-dark-scrim/60 backdrop-blur-[1px]" aria-hidden="true"></div>
+
+    <!-- MODAL LAYER (640px) -->
+    <div class="relative z-20 min-h-[1024px] w-full flex items-start justify-center pt-gutter-xl pb-16 px-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div id="new-run-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-subtitle" class="w-full max-w-[640px] rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl flex flex-col">
+        <!-- MODAL HEADER -->
+        <div class="px-gutter-xl py-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-9 h-9 rounded bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary flex items-center justify-center shrink-0 mt-0.5">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            </div>
+            <div>
+              <h1 id="modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">New Run</h1>
+              <p id="modal-subtitle" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-design-text-token="body-sm">Select test scope, configure execution, and schedule</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="theme-toggle-btn" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-8 h-8 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors">
+              <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+            </button>
+            <button id="modal-close-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-8 h-8 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEPPER BAR -->
+        <div class="px-gutter-xl py-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-mono text-mono-sm flex items-center justify-center">1</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Select scope</span>
+          </div>
+          <span class="h-px flex-1 bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-mono text-mono-sm flex items-center justify-center">2</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Configuration</span>
+          </div>
+          <span class="h-px flex-1 bg-light-outline-variant dark:bg-dark-outline-variant" aria-hidden="true"></span>
+          <div class="flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-light-primary/15 dark:bg-dark-primary/20 text-light-primary dark:text-dark-primary font-mono text-mono-sm flex items-center justify-center">3</span>
+            <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Schedule</span>
+          </div>
+        </div>
+
+        <!-- MODAL BODY -->
+        <div class="px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+          <!-- STEP 1: SELECT SCOPE -->
+          <section aria-labelledby="step1-heading" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="step1-heading" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">1. Select scope</h2>
+              <span id="selected-tests-count" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">4 selected (2 UI, 2 API)</span>
+            </div>
+
+            <!-- 4 Radio Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              <label class="p-gutter-sm rounded border border-light-primary dark:border-dark-primary bg-light-primary/5 dark:bg-dark-primary/10 cursor-pointer flex flex-col gap-1 has-[:checked]:border-light-primary dark:has-[:checked]:border-dark-primary">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">folder_open</span>
+                  <input type="radio" name="runScope" value="suite" checked class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Suite</span>
+              </label>
+
+              <label class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer flex flex-col gap-1 has-[:checked]:border-light-primary dark:has-[:checked]:border-dark-primary has-[:checked]:bg-light-primary/5 dark:has-[:checked]:bg-dark-primary/10">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">checklist</span>
+                  <input type="radio" name="runScope" value="cases" class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Individual test cases</span>
+              </label>
+
+              <label class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer flex flex-col gap-1 has-[:checked]:border-light-primary dark:has-[:checked]:border-dark-primary has-[:checked]:bg-light-primary/5 dark:has-[:checked]:bg-dark-primary/10">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">label</span>
+                  <input type="radio" name="runScope" value="tag" class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">By tag</span>
+              </label>
+
+              <label class="p-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer flex flex-col gap-1 has-[:checked]:border-light-primary dark:has-[:checked]:border-dark-primary has-[:checked]:bg-light-primary/5 dark:has-[:checked]:bg-dark-primary/10">
+                <div class="flex items-center justify-between">
+                  <span class="material-symbols-outlined text-[16px] text-light-error dark:text-dark-error" aria-hidden="true">replay</span>
+                  <input type="radio" name="runScope" value="failed" class="text-light-primary dark:text-dark-primary focus:ring-light-primary">
+                </div>
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Failed from last run</span>
+              </label>
+            </div>
+
+            <!-- Searchable Tree with Checkboxes & UI/API Badges -->
+            <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden">
+              <div class="px-gutter-sm py-1.5 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+                <label for="scope-tree-search" class="sr-only">Search suites or test cases</label>
+                <input id="scope-tree-search" type="text" placeholder="Search suites or test cases..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+              </div>
+
+              <div class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <!-- Suite 1 -->
+                <div class="p-gutter-sm flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                      <span class="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">folder_open</span>
+                      <span>Core E-Commerce</span>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 cases</span>
+                  </div>
+                  <div class="pl-6 flex flex-col gap-1">
+                    <label class="scope-item flex items-center justify-between gap-2 py-0.5 cursor-pointer" data-text="TC-1024 Checkout with saved Visa &amp; 3DS">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" checked data-kind="ui" class="scope-cb rounded-sm text-light-primary dark:text-dark-primary">
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1024</span>
+                        <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Checkout with saved Visa &amp; 3DS</span>
+                      </span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm shrink-0">UI</span>
+                    </label>
+                    <label class="scope-item flex items-center justify-between gap-2 py-0.5 cursor-pointer" data-text="TC-1028 Guest checkout address autocomplete">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" checked data-kind="ui" class="scope-cb rounded-sm text-light-primary dark:text-dark-primary">
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1028</span>
+                        <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Guest checkout address autocomplete</span>
+                      </span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm shrink-0">UI</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Suite 2 -->
+                <div class="p-gutter-sm flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2 font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                      <span class="material-symbols-outlined text-[16px] text-light-success dark:text-dark-success" aria-hidden="true">folder_open</span>
+                      <span>API Contracts</span>
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 cases</span>
+                  </div>
+                  <div class="pl-6 flex flex-col gap-1">
+                    <label class="scope-item flex items-center justify-between gap-2 py-0.5 cursor-pointer" data-text="TC-1025 POST /v2/cart/apply-promo">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" checked data-kind="api" class="scope-cb rounded-sm text-light-primary dark:text-dark-primary">
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1025</span>
+                        <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">POST /v2/cart/apply-promo</span>
+                      </span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-success-container/50 dark:bg-dark-success-container/60 text-light-success dark:text-dark-success font-label text-label-sm shrink-0">API</span>
+                    </label>
+                    <label class="scope-item flex items-center justify-between gap-2 py-0.5 cursor-pointer" data-text="TC-1027 Stripe webhook signature verify">
+                      <span class="flex items-center gap-2 min-w-0">
+                        <input type="checkbox" checked data-kind="api" class="scope-cb rounded-sm text-light-primary dark:text-dark-primary">
+                        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">TC-1027</span>
+                        <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">Stripe webhook signature verify</span>
+                      </span>
+                      <span class="px-1.5 py-0.5 rounded-sm bg-light-success-container/50 dark:bg-dark-success-container/60 text-light-success dark:text-dark-success font-label text-label-sm shrink-0">API</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 2: CONFIGURATION -->
+          <section aria-labelledby="step2-heading" class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 id="step2-heading" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">2. Configuration</h2>
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Override suite settings</span>
+                <input type="checkbox" checked class="rounded-sm text-light-primary dark:text-dark-primary">
+              </label>
+            </div>
+
+            <!-- Environment & Data Set -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <label for="run-env" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Environment</label>
+                <select id="run-env" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-body text-body-sm">
+                  <option selected>Staging (staging.acme.shop)</option>
+                  <option>Production (acme.shop)</option>
+                  <option>Development (dev.acme.shop)</option>
+                </select>
+              </div>
+              <div class="flex flex-col gap-1">
+                <label for="run-dataset" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Data set</label>
+                <select id="run-dataset" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-body text-body-sm">
+                  <option selected>Default Staging Seed</option>
+                  <option>EU VAT Promo Matrix (CSV)</option>
+                  <option>None</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conditional UI Section (Visible when UI tests selected) -->
+            <div id="config-ui-section" class="rounded border border-light-primary/30 dark:border-dark-primary/30 bg-light-primary/5 dark:bg-dark-primary/10 p-gutter-sm flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">UI Execution (2 UI tests selected)</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm items-center">
+                <div class="flex items-center gap-2">
+                  <label class="inline-flex items-center gap-1 font-label text-label-sm"><input type="checkbox" checked class="rounded-sm text-light-primary"> Chromium</label>
+                  <label class="inline-flex items-center gap-1 font-label text-label-sm"><input type="checkbox" checked class="rounded-sm text-light-primary"> Firefox</label>
+                  <label class="inline-flex items-center gap-1 font-label text-label-sm"><input type="checkbox" class="rounded-sm text-light-primary"> WebKit</label>
+                </div>
+                <div class="inline-flex p-0.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container justify-self-start">
+                  <label class="px-2 py-0.5 rounded-sm cursor-pointer font-label text-label-sm has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary">
+                    <input type="radio" name="headedMode" value="headless" checked class="sr-only">
+                    <span>Headless</span>
+                  </label>
+                  <label class="px-2 py-0.5 rounded-sm cursor-pointer font-label text-label-sm has-[:checked]:bg-light-primary has-[:checked]:text-light-on-primary">
+                    <input type="radio" name="headedMode" value="headed" class="sr-only">
+                    <span>Headed</span>
+                  </label>
+                </div>
+                <select aria-label="Viewport" class="px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm">
+                  <option selected>1440 x 900</option>
+                  <option>1280 x 800</option>
+                  <option>390 x 844</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conditional API Section (Visible when API tests selected) -->
+            <div id="config-api-section" class="rounded border border-light-success/30 dark:border-dark-success/30 bg-light-success-container/20 dark:bg-dark-success-container/20 p-gutter-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-success dark:text-dark-success">API Execution (2 API tests selected)</span>
+              <div class="flex items-center gap-gutter-md">
+                <div class="flex items-center gap-1.5">
+                  <label for="api-req-timeout" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Timeout (ms):</label>
+                  <input id="api-req-timeout" type="number" value="10000" class="w-20 px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm">
+                </div>
+                <label class="inline-flex items-center gap-1.5 font-label text-label-sm cursor-pointer">
+                  <input type="checkbox" checked class="rounded-sm text-light-success dark:text-dark-success">
+                  <span>Validate SSL</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Parallel Workers Slider & Retries Stepper -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-center">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <label for="workers-slider" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Parallel workers</label>
+                  <span id="workers-val" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">4</span>
+                </div>
+                <input id="workers-slider" type="range" min="1" max="16" value="4" class="w-full accent-light-primary dark:accent-dark-primary">
+              </div>
+
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Retries on failure</span>
+                <div class="inline-flex items-center rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <button id="retry-dec" type="button" aria-label="Decrease retries" class="px-2.5 py-1 hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-mono text-mono-sm">-</button>
+                  <span id="retry-val" class="px-3 py-1 font-mono text-mono-sm tabular-nums border-x border-light-outline-variant dark:border-dark-outline-variant">2</span>
+                  <button id="retry-inc" type="button" aria-label="Increase retries" class="px-2.5 py-1 hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-mono text-mono-sm">+</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- STEP 3: SCHEDULE -->
+          <section aria-labelledby="step3-heading" class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <h2 id="step3-heading" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">3. Schedule</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <label class="flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-primary dark:border-dark-primary bg-light-primary/5 dark:bg-dark-primary/10 cursor-pointer has-[:checked]:border-light-primary">
+                <input type="radio" name="scheduleType" value="now" checked class="text-light-primary dark:text-dark-primary">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Run now</span>
+              </label>
+
+              <label class="flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary/5">
+                <input type="radio" name="scheduleType" value="later" class="text-light-primary dark:text-dark-primary">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Run later</span>
+              </label>
+
+              <label class="flex items-center gap-2 px-gutter-sm py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low cursor-pointer has-[:checked]:border-light-primary has-[:checked]:bg-light-primary/5">
+                <input type="radio" name="scheduleType" value="recurring" class="text-light-primary dark:text-dark-primary">
+                <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">Recurring (cron)</span>
+              </label>
+            </div>
+
+            <div id="schedule-later-row" hidden class="grid grid-cols-2 gap-gutter-sm pt-1">
+              <input type="date" aria-label="Schedule date" value="2026-12-12" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-mono-sm">
+              <input type="time" aria-label="Schedule time" value="02:00" class="px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-mono-sm">
+            </div>
+
+            <div id="schedule-cron-row" hidden class="flex items-center gap-gutter-sm pt-1">
+              <input type="text" aria-label="Cron expression" value="0 2 * * *" class="w-40 px-2.5 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low font-mono text-mono-sm">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Every day at 02:00</span>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- MODAL FOOTER -->
+        <div class="px-gutter-xl py-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low rounded-b flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <button type="button" class="px-gutter-md py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container font-label text-label-md">Back</button>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Est. ~2m 15s</span>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high font-label text-label-md">Cancel</button>
+            <button type="button" class="inline-flex items-center gap-1.5 px-gutter-lg py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 font-label text-label-md">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+              <span>Start Run</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeToggleBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Scope checkboxes -> update selected count + conditional UI/API config sections
+      const scopeCbs = Array.from(document.querySelectorAll('.scope-cb'));
+      const countEl = document.getElementById('selected-tests-count');
+      const uiSection = document.getElementById('config-ui-section');
+      const apiSection = document.getElementById('config-api-section');
+
+      function updateScope() {
+        let uiCount = 0;
+        let apiCount = 0;
+        scopeCbs.forEach(function (cb) {
+          if (cb.checked) {
+            if (cb.dataset.kind === 'ui') uiCount++;
+            if (cb.dataset.kind === 'api') apiCount++;
+          }
+        });
+        const total = uiCount + apiCount;
+        if (countEl) countEl.textContent = total + ' selected (' + uiCount + ' UI, ' + apiCount + ' API)';
+        if (uiSection) uiSection.hidden = uiCount === 0;
+        if (apiSection) apiSection.hidden = apiCount === 0;
+      }
+
+      scopeCbs.forEach(function (cb) {
+        cb.addEventListener('change', updateScope);
+      });
+
+      // Tree search
+      const searchInput = document.getElementById('scope-tree-search');
+      const scopeItems = Array.from(document.querySelectorAll('.scope-item'));
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          const q = searchInput.value.trim().toLowerCase();
+          scopeItems.forEach(function (item) {
+            item.hidden = q && !item.dataset.text.toLowerCase().includes(q);
+          });
+        });
+      }
+
+      // Workers slider & retries stepper
+      const slider = document.getElementById('workers-slider');
+      const workersVal = document.getElementById('workers-val');
+      if (slider && workersVal) {
+        slider.addEventListener('input', function () {
+          workersVal.textContent = slider.value;
+        });
+      }
+
+      const retryVal = document.getElementById('retry-val');
+      const retryDec = document.getElementById('retry-dec');
+      const retryInc = document.getElementById('retry-inc');
+      let retries = 2;
+      if (retryDec && retryInc && retryVal) {
+        retryDec.addEventListener('click', function () {
+          retries = Math.max(0, retries - 1);
+          retryVal.textContent = String(retries);
+        });
+        retryInc.addEventListener('click', function () {
+          retries = Math.min(5, retries + 1);
+          retryVal.textContent = String(retries);
+        });
+      }
+
+      // Schedule radio toggle
+      const laterRow = document.getElementById('schedule-later-row');
+      const cronRow = document.getElementById('schedule-cron-row');
+      document.querySelectorAll('input[name="scheduleType"]').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (laterRow) laterRow.hidden = radio.value !== 'later';
+          if (cronRow) cronRow.hidden = radio.value !== 'recurring';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

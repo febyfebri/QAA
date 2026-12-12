@@ -1,0 +1,859 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TestFlow — Environments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#58579B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B6B4FF',
+        'light-on-secondary-container': '#454386',
+        'light-tertiary': '#7E3000',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A44100',
+        'light-on-tertiary-container': '#FFD2BE',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#7FFC97',
+        'light-on-success-container': '#002109',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#2A276A',
+        'dark-secondary-container': '#413F82',
+        'dark-on-secondary-container': '#B0AEF9',
+        'dark-tertiary': '#FFB695',
+        'dark-on-tertiary': '#571F00',
+        'dark-tertiary-container': '#A44100',
+        'dark-on-tertiary-container': '#FFD2BE',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#4D44E3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#62DF7D',
+        'dark-on-success': '#003914',
+        'dark-success-container': '#005320',
+        'dark-on-success-container': '#7FFC97',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'pane-resize': '200ms',
+        'drawer-toggle': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'pane-resize': '0ms',
+        'drawer-toggle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'pane-resize': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    * { scrollbar-width: thin; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- Root 1440x900 IDE Workspace Shell -->
+  <div id="app-shell" class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- TOP BAR (Shell Parity) -->
+    <header class="h-12 shrink-0 px-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="sidebar-toggle-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle sidebar" class="inline-flex items-center justify-center w-7 h-7 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+        </button>
+
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1.5 min-w-0">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Acme Storefront</span>
+          <span class="material-symbols-outlined text-[14px] text-light-outline dark:text-dark-outline" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Environments</span>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+          <label for="env-select" class="sr-only">Environment</label>
+          <select id="env-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="staging" selected>Staging</option>
+            <option value="production">Production</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1.5 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+          <span class="material-symbols-outlined text-[15px] text-light-primary dark:text-dark-primary" aria-hidden="true">public</span>
+          <label for="browser-select" class="sr-only">Browser engine</label>
+          <select id="browser-select" class="bg-transparent border-0 p-0 pr-5 font-label text-label-md text-light-on-surface dark:text-dark-on-surface focus:ring-0 cursor-pointer">
+            <option value="chromium" selected>Chromium</option>
+            <option value="firefox">Firefox</option>
+            <option value="webkit">WebKit</option>
+          </select>
+        </div>
+
+        <span id="top-run-status" data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">1 Failed · 1.42s</span>
+        </span>
+
+        <button id="theme-toggle-btn" data-component-id="button-icon-theme" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light and dark mode" class="inline-flex items-center justify-center w-7 h-7 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <button type="button" aria-label="Sarah Kim account menu" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">SK</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- WORKSPACE BODY -->
+    <div class="flex-1 flex min-h-0 overflow-hidden">
+
+      <!-- LEFT SIDEBAR (240px, collapsible — Shell Parity) -->
+      <aside id="left-sidebar" class="w-[240px] shrink-0 min-h-[1024px] border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col justify-between transition-all duration-pane-resize ease-pane-resize" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-7 h-7 rounded bg-light-primary-container text-light-on-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              </div>
+              <span class="sidebar-label font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight truncate" data-design-text-token="title-md">TestFlow</span>
+            </div>
+            <span class="sidebar-label font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container" data-design-text-token="mono-sm">v2.4</span>
+          </div>
+
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container text-left hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high transition-colors duration-state-change ease-state-change">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-sm bg-light-primary dark:bg-dark-primary shrink-0" aria-hidden="true"></span>
+              <span class="sidebar-label font-label text-label-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-md">Acme Storefront</span>
+            </div>
+            <span class="sidebar-label material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" aria-hidden="true">unfold_more</span>
+          </button>
+
+          <nav aria-label="Main navigation">
+            <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="flex flex-col gap-0.5">
+              <li>
+                <a href="#dashboard" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">space_dashboard</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Dashboard</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-suites" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">folder_open</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Suites</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-cases" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">checklist</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Cases</span>
+                </a>
+              </li>
+              <li>
+                <a href="#test-runs" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">play_circle</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Test Runs</span>
+                </a>
+              </li>
+              <li>
+                <a href="#environments" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded bg-light-surface-container dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">dns</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Environments</span>
+                </a>
+              </li>
+              <li>
+                <a href="#reports" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">analytics</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Reports</span>
+                </a>
+              </li>
+              <li>
+                <a href="#settings" class="flex items-center gap-gutter-sm px-gutter-sm py-1.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-md transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+                  <span class="sidebar-label" data-design-text-token="label-md">Settings</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="sidebar-label p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between text-light-on-surface-variant dark:text-dark-on-surface-variant mb-1">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Suite Health</span>
+            <span class="font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums" data-design-text-token="mono-sm">94.2%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[94%] bg-light-success dark:bg-dark-success rounded-full"></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN MASTER-DETAIL ENVIRONMENTS WORKSPACE -->
+      <main class="flex-1 min-w-0 flex overflow-hidden bg-light-surface dark:bg-dark-surface">
+
+        <!-- MASTER LEFT PANE (320px) -->
+        <section aria-label="Environments list" class="w-[320px] shrink-0 border-r border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col">
+          <div class="p-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Environments</h1>
+              <button id="btn-new-env" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90 transition-opacity duration-state-change">
+                <span data-design-text-token="label-sm">+ New Environment</span>
+              </button>
+            </div>
+
+            <!-- Search Field -->
+            <div class="flex items-center gap-1.5 px-gutter-sm py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[16px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search</span>
+              <label for="env-search" class="sr-only">Search environments</label>
+              <input id="env-search" type="text" placeholder="Search environments..." class="w-full bg-transparent border-0 p-0 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:ring-0">
+            </div>
+          </div>
+
+          <!-- Environment Cards -->
+          <div class="flex-1 overflow-y-auto p-gutter-sm flex flex-col gap-gutter-sm">
+            <!-- Card 1: Local (Offline) -->
+            <button type="button" data-env-id="local" data-env-name="Local" data-env-url="http://localhost:3000" data-env-desc="Developer workstation instance with local Docker mock services." class="env-card w-full text-left rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-col gap-1.5 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-error dark:bg-dark-error shrink-0" title="Offline" aria-label="Offline"></span>
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Local</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Isolated</span>
+              </div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">http://localhost:3000</div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>Offline</span>
+                <span>Checked 12m ago</span>
+              </div>
+            </button>
+
+            <!-- Card 2: Development (Degraded) -->
+            <button type="button" data-env-id="development" data-env-name="Development" data-env-url="https://dev.acme.internal" data-env-desc="Continuous integration preview deployed from main branch commits." class="env-card w-full text-left rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-col gap-1.5 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning shrink-0" title="Degraded" aria-label="Degraded"></span>
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Development</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CI</span>
+              </div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">https://dev.acme.internal</div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>Degraded (480ms)</span>
+                <span>Checked 3m ago</span>
+              </div>
+            </button>
+
+            <!-- Card 3: Staging (Selected, Online, Default) -->
+            <button type="button" data-env-id="staging" data-env-name="Staging" data-env-url="https://staging.acme.dev" data-env-desc="Pre-production release verification environment mirroring Production data." aria-pressed="true" class="env-card w-full text-left rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-sm flex flex-col gap-1.5 transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success shrink-0" title="Online" aria-label="Online"></span>
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Staging</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Default</span>
+              </div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">https://staging.acme.dev</div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>Online (42ms)</span>
+                <span>Checked 1m ago</span>
+              </div>
+            </button>
+
+            <!-- Card 4: Production (Online, Protected) -->
+            <button type="button" data-env-id="production" data-env-name="Production" data-env-url="https://shop.acme.com" data-env-desc="Live customer storefront. Read-only smoke checks permitted." class="env-card w-full text-left rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-col gap-1.5 hover:border-light-primary dark:hover:border-dark-primary transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success shrink-0" title="Online" aria-label="Online"></span>
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Production</span>
+                </div>
+                <span class="px-1.5 py-0.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container font-label text-label-sm text-light-on-warning-container dark:text-dark-on-warning-container" data-design-text-token="label-sm">Protected</span>
+              </div>
+              <div class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="mono-sm">https://shop.acme.com</div>
+              <div class="flex items-center justify-between font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+                <span>Online (28ms)</span>
+                <span>Checked 45s ago</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- DETAIL RIGHT PANE -->
+        <section aria-label="Environment configuration" class="flex-1 min-w-0 flex flex-col overflow-hidden bg-light-surface dark:bg-dark-surface">
+
+          <!-- Detail Header + Tabs -->
+          <div class="px-gutter-lg pt-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex flex-col gap-gutter-sm shrink-0">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-light-success dark:bg-dark-success shrink-0" aria-hidden="true"></span>
+                <h2 id="detail-env-title" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="headline-lg">Staging</h2>
+                <span class="px-2 py-0.5 rounded-sm bg-light-primary/10 dark:bg-dark-primary/15 text-light-primary dark:text-dark-primary font-label text-label-sm" data-design-text-token="label-sm">Default</span>
+              </div>
+              <span id="detail-env-url-chip" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">https://staging.acme.dev</span>
+            </div>
+
+            <!-- 5 Detail Tabs -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Environment settings tabs" class="flex items-center gap-gutter-md">
+                <button role="tab" id="tab-general" aria-selected="true" aria-controls="panel-general" tabindex="0" class="env-tab py-2 border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span data-design-text-token="label-md">General</span>
+                </button>
+                <button role="tab" id="tab-variables" aria-selected="false" aria-controls="panel-variables" tabindex="-1" class="env-tab py-2 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Variables</span>
+                </button>
+                <button role="tab" id="tab-credentials" aria-selected="false" aria-controls="panel-credentials" tabindex="-1" class="env-tab py-2 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Credentials</span>
+                </button>
+                <button role="tab" id="tab-browsers" aria-selected="false" aria-controls="panel-browsers" tabindex="-1" class="env-tab py-2 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Browsers &amp; Devices</span>
+                </button>
+                <button role="tab" id="tab-hooks" aria-selected="false" aria-controls="panel-hooks" tabindex="-1" class="env-tab py-2 border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">
+                  <span data-design-text-token="label-md">Hooks</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Scrollable Tab Content Area -->
+          <div class="flex-1 overflow-y-auto p-gutter-lg">
+
+            <!-- TAB 1: GENERAL -->
+            <div role="tabpanel" id="panel-general" aria-labelledby="tab-general" class="env-panel max-w-2xl flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <div>
+                  <label for="input-env-name" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Environment Name</label>
+                  <input id="input-env-name" type="text" value="Staging" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+                <div>
+                  <label for="input-base-url" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Base URL</label>
+                  <input id="input-base-url" type="url" value="https://staging.acme.dev" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface">
+                </div>
+              </div>
+
+              <div>
+                <label for="input-env-desc" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Description</label>
+                <textarea id="input-env-desc" rows="2" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-body text-body-md text-light-on-surface dark:text-dark-on-surface">Pre-production release verification environment mirroring Production data.</textarea>
+              </div>
+
+              <div class="grid grid-cols-3 gap-gutter-md">
+                <div>
+                  <label for="input-step-timeout" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Step Timeout (ms)</label>
+                  <input id="input-step-timeout" type="number" value="10000" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                </div>
+                <div>
+                  <label for="input-nav-timeout" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Navigation Timeout (ms)</label>
+                  <input id="input-nav-timeout" type="number" value="30000" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                </div>
+                <div>
+                  <label for="input-retry-count" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1">Retry Count</label>
+                  <input id="input-retry-count" type="number" value="2" min="0" max="5" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container px-gutter-sm py-1.5 font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                </div>
+              </div>
+
+              <!-- Test Connection Bar -->
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <button id="btn-test-conn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center gap-1.5 px-gutter-md py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">network_check</span>
+                    <span data-design-text-token="label-md">Test Connection</span>
+                  </button>
+                  <span id="conn-result" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    <span>200 OK · 42ms</span>
+                  </span>
+                </div>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">TLS 1.3 verified</span>
+              </div>
+            </div>
+
+            <!-- TAB 2: VARIABLES -->
+            <div role="tabpanel" id="panel-variables" aria-labelledby="tab-variables" hidden class="env-panel flex flex-col gap-gutter-md">
+              <!-- Encryption Banner -->
+              <div role="note" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-gutter-md py-2 flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">lock</span>
+                <span class="font-body text-body-sm" data-design-text-token="body-sm">Secrets are encrypted and never shown in logs.</span>
+              </div>
+
+              <!-- Variables Toolbar -->
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">4 environment variables</span>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">upload_file</span>
+                    <span data-design-text-token="label-sm">Import .env</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container font-label text-label-sm hover:bg-light-surface-container-low">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">download</span>
+                    <span data-design-text-token="label-sm">Export</span>
+                  </button>
+                  <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">add</span>
+                    <span data-design-text-token="label-sm">Add Variable</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Editable Key-Value Table -->
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Key</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Value</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Type</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Scope</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60">
+                    <tr>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">API_BASE_URL</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">https://api.staging.acme.dev/v2</td>
+                      <td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm">plain</span></td>
+                      <td class="px-gutter-md py-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Global</td>
+                      <td class="px-gutter-md py-2 text-right">
+                        <button type="button" aria-label="Variable row actions" class="p-1 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">STRIPE_TEST_KEY</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">
+                        <div class="flex items-center gap-2">
+                          <span class="secret-val" data-secret="sk_test_51N9xK2L8vQp">••••••••••••</span>
+                          <button type="button" class="reveal-btn text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary" aria-label="Reveal secret">
+                            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                          </button>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-mono text-mono-sm">secret</span></td>
+                      <td class="px-gutter-md py-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Checkout</td>
+                      <td class="px-gutter-md py-2 text-right">
+                        <button type="button" aria-label="Variable row actions" class="p-1 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">OAUTH_CLIENT_SECRET</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">
+                        <div class="flex items-center gap-2">
+                          <span class="secret-val" data-secret="tf_sec_9982a4c1e0">••••••••••••</span>
+                          <button type="button" class="reveal-btn text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary" aria-label="Reveal secret">
+                            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">visibility</span>
+                          </button>
+                        </div>
+                      </td>
+                      <td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container font-mono text-mono-sm">secret</span></td>
+                      <td class="px-gutter-md py-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Auth</td>
+                      <td class="px-gutter-md py-2 text-right">
+                        <button type="button" aria-label="Variable row actions" class="p-1 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">FEATURE_COUPON_V2</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">true</td>
+                      <td class="px-gutter-md py-2"><span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm">plain</span></td>
+                      <td class="px-gutter-md py-2 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Global</td>
+                      <td class="px-gutter-md py-2 text-right">
+                        <button type="button" aria-label="Variable row actions" class="p-1 rounded hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[16px]">more_horiz</span></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 3: CREDENTIALS -->
+            <div role="tabpanel" id="panel-credentials" aria-labelledby="tab-credentials" hidden class="env-panel flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pre-seeded QA accounts for automated login fixtures</span>
+                <button type="button" class="inline-flex items-center gap-1 px-gutter-sm py-1 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm hover:opacity-90">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">person_add</span>
+                  <span data-design-text-token="label-sm">Add Credential</span>
+                </button>
+              </div>
+
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Role</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Username</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm">Password</th>
+                      <th class="px-gutter-md py-2 font-label text-label-sm text-right">Last Used</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-light-outline-variant/60 dark:divide-dark-outline-variant/60">
+                    <tr>
+                      <td class="px-gutter-md py-2 font-label text-label-md">Standard Shopper</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">qa.shopper@acme.dev</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">••••••••••••</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums">2m ago</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2 font-label text-label-md">VIP Member</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">qa.vip@acme.dev</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">••••••••••••</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums">18m ago</td>
+                    </tr>
+                    <tr>
+                      <td class="px-gutter-md py-2 font-label text-label-md">Store Admin</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">qa.admin@acme.dev</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm">••••••••••••</td>
+                      <td class="px-gutter-md py-2 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-right tabular-nums">1h ago</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- TAB 4: BROWSERS & DEVICES -->
+            <div role="tabpanel" id="panel-browsers" aria-labelledby="tab-browsers" hidden class="env-panel max-w-2xl flex flex-col gap-gutter-lg">
+              <div>
+                <h3 class="font-headline text-title-md mb-2">Target Browser Engines</h3>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="flex items-center gap-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm cursor-pointer">
+                    <input type="checkbox" checked class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-md">Chromium</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm cursor-pointer">
+                    <input type="checkbox" checked class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-md">Firefox</span>
+                  </label>
+                  <label class="flex items-center gap-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm cursor-pointer">
+                    <input type="checkbox" class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    <span class="font-label text-label-md">WebKit</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <h3 class="font-headline text-title-md mb-2">Device Preset Grid</h3>
+                <div class="grid grid-cols-3 gap-gutter-sm">
+                  <label class="rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container-high p-gutter-sm flex flex-col gap-1 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md">Desktop 1440</span>
+                      <input type="checkbox" checked class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">1440 × 900</span>
+                  </label>
+                  <label class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-col gap-1 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md">Tablet 768</span>
+                      <input type="checkbox" checked class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">768 × 1024</span>
+                  </label>
+                  <label class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm flex flex-col gap-1 cursor-pointer">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-md">Mobile 375</span>
+                      <input type="checkbox" class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                    </div>
+                    <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">375 × 812</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-md flex items-center justify-between">
+                <div>
+                  <div class="font-label text-label-md">Execution Mode</div>
+                  <div class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Run headless in CI or headed for local Aside Browser debugging</div>
+                </div>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" checked class="dirty-watch rounded-sm border-light-outline-variant text-light-primary focus:ring-light-primary">
+                  <span class="font-label text-label-md">Headless</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- TAB 5: HOOKS -->
+            <div role="tabpanel" id="panel-hooks" aria-labelledby="tab-hooks" hidden class="env-panel max-w-3xl flex flex-col gap-gutter-md">
+              <div>
+                <label for="hook-setup" class="block font-label text-label-md mb-1">Global Setup Hook (beforeAll)</label>
+                <textarea id="hook-setup" rows="5" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">export async function setup({ request, baseURL }) {
+  await request.post(`${baseURL}/api/v2/qa/seed-cart`, {
+    data: { coupon: &#39;SPRING2023&#39;, expired: true }
+  });
+}</textarea>
+              </div>
+              <div>
+                <label for="hook-teardown" class="block font-label text-label-md mb-1">Global Teardown Hook (afterAll)</label>
+                <textarea id="hook-teardown" rows="4" class="dirty-watch w-full rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-sm font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">export async function teardown({ request, baseURL }) {
+  await request.delete(`${baseURL}/api/v2/qa/cleanup-session`);
+}</textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- STICKY BOTTOM ACTION BAR -->
+          <div class="shrink-0 px-gutter-lg py-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+            <div id="unsaved-indicator" class="flex items-center gap-2 text-light-warning dark:text-dark-warning">
+              <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Unsaved changes</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="btn-discard" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="px-gutter-md py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+                <span data-design-text-token="label-md">Discard</span>
+              </button>
+              <button id="btn-save" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="px-gutter-md py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md hover:opacity-90">
+                <span data-design-text-token="label-md">Save Changes</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+    <!-- BOTTOM STATUS BAR (Shell Parity) -->
+    <footer class="h-7 shrink-0 px-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Execution</span>
+          <div class="w-36 h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-high overflow-hidden">
+            <div class="h-full w-[85%] bg-light-primary dark:bg-dark-primary rounded-full"></div>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">6/7 steps</span>
+        </div>
+        <div class="flex items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">timer</span>
+          <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1.42s</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center gap-1 text-light-success dark:text-dark-success font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+          <span data-design-text-token="label-sm">5 Passed</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-light-error dark:text-dark-error font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">cancel</span>
+          <span data-design-text-token="label-sm">1 Failed</span>
+        </span>
+        <span class="inline-flex items-center gap-1 text-light-warning dark:text-dark-warning font-label text-label-sm tabular-nums">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">skip_next</span>
+          <span data-design-text-token="label-sm">1 Skipped</span>
+        </span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      themeBtn.addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      const sidebar = document.getElementById('left-sidebar');
+      const sidebarToggle = document.getElementById('sidebar-toggle-btn');
+      const sidebarLabels = document.querySelectorAll('.sidebar-label');
+      let collapsed = false;
+      sidebarToggle.addEventListener('click', function () {
+        collapsed = !collapsed;
+        sidebar.style.width = collapsed ? '56px' : '240px';
+        sidebarLabels.forEach(function (el) {
+          el.hidden = collapsed;
+        });
+      });
+
+      // Detail Tabs
+      const tabs = document.querySelectorAll('.env-tab');
+      const panels = document.querySelectorAll('.env-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          tab.classList.add('border-light-primary', 'dark:border-dark-primary', 'text-light-primary', 'dark:text-dark-primary');
+
+          const targetId = tab.getAttribute('aria-controls');
+          panels.forEach(function (p) {
+            p.hidden = p.id !== targetId;
+          });
+        });
+      });
+
+      // Environment master-detail selection
+      const envCards = document.querySelectorAll('.env-card');
+      const detailTitle = document.getElementById('detail-env-title');
+      const detailUrlChip = document.getElementById('detail-env-url-chip');
+      const inputName = document.getElementById('input-env-name');
+      const inputUrl = document.getElementById('input-base-url');
+      const inputDesc = document.getElementById('input-env-desc');
+
+      envCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          envCards.forEach(function (c) {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('border-light-primary', 'dark:border-dark-primary', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-high');
+            c.classList.add('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-lowest', 'dark:bg-dark-surface-container');
+          });
+          card.setAttribute('aria-pressed', 'true');
+          card.classList.remove('border-light-outline-variant', 'dark:border-dark-outline-variant', 'bg-light-surface-container-lowest', 'dark:bg-dark-surface-container');
+          card.classList.add('border-light-primary', 'dark:border-dark-primary', 'bg-light-surface-container-low', 'dark:bg-dark-surface-container-high');
+
+          detailTitle.textContent = card.dataset.envName;
+          detailUrlChip.textContent = card.dataset.envUrl;
+          inputName.value = card.dataset.envName;
+          inputUrl.value = card.dataset.envUrl;
+          inputDesc.value = card.dataset.envDesc;
+        });
+      });
+
+      // Secret reveal toggle
+      document.querySelectorAll('.reveal-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valSpan = btn.parentElement.querySelector('.secret-val');
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const revealed = valSpan.textContent !== '••••••••••••';
+          valSpan.textContent = revealed ? '••••••••••••' : valSpan.dataset.secret;
+          icon.textContent = revealed ? 'visibility' : 'visibility_off';
+        });
+      });
+
+      // Unsaved changes indicator
+      const unsaved = document.getElementById('unsaved-indicator');
+      document.getElementById('btn-save').addEventListener('click', function () {
+        unsaved.hidden = true;
+      });
+      document.getElementById('btn-discard').addEventListener('click', function () {
+        unsaved.hidden = true;
+      });
+      document.querySelectorAll('.dirty-watch').forEach(function (el) {
+        el.addEventListener('input', function () { unsaved.hidden = false; });
+        el.addEventListener('change', function () { unsaved.hidden = false; });
+      });
+    })();
+  </script>
+
+
+</body></html>
