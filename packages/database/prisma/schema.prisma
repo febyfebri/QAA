@@ -100,6 +100,7 @@ model TestCase {
   jiraKey         String      @default("")
   steps           Json        @default("[]")
   apiSteps        Json        @default("[]")
+  code            Json        @default("{}")
   dataParameters  Json        @default("[]")
   preconditions   Json        @default("[]")
   settings        Json        @default("{}")

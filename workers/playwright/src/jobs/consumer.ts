@@ -1,10 +1,11 @@
 import { Worker } from 'bullmq';
 import Redis from 'ioredis';
 import { createPrismaClient, type PrismaClient } from '@qa/database';
-import { parseApiRunJob, parsePlaywrightJob } from '@qa/shared';
+import { parseApiRunJob, parseCodeRunJob, parsePlaywrightJob } from '@qa/shared';
 import type { WorkerConfig } from '../config';
 import type { Logger } from '../lib/logger';
 import { runApiJob } from '../runner/run-api-job';
+import { runCodeJob } from '../runner/run-code-job';
 import { runJob } from '../runner/run-job';
 import { createJobResult, toErrorMessage } from '../runner/reporter';
 import { markRunFailed, markRunRunning, saveRunResult } from './run-store';
@@ -21,12 +22,12 @@ function runIdFromPayload(payload: unknown): string | null {
   return typeof runId === 'string' && runId.length > 0 ? runId : null;
 }
 
-function isApiJob(payload: unknown): boolean {
-  return (
-    typeof payload === 'object'
-    && payload !== null
-    && (payload as { kind?: unknown }).kind === 'api'
-  );
+function jobKind(payload: unknown): 'api' | 'code' | null {
+  if (typeof payload !== 'object' || payload === null) {
+    return null;
+  }
+  const kind = (payload as { kind?: unknown }).kind;
+  return kind === 'api' || kind === 'code' ? kind : null;
 }
 
 async function loadSecretVariables(
@@ -63,7 +64,8 @@ export async function startQueueConsumer(
   const worker = new Worker(
     config.queueName,
     async (queueJob) => {
-      if (isApiJob(queueJob.data)) {
+      const kind = jobKind(queueJob.data);
+      if (kind === 'api') {
         const apiJob = parseApiRunJob(queueJob.data);
         await markRunRunning(prisma, apiJob);
         const secretVariables = await loadSecretVariables(prisma, apiJob.environment.id);
@@ -71,6 +73,20 @@ export async function startQueueConsumer(
         const tests = await runApiJob(apiJob, { logger, secretVariables });
         const result = createJobResult(apiJob.runId, startedAt, tests);
         await saveRunResult(prisma, apiJob.runId, result);
+        return result;
+      }
+      if (kind === 'code') {
+        const codeJob = parseCodeRunJob(queueJob.data);
+        await markRunRunning(prisma, codeJob);
+        const secretVariables = await loadSecretVariables(prisma, codeJob.environment.id);
+        const startedAt = new Date();
+        const test = await runCodeJob(codeJob, {
+          logger,
+          workspaceRoot: config.workspaceRoot,
+          secretVariables,
+        });
+        const result = createJobResult(codeJob.runId, startedAt, [test]);
+        await saveRunResult(prisma, codeJob.runId, result);
         return result;
       }
 

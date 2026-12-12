@@ -7,13 +7,16 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  ValidateNested,
 } from 'class-validator';
+import { Type } from 'class-transformer';
 import {
   TEST_CASE_PRIORITIES,
   TEST_CASE_STATUSES,
   TEST_CASE_TYPES,
   type TestCaseSettings,
 } from '../test-case.constants';
+import { TestCaseCodeDto } from './test-case-code.dto';
 
 export class CreateTestCaseDto {
   @ApiPropertyOptional({ description: 'Kode tampilan. Dibuat otomatis jika kosong.', example: 'TC-1024', maxLength: 40 })
@@ -87,6 +90,12 @@ export class CreateTestCaseDto {
   @ArrayMaxSize(100)
   @IsObject({ each: true })
   apiSteps?: Record<string, unknown>[];
+
+  @ApiPropertyOptional({ description: 'Kode Playwright (entry + files).', type: TestCaseCodeDto })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => TestCaseCodeDto)
+  code?: TestCaseCodeDto;
 
   @ApiPropertyOptional({ description: 'Data-driven parameters.', type: [Object] })
   @IsOptional()

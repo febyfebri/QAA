@@ -9,6 +9,7 @@ import type {
   ApiRunJob,
   ApiStepDefinition,
   ApiTestCaseDefinition,
+  CodeRunJob,
   PlaywrightJob,
   TestStep,
 } from '@qa/shared';
@@ -63,6 +64,27 @@ function toKeyValues(value: unknown): { key: string; value: string; enabled: boo
     value: asString(item.value),
     enabled: item.enabled !== false,
   }));
+}
+
+interface ParsedCode {
+  entry: string;
+  files: { path: string; content: string }[];
+}
+
+function parseCode(value: unknown): ParsedCode {
+  if (!isRecord(value)) {
+    return { entry: '', files: [] };
+  }
+  const files = Array.isArray(value.files)
+    ? value.files
+        .filter(isRecord)
+        .map((file) => ({
+          path: asString(file.path),
+          content: asString(file.content),
+        }))
+        .filter((file) => file.path.length > 0)
+    : [];
+  return { entry: asString(value.entry), files };
 }
 
 function toApiStep(input: unknown): ApiStepDefinition | null {
@@ -301,7 +323,13 @@ export class TestRunsService {
 
     const tests: JobTest[] = [];
     const apiTests: ApiTestCaseDefinition[] = [];
+    const codeTests: { testCaseId: string; code: ParsedCode }[] = [];
     for (const testCase of orderedCases) {
+      const code = parseCode(testCase.code);
+      if (code.entry.length > 0 && code.files.length > 0) {
+        codeTests.push({ testCaseId: testCase.id, code });
+        continue;
+      }
       if (testCase.type === 'API') {
         const rawApiSteps = Array.isArray(testCase.apiSteps) ? testCase.apiSteps : [];
         const steps = rawApiSteps
@@ -382,6 +410,28 @@ export class TestRunsService {
       };
       jobs.push({ name: 'run', data: uiJob });
     }
+    for (const { testCaseId, code } of codeTests) {
+      const entry = code.files.some((file) => file.path === code.entry)
+        ? code.entry
+        : code.files[0]!.path;
+      const codeJob: CodeRunJob = {
+        schemaVersion: 1,
+        kind: 'code',
+        runId,
+        projectId,
+        testCaseIds: [testCaseId],
+        environment: { id: environment.id, name: environment.name },
+        baseUrl,
+        timeoutMs,
+        variables: environment.variables
+          .filter((variable) => variable.type !== 'secret')
+          .map((variable) => ({ key: variable.key, value: variable.value })),
+        entry,
+        files: code.files,
+      };
+      jobs.push({ name: `code-${testCaseId}`, data: codeJob });
+    }
+
     if (apiTests.length > 0) {
       const apiJob: ApiRunJob = {
         schemaVersion: 1,

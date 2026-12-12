@@ -78,6 +78,9 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
   const [steps, setSteps] = useState<Step[]>([]);
   const [activeStepId, setActiveStepId] = useState(0);
   const [hydrated, setHydrated] = useState(false);
+  const [codePath, setCodePath] = useState('tests/run.ts');
+  const [codeContent, setCodeContent] = useState('');
+  const [codeFiles, setCodeFiles] = useState<{ path: string; content: string }[]>([]);
 
   useEffect(() => {
     if (!existing || hydrated) return;
@@ -92,6 +95,12 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
     setSettings({ ...defaultSettings, ...existing.settings });
     setSteps(existing.steps.map((step, index) => ({ id: index + 1, action: step.action, target: step.target, value: step.value, expected: step.expected, enabled: step.enabled })));
     setActiveStepId(existing.steps.length > 0 ? existing.steps.length : 1);
+    setCodeFiles(existing.code.files);
+    const entryFile = existing.code.files.find((file) => file.path === existing.code.entry) ?? existing.code.files[0];
+    if (entryFile) {
+      setCodePath(entryFile.path);
+      setCodeContent(entryFile.content);
+    }
     setHydrated(true);
   }, [existing, hydrated]);
 
@@ -137,6 +146,15 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
       owner,
       jiraKey,
       steps: steps.map((step) => ({ id: String(step.id), action: step.action, target: step.target, value: step.value, expected: step.expected, enabled: step.enabled })),
+      code: codeContent.trim()
+        ? {
+            entry: codePath.trim(),
+            files: [
+              { path: codePath.trim(), content: codeContent },
+              ...codeFiles.filter((file) => file.path !== codePath.trim()),
+            ],
+          }
+        : { entry: '', files: [] },
       settings,
     };
     try {
@@ -405,9 +423,28 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
                   })}
                 </div>
               ) : (
-                <pre className="overflow-x-auto rounded border border-border bg-card p-3 font-mono text-[11px] leading-relaxed">
-                  {generatedCode}
-                </pre>
+                <div className="flex flex-col gap-2">
+                  <label className="flex flex-col gap-1">
+                    <span className="text-[11px] font-medium text-muted-foreground">Entry file</span>
+                    <input
+                      aria-label="Entry file"
+                      value={codePath}
+                      onChange={(e) => setCodePath(e.target.value)}
+                      className="w-full rounded border border-border bg-card px-2 py-1 font-mono text-[11px] outline-none focus:border-primary"
+                    />
+                  </label>
+                  <textarea
+                    aria-label="Kode Playwright"
+                    value={codeContent}
+                    onChange={(e) => setCodeContent(e.target.value)}
+                    placeholder={generatedCode}
+                    spellCheck={false}
+                    className="min-h-[320px] w-full resize-y rounded border border-border bg-card p-3 font-mono text-[11px] leading-relaxed outline-none focus:border-primary"
+                  />
+                  <p className="text-[11px] text-muted-foreground">
+                    Entry harus mengekspor default function atau run() yang menerima {'{ page, context, request, env }'}. Kode dijalankan di sandbox worker.
+                  </p>
+                </div>
               )}
             </div>
           )}

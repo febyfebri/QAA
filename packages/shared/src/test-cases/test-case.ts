@@ -62,6 +62,16 @@ export interface ApiTestCaseStep {
   extractions: ApiExtraction[];
 }
 
+export interface TestCaseCodeFile {
+  path: string;
+  content: string;
+}
+
+export interface TestCaseCode {
+  entry: string;
+  files: TestCaseCodeFile[];
+}
+
 export interface TestCaseSettings {
   browsers: TestCaseBrowser[];
   viewport: string;
@@ -84,6 +94,7 @@ export interface TestCaseContract {
   jiraKey: string;
   steps: UiTestCaseStep[];
   apiSteps: ApiTestCaseStep[];
+  code: TestCaseCode;
   dataParameters: Record<string, string>[];
   preconditions: string[];
   settings: TestCaseSettings;
@@ -107,6 +118,7 @@ export interface CreateTestCaseInput {
   jiraKey?: string;
   steps?: UiTestCaseStep[];
   apiSteps?: ApiTestCaseStep[];
+  code?: TestCaseCode;
   dataParameters?: Record<string, string>[];
   preconditions?: string[];
   settings?: Partial<TestCaseSettings>;

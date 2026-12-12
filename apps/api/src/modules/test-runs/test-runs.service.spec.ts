@@ -152,6 +152,42 @@ describe('TestRunsService', () => {
     );
   });
 
+  it('membuat job code untuk test case dengan kode Playwright', async () => {
+    findEnvironment.mockResolvedValue(environment);
+    findCases.mockResolvedValue([
+      {
+        id: 'case-3',
+        name: 'Code check',
+        type: 'UI',
+        steps: [],
+        apiSteps: [],
+        code: {
+          entry: 'tests/run.ts',
+          files: [{ path: 'tests/run.ts', content: 'export default async () => {};' }],
+        },
+      },
+    ]);
+    createRun.mockImplementation(async (args: unknown) => {
+      const data = (args as { data: Record<string, unknown> }).data;
+      return { ...run, ...data, suite: null, environment: { name: 'Staging' } };
+    });
+
+    await service.create({ environmentId: 'env-1', testCaseIds: ['case-3'] });
+
+    const jobs = enqueue.mock.calls[0][1] as { name: string; data: Record<string, unknown> }[];
+    expect(jobs).toHaveLength(1);
+    expect(jobs[0]).toEqual(
+      expect.objectContaining({
+        name: 'code-case-3',
+        data: expect.objectContaining({
+          kind: 'code',
+          entry: 'tests/run.ts',
+          testCaseIds: ['case-3'],
+        }),
+      }),
+    );
+  });
+
   it('rejects creation when the environment has no baseUrl variable', async () => {
     findEnvironment.mockResolvedValue({ ...environment, variables: [] });
 

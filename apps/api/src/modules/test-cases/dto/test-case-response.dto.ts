@@ -47,6 +47,9 @@ export class TestCaseResponseDto {
   @ApiProperty({ type: [Object], description: 'Langkah API.' })
   apiSteps!: Record<string, unknown>[];
 
+  @ApiProperty({ description: 'Kode Playwright (entry + files).' })
+  code!: { entry: string; files: { path: string; content: string }[] };
+
   @ApiProperty({ type: [Object] })
   dataParameters!: Record<string, string>[];
 

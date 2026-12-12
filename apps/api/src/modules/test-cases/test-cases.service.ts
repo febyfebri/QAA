@@ -24,6 +24,29 @@ function asArray<T>(value: Prisma.JsonValue): T[] {
   return Array.isArray(value) ? (value as T[]) : [];
 }
 
+interface TestCaseCode {
+  entry: string;
+  files: { path: string; content: string }[];
+}
+
+function asCode(value: Prisma.JsonValue): TestCaseCode {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    return { entry: '', files: [] };
+  }
+  const record = value as Record<string, unknown>;
+  const entry = typeof record.entry === 'string' ? record.entry : '';
+  const files = Array.isArray(record.files)
+    ? record.files
+        .filter((file): file is Record<string, unknown> => typeof file === 'object' && file !== null)
+        .map((file) => ({
+          path: typeof file.path === 'string' ? file.path : '',
+          content: typeof file.content === 'string' ? file.content : '',
+        }))
+        .filter((file) => file.path.length > 0)
+    : [];
+  return { entry, files };
+}
+
 function asSettings(value: Prisma.JsonValue): TestCaseSettings {
   if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
     return { ...DEFAULT_TEST_CASE_SETTINGS, ...(value as Partial<TestCaseSettings>) };
@@ -54,6 +77,7 @@ function toResponse(testCase: TestCase): TestCaseResponseDto {
     jiraKey: testCase.jiraKey,
     steps: asArray<Record<string, unknown>>(testCase.steps),
     apiSteps: asArray<Record<string, unknown>>(testCase.apiSteps),
+    code: asCode(testCase.code),
     dataParameters: asArray<Record<string, string>>(testCase.dataParameters),
     preconditions: asArray<string>(testCase.preconditions),
     settings: asSettings(testCase.settings),
@@ -124,6 +148,7 @@ export class TestCasesService {
       jiraKey: dto.jiraKey ?? '',
       steps: toJson(dto.steps ?? []),
       apiSteps: toJson(dto.apiSteps ?? []),
+      code: toJson(dto.code ?? { entry: '', files: [] }),
       dataParameters: toJson(dto.dataParameters ?? []),
       preconditions: toJson(dto.preconditions ?? []),
       settings: toJson(settings),
@@ -156,6 +181,7 @@ export class TestCasesService {
     if (dto.jiraKey !== undefined) data.jiraKey = dto.jiraKey;
     if (dto.steps !== undefined) data.steps = toJson(dto.steps);
     if (dto.apiSteps !== undefined) data.apiSteps = toJson(dto.apiSteps);
+    if (dto.code !== undefined) data.code = toJson(dto.code);
     if (dto.dataParameters !== undefined) data.dataParameters = toJson(dto.dataParameters);
     if (dto.preconditions !== undefined) data.preconditions = toJson(dto.preconditions);
     if (dto.settings !== undefined) {
