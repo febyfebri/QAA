@@ -1,13 +1,65 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Environment {
+  id           String   @id @default(cuid())
+  name         String
+  url          String
+  description  String   @default("")
+  tag          String   @default("Custom")
+  stepTimeout  Int      @default(10000)
+  navTimeout   Int      @default(30000)
+  retries      Int      @default(0)
+  browsers     String[]
+  devices      String[]
+  headless     Boolean  @default(true)
+  setupHook    String   @default("")
+  teardownHook String   @default("")
+  lastStatus     String?
+  lastStatusText String?
+  lastLatencyMs  Int?
+  lastCheckedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  variables   EnvironmentVariable[]
+  credentials EnvironmentCredential[]
+
+  @@index([name])
+}
+
+model EnvironmentVariable {
+  id            String      @id @default(cuid())
+  environmentId String
+  environment   Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  key           String
+  value         String
+  type          String      @default("plain")
+  scope         String      @default("Global")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@unique([environmentId, key])
+}
+
+model EnvironmentCredential {
+  id            String      @id @default(cuid())
+  environmentId String
+  environment   Environment @relation(fields: [environmentId], references: [id], onDelete: Cascade)
+  role          String
+  username      String
+  password      String
+  lastUsed      DateTime?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([environmentId])
 }

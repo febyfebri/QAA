@@ -149,7 +149,13 @@ Folder dibuat saat tahapnya dikerjakan; jangan membuat placeholder kosong.
 - Kode test diperlakukan sebagai input tidak tepercaya dan hanya dijalankan di worker terisolasi.
 - Secret environment dikirim melalui mekanisme aman; tidak disimpan di payload atau log.
 
-### 8.6 Tahapan Implementasi
+### 8.6 Catatan Keamanan API Environment
+- Auth belum diputuskan/diterapkan. Saat auth ditambahkan, endpoint reveal secret (`GET /api/environments/:id/variables/:variableId/reveal`) wajib punya otorisasi per workspace/proyek dan audit akses.
+- Secret tetap dimask di response biasa; reveal hanya lewat endpoint terpisah dengan `Cache-Control: no-store`, dan nilainya tidak boleh masuk log.
+- `POST /api/environments/:id/test-connection` melakukan request keluar ke URL yang dikonfigurasi pengguna. Saat ini hanya host metadata cloud yang diblokir, dengan timeout 5 detik, redirect tidak diikuti, dan hanya http/https. Saat multi-tenant, perlu allowlist jaringan/egress policy dan validasi IP tujuan (termasuk DNS rebinding).
+- Kredensial environment dienkripsi AES-256-GCM dengan key dari env; rotasi key dan manajemen secret belum diimplementasikan.
+
+### 8.7 Tahapan Implementasi
 1. `packages/shared` (kontrak job) + modul `test-runs` di API + queue.
 2. `workers/playwright` (runner, reporter, artifacts) dengan Dockerfile.
 3. `docker-compose.yml` untuk web, api, postgres, redis, worker, dan minio.
