@@ -1,2 +1,3 @@
 export * from './jobs/playwright-job';
 export * from './jobs/playwright-result';
+export * from './test-suites/test-suite';

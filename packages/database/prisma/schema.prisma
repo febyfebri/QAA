@@ -50,6 +50,38 @@ model EnvironmentVariable {
   @@unique([environmentId, key])
 }
 
+model TestSuite {
+  id                 String      @id @default(cuid())
+  name               String
+  description        String      @default("")
+  parentSuiteId      String?
+  parentSuite        TestSuite?  @relation("TestSuiteHierarchy", fields: [parentSuiteId], references: [id], onDelete: SetNull)
+  childSuites        TestSuite[] @relation("TestSuiteHierarchy")
+  owner              String      @default("")
+  tags               String[]
+  defaultEnvironment String      @default("Staging")
+  browsers           String[]
+  runMode            String      @default("parallel")
+  maxWorkers         Int         @default(4)
+  retryCount         Int         @default(2)
+  timeoutSeconds     Int         @default(120)
+  stopOnFailure      Boolean     @default(false)
+  runOnSchedule      Boolean     @default(true)
+  cronPreset         String      @default("daily")
+  timezone           String      @default("UTC")
+  cronExpression     String      @default("0 2 * * *")
+  notifyOnFailure    Boolean     @default(true)
+  slackChannel       String      @default("#qa-alerts")
+  emailRecipients    String      @default("")
+  status             String      @default("Passed")
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  @@index([name])
+  @@index([owner])
+  @@index([status])
+}
+
 model TestRun {
   id         String          @id
   projectId  String
