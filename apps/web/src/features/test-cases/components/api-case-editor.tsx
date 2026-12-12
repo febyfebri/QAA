@@ -1,10 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   CheckCircle2, ChevronDown, GripVertical, Library, Link2, Lock, Play, Plug, Plus, Upload, X,
 } from 'lucide-react';
+import type {
+  CreateTestCaseInput,
+  TestCasePriority,
+  TestCaseStatus,
+} from '@qa/shared';
 import { Button } from '@/components/ui/button';
-import { caseSuites } from '../test-cases-data';
+import { useEnvironments } from '@/features/environments/environments-api';
+import { useTestSuites } from '@/features/test-suites/test-suites-api';
+import { caseOwners } from '../test-cases-data';
+import { useCreateTestCase, useTestCase, useUpdateTestCase } from '../test-cases-api';
 
 type Expectation = { id: number; text: string; actual: string };
 type Extraction = { id: number; path: string; variable: string };
@@ -27,58 +35,6 @@ type ApiStep = {
   extractions: Extraction[];
 };
 
-const initialApiSteps: ApiStep[] = [
-  {
-    id: 1,
-    name: 'Create user',
-    method: 'POST',
-    url: '{{baseUrl}}/v2/users',
-    params: [{ id: 1, key: 'sendWelcome', value: 'true', enabled: true }],
-    headers: [{ id: 1, key: 'Authorization', value: 'Bearer {{apiAdminKey}}', enabled: true }],
-    bodyType: 'json',
-    body: '{"email": "qa.auto@acme.io", "role": "qa_lead"}',
-    formFields: [{ id: 1, key: 'photo', kind: 'file', value: '', fileName: '' }],
-    statusText: '201 · 68ms',
-    expectations: [
-      { id: 1, text: 'Status code equals 201', actual: '201' },
-      { id: 2, text: 'JSON $.data.id exists', actual: '"usr_98421a"' },
-      { id: 3, text: 'Response time is less than 500 ms', actual: '68 ms' },
-    ],
-    extractions: [{ id: 1, path: '$.data.id', variable: 'userId' }],
-  },
-  {
-    id: 2,
-    name: 'Fetch created user',
-    method: 'GET',
-    url: '{{baseUrl}}/v2/users/{{userId}}',
-    params: [{ id: 1, key: 'include', value: 'profile', enabled: true }],
-    headers: [{ id: 1, key: 'Authorization', value: 'Bearer {{apiAdminKey}}', enabled: true }],
-    bodyType: 'none',
-    body: '',
-    formFields: [],
-    statusText: '200 · 42ms',
-    expectations: [
-      { id: 1, text: 'Status code equals 200', actual: '200' },
-      { id: 2, text: 'JSON $.data.email equals qa.auto@acme.io', actual: '"qa.auto@acme.io"' },
-    ],
-    extractions: [],
-  },
-  {
-    id: 3,
-    name: 'Delete test user',
-    method: 'DELETE',
-    url: '{{baseUrl}}/v2/users/{{userId}}',
-    params: [],
-    headers: [{ id: 1, key: 'Authorization', value: 'Bearer {{apiAdminKey}}', enabled: true }],
-    bodyType: 'none',
-    body: '',
-    formFields: [],
-    statusText: '204 · 32ms',
-    expectations: [{ id: 1, text: 'Status code equals 204', actual: '204' }],
-    extractions: [],
-  },
-];
-
 const methodBadgeClass: Record<ApiStep['method'], string> = {
   GET: 'bg-primary/10 text-primary',
   POST: 'bg-success/15 text-success',
@@ -87,17 +43,27 @@ const methodBadgeClass: Record<ApiStep['method'], string> = {
   DELETE: 'bg-destructive/15 text-destructive',
 };
 
-export function ApiCaseEditor() {
+export function ApiCaseEditor({ editId }: { editId?: string }) {
   const navigate = useNavigate();
-  const [title, setTitle] = useState('Create user, verify profile, and clean up');
-  const [description, setDescription] = useState('Creates a test user, verifies profile retrieval via {{userId}}, and cleans up.');
-  const [suite, setSuite] = useState('API Contracts');
-  const [priority, setPriority] = useState('High');
-  const [status, setStatus] = useState('Ready');
-  const [owner, setOwner] = useState('MC');
-  const [jiraKey, setJiraKey] = useState('QA-421');
+  const { data: suites = [] } = useTestSuites();
+  const { data: environments = [] } = useEnvironments();
+  const { data: existing } = useTestCase(editId);
+  const createTestCase = useCreateTestCase();
+  const updateTestCase = useUpdateTestCase();
+  const saving = createTestCase.isPending || updateTestCase.isPending;
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [suiteId, setSuiteId] = useState('');
+  const [environmentId, setEnvironmentId] = useState('');
+  const [priority, setPriority] = useState<TestCasePriority>('Medium');
+  const [status, setStatus] = useState<TestCaseStatus>('Draft');
+  const [owner, setOwner] = useState('');
+  const [jiraKey, setJiraKey] = useState('');
+  const [tags] = useState<string[]>([]);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [hydrated, setHydrated] = useState(false);
   const [centerTab, setCenterTab] = useState<'steps' | 'data' | 'settings' | 'preconditions'>('steps');
-  const [steps, setSteps] = useState<ApiStep[]>(initialApiSteps);
+  const [steps, setSteps] = useState<ApiStep[]>([]);
   const [addingExpectStepId, setAddingExpectStepId] = useState<number | null>(null);
   const [expSubject, setExpSubject] = useState<'Status code' | 'JSON' | 'Response time' | 'Header'>('JSON');
   const [expPath, setExpPath] = useState('$.data.id');
@@ -204,6 +170,92 @@ export function ApiCaseEditor() {
   };
 
   const allExtractions = steps.flatMap((s) => s.extractions);
+  const allExpectations = steps.flatMap((s) => s.expectations);
+  const environment = environments.find((item) => item.id === environmentId) ?? environments[0];
+  const resolveUrl = (url: string) => url.replace(/\{\{\s*([\w.-]+)\s*\}\}/g, (match, key: string) => {
+    const variable = environment?.variables.find((item) => item.key.toLowerCase() === key.toLowerCase());
+    return variable && variable.type !== 'secret' ? variable.value : match;
+  });
+
+  useEffect(() => {
+    if (!environmentId && environments.length > 0) {
+      setEnvironmentId(environments[0].id);
+    }
+  }, [environmentId, environments]);
+
+  useEffect(() => {
+    if (!existing || hydrated) return;
+    setTitle(existing.name);
+    setDescription(existing.description);
+    setSuiteId(existing.suiteId ?? '');
+    setPriority(existing.priority);
+    setStatus(existing.status);
+    setOwner(existing.owner || 'Marcus Chen');
+    setJiraKey(existing.jiraKey);
+    setSteps(existing.apiSteps.map((step, index) => ({
+      id: index + 1,
+      name: step.name,
+      method: step.method,
+      url: step.url,
+      params: step.params.map((row, rowIndex) => ({ id: rowIndex + 1, ...row })),
+      headers: step.headers.map((row, rowIndex) => ({ id: rowIndex + 1, ...row })),
+      bodyType: step.bodyType,
+      body: step.body,
+      formFields: step.formFields.map((field, fieldIndex) => ({ id: fieldIndex + 1, key: field.key, kind: field.kind, value: field.value, fileName: field.fileName })),
+      statusText: 'Pending',
+      expectations: step.expectations.map((expectation, expectationIndex) => ({ id: expectationIndex + 1, text: expectation.text, actual: expectation.actual })),
+      extractions: step.extractions.map((extraction, extractionIndex) => ({ id: extractionIndex + 1, path: extraction.path, variable: extraction.variable })),
+    })));
+    setHydrated(true);
+  }, [existing, hydrated]);
+
+  const save = async (nextStatus: TestCaseStatus = status) => {
+    setSaveError(null);
+    if (!title.trim()) {
+      setSaveError('Judul test case wajib diisi.');
+      return;
+    }
+    const input: CreateTestCaseInput = {
+      name: title.trim(),
+      description,
+      type: 'API',
+      suiteId: suiteId || null,
+      priority,
+      status: nextStatus,
+      tags,
+      owner,
+      jiraKey,
+      apiSteps: steps.map((step) => ({
+        id: String(step.id),
+        name: step.name,
+        method: step.method,
+        url: step.url,
+        params: step.params.map(({ key, value, enabled }) => ({ key, value, enabled })),
+        headers: step.headers.map(({ key, value, enabled }) => ({ key, value, enabled })),
+        bodyType: step.bodyType,
+        body: step.body,
+        formFields: step.formFields.map((field) => ({
+          id: String(field.id),
+          key: field.key,
+          kind: field.kind,
+          value: field.value,
+          ...(field.fileName ? { fileName: field.fileName } : {}),
+        })),
+        expectations: step.expectations.map((expectation) => ({ id: String(expectation.id), text: expectation.text, actual: expectation.actual })),
+        extractions: step.extractions.map((extraction) => ({ id: String(extraction.id), path: extraction.path, variable: extraction.variable })),
+      })),
+    };
+    try {
+      if (editId) {
+        await updateTestCase.mutateAsync({ id: editId, input });
+      } else {
+        await createTestCase.mutateAsync(input);
+      }
+      navigate('/test-cases');
+    } catch (error) {
+      setSaveError(error instanceof Error ? error.message : 'Gagal menyimpan test case.');
+    }
+  };
 
   return (
     <div className="-m-4 flex h-[calc(100vh-4.75rem)] flex-col overflow-hidden sm:-m-5">
@@ -238,38 +290,46 @@ export function ApiCaseEditor() {
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           <label className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5">
             <span className="text-muted-foreground">Suite:</span>
-            <select aria-label="Suite" value={suite} onChange={(e) => setSuite(e.target.value)} className="cursor-pointer bg-transparent font-medium outline-none">
-              {caseSuites.map((item) => <option key={item} value={item}>{item}</option>)}
+            <select aria-label="Suite" value={suiteId} onChange={(e) => setSuiteId(e.target.value)} className="cursor-pointer bg-transparent font-medium outline-none">
+              <option value="">Unassigned</option>
+              {suites.map((suite) => <option key={suite.id} value={suite.id}>{suite.name}</option>)}
             </select>
           </label>
 
           <label className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5">
             <span className="size-2 rounded-full bg-warning" aria-hidden="true" />
-            <select aria-label="Priority" value={priority} onChange={(e) => setPriority(e.target.value)} className="cursor-pointer bg-transparent font-medium outline-none">
+            <select aria-label="Priority" value={priority} onChange={(e) => setPriority(e.target.value as TestCasePriority)} className="cursor-pointer bg-transparent font-medium outline-none">
               {['Low', 'Medium', 'High', 'Critical'].map((p) => <option key={p} value={p}>{p}</option>)}
             </select>
           </label>
 
           <label className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5">
             <span className="text-muted-foreground">Status:</span>
-            <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value)} className="cursor-pointer bg-transparent font-medium outline-none">
+            <select aria-label="Status" value={status} onChange={(e) => setStatus(e.target.value as TestCaseStatus)} className="cursor-pointer bg-transparent font-medium outline-none">
               <option value="Draft">Draft</option>
               <option value="Ready">Ready</option>
+              <option value="Deprecated">Deprecated</option>
+            </select>
+          </label>
+
+          <label className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5">
+            <span className={environment ? 'size-2 rounded-full bg-success' : 'size-2 rounded-full bg-muted-foreground'} aria-hidden="true" />
+            <span className="text-muted-foreground">Env:</span>
+            <select aria-label="Environment" value={environment?.id ?? ''} onChange={(e) => setEnvironmentId(e.target.value)} className="max-w-36 cursor-pointer bg-transparent font-medium outline-none">
+              {environments.length === 0 && <option value="">Belum ada environment</option>}
+              {environments.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
             </select>
           </label>
 
           <div className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2">
-            <span className="rounded bg-success/15 px-1.5 py-0.5 font-mono text-[11px] text-success">@api</span>
-            <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">@users-crud</span>
-            <button type="button" className="px-1 text-[11px] font-medium text-success hover:underline">+ Tag</button>
+            {tags.map((tag, index) => <span key={tag} className={`rounded px-1.5 py-0.5 font-mono text-[11px] ${index === 0 ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground'}`}>{tag}</span>)}
           </div>
 
           <label className="inline-flex h-7 items-center gap-1.5 rounded-md border border-border bg-muted/40 px-2.5">
-            <span className="grid size-4 place-items-center rounded-full bg-secondary text-[9px] font-medium text-secondary-foreground">{owner}</span>
+            <span className="grid size-4 place-items-center rounded-full bg-secondary text-[9px] font-medium text-secondary-foreground">{owner ? owner.split(' ').map((part) => part[0]).join('').slice(0, 2) : '?'}</span>
             <select aria-label="Owner" value={owner} onChange={(e) => setOwner(e.target.value)} className="cursor-pointer bg-transparent font-medium outline-none">
-              <option value="MC">Marcus Chen</option>
-              <option value="SK">Sarah Kim</option>
-              <option value="ER">Elena Rostova</option>
+              <option value="">Unassigned</option>
+              {caseOwners.map((name) => <option key={name} value={name}>{name}</option>)}
             </select>
           </label>
 
@@ -410,6 +470,27 @@ export function ApiCaseEditor() {
                           className="min-w-0 flex-1 bg-transparent px-2.5 font-mono text-xs outline-none"
                         />
                       </div>
+                      {step.url.includes('{{') && (
+                        <p className="font-mono text-[11px] text-muted-foreground">
+                          → {resolveUrl(step.url)} {environment ? `(${environment.name})` : '(environment belum dipilih)'}
+                        </p>
+                      )}
+                      {environment && environment.variables.length > 0 && (
+                        <div className="flex flex-wrap items-center gap-1">
+                          <span className="text-[11px] text-muted-foreground">Variable:</span>
+                          {environment.variables.map((variable) => (
+                            <button
+                              key={variable.id}
+                              type="button"
+                              onClick={() => updateStep(step.id, { url: `${step.url}{{${variable.key}}}` })}
+                              title={variable.type === 'secret' ? 'Secret tidak bisa di-resolve di editor' : variable.value}
+                              className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:bg-success/15 hover:text-success"
+                            >
+                              {`+{{${variable.key}}}`}{variable.type === 'secret' ? ' (secret)' : ''}
+                            </button>
+                          ))}
+                        </div>
+                      )}
 
                       {/* Request Sub-tabs: Params / Headers / Body */}
                       <div className="flex items-center justify-between border-b border-border text-[11px]">
@@ -779,75 +860,49 @@ export function ApiCaseEditor() {
         </section>
 
         {/* Right Panel: Result */}
-        <aside aria-label="Test Result" className="flex w-full shrink-0 flex-col border-t border-border bg-muted/30 lg:w-[45%] lg:border-l lg:border-t-0">
+        <aside aria-label="Ringkasan test case" className="flex w-full shrink-0 flex-col border-t border-border bg-muted/30 lg:w-[45%] lg:border-l lg:border-t-0">
           <div className="flex items-center justify-between border-b border-border bg-card px-4 py-2.5">
-            <span className="text-sm font-semibold">Result</span>
-            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">Total: 142 ms</span>
+            <span className="text-sm font-semibold">Ringkasan</span>
+            <span className="font-mono text-[11px] text-muted-foreground tabular-nums">{steps.length} step</span>
           </div>
 
           <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-4">
-            <div className="flex items-center justify-between gap-2 rounded border border-success/40 bg-success/10 p-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="size-6 shrink-0 text-success" />
-                <div>
-                  <p className="text-sm font-semibold">All {steps.length} steps passed</p>
-                  <p className="text-xs text-muted-foreground">6 / 6 assertions passed · {allExtractions.length} variable{allExtractions.length === 1 ? '' : 's'} extracted</p>
-                </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded border border-border bg-card p-2">
+                <p className="text-lg font-semibold tabular-nums">{steps.length}</p>
+                <p className="text-[11px] text-muted-foreground">Step</p>
               </div>
-              <div className="flex items-center gap-1 font-mono text-[11px]">
-                {steps.map((s, i) => (
-                  <span key={s.id} className="rounded-sm bg-success px-1.5 py-0.5 text-white">{i + 1}</span>
-                ))}
+              <div className="rounded border border-border bg-card p-2">
+                <p className="text-lg font-semibold tabular-nums">{allExpectations.length}</p>
+                <p className="text-[11px] text-muted-foreground">Assertion</p>
               </div>
-            </div>
-
-            <details open className="rounded border border-border bg-card">
-              <summary className="flex cursor-pointer select-none items-center justify-between gap-2 border-b border-border px-3 py-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium">Step 1 Response</span>
-                  <span className="rounded-full bg-success/15 px-2 py-0.5 font-mono text-[11px] text-success">201 Created</span>
-                </div>
-                <div className="flex items-center gap-2 font-mono text-[11px] text-muted-foreground">
-                  <span>68 ms</span>
-                  <span>412 B</span>
-                  <ChevronDown className="size-4" aria-hidden="true" />
-                </div>
-              </summary>
-              <pre className="overflow-x-auto p-3 font-mono text-[11px] leading-relaxed">{`{
-  "data": {
-    "id": "usr_98421a",
-    "email": "qa.auto@acme.io",
-    "role": "qa_lead"
-  }
-}`}</pre>
-            </details>
-
-            <div className="flex flex-col gap-2 rounded border border-border bg-card p-3">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold">Step 1 Assertions</span>
-                <span className="rounded-full bg-success/15 px-2 py-0.5 text-[11px] font-medium text-success">3 / 3 Passed</span>
-              </div>
-              <div className="divide-y divide-border text-xs">
-                <div className="flex items-center justify-between py-2">
-                  <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-success" /> Status code equals 201</span>
-                  <span className="font-mono text-[11px] text-success">PASS</span>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-success" /> JSON $.data.id exists</span>
-                  <span className="font-mono text-[11px] text-success">PASS</span>
-                </div>
-                <div className="flex items-center justify-between py-2">
-                  <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-success" /> Response time &lt; 500 ms</span>
-                  <span className="font-mono text-[11px] text-success">68 ms</span>
-                </div>
+              <div className="rounded border border-border bg-card p-2">
+                <p className="text-lg font-semibold tabular-nums">{allExtractions.length}</p>
+                <p className="text-[11px] text-muted-foreground">Extraction</p>
               </div>
             </div>
 
-            {allExtractions.map((ext) => (
-              <div key={`${ext.id}-${ext.variable}`} className="flex items-center justify-between rounded border border-border bg-card px-3 py-2 font-mono text-[11px]">
-                <span className="text-muted-foreground">Saved {`{{${ext.variable}}}`}</span>
-                <span className="rounded-sm bg-success/15 px-2 py-0.5 text-success">{ext.variable === 'userId' ? '"usr_98421a"' : ext.path}</span>
-              </div>
+            {steps.length === 0 ? (
+              <p className="text-xs text-muted-foreground">Belum ada step API. Tambahkan step di editor.</p>
+            ) : steps.map((step, index) => (
+              <section key={step.id} className="flex flex-col gap-1.5 rounded border border-border bg-card p-3 text-xs">
+                <header className="flex flex-wrap items-center gap-2">
+                  <span className="grid size-5 shrink-0 place-items-center rounded-full bg-muted font-mono text-[10px]">{index + 1}</span>
+                  <span className="font-medium">{step.name}</span>
+                  <span className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-medium ${methodBadgeClass[step.method]}`}>{step.method}</span>
+                  <code className="truncate text-[11px] text-muted-foreground">{step.url}</code>
+                </header>
+                {step.expectations.length > 0 && (
+                  <ul className="flex flex-col gap-0.5 pl-7 text-[11px] text-muted-foreground">
+                    {step.expectations.map((expectation) => <li key={expectation.id}>Assertion: {expectation.text}</li>)}
+                  </ul>
+                )}
+                {step.extractions.length > 0 && (
+                  <ul className="flex flex-col gap-0.5 pl-7 font-mono text-[11px] text-success">
+                    {step.extractions.map((extraction) => <li key={extraction.id}>{`{{${extraction.variable}}}`} ← {extraction.path}</li>)}
+                  </ul>
+                )}
+              </section>
             ))}
           </div>
         </aside>
@@ -856,17 +911,16 @@ export function ApiCaseEditor() {
       {/* Sticky Bottom Bar */}
       <footer className="flex h-12 shrink-0 items-center justify-between gap-3 border-t border-border bg-card px-5">
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="size-2 rounded-full bg-success" aria-hidden="true" />
-          <span>Autosaved just now</span>
+          {saveError ? <span role="alert" className="text-destructive">{saveError}</span> : <><span className="size-2 rounded-full bg-success" aria-hidden="true" /><span>{editId ? 'Editing existing test case' : 'Not saved yet'}</span></>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <Button type="button" variant="ghost" size="sm" onClick={() => navigate('/test-cases')}>Cancel</Button>
-          <Button type="button" variant="outline" size="sm" onClick={() => navigate('/test-cases')}>Save Draft</Button>
-          <Button type="button" variant="outline" size="sm" className="border-success/40 bg-success/10 text-success hover:bg-success/15" onClick={() => navigate('/test-cases')}>
+          <Button type="button" variant="ghost" size="sm" onClick={() => navigate('/test-cases')} disabled={saving}>Cancel</Button>
+          <Button type="button" variant="outline" size="sm" onClick={() => void save('Draft')} disabled={saving}>Save Draft</Button>
+          <Button type="button" variant="outline" size="sm" className="border-success/40 bg-success/10 text-success hover:bg-success/15" onClick={() => void save('Ready')} disabled={saving}>
             <Play className="size-3.5" />
             Save &amp; Run
           </Button>
-          <Button type="button" size="sm" onClick={() => navigate('/test-cases')}>Save</Button>
+          <Button type="button" size="sm" onClick={() => void save()} disabled={saving}>{saving ? 'Menyimpan…' : 'Save'}</Button>
         </div>
       </footer>
     </div>
