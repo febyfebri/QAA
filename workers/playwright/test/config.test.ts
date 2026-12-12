@@ -11,6 +11,9 @@ describe('loadConfig', () => {
     expect(config.concurrency).toBe(1);
     expect(config.logLevel).toBe('info');
     expect(config.s3).toBeNull();
+    expect(config.redisUrl).toBeNull();
+    expect(config.queueName).toBe('playwright-runs');
+    expect(config.databaseUrl).toBeNull();
     expect(config.workspaceRoot.endsWith('qa-playwright-worker')).toBe(true);
   });
 
@@ -28,6 +31,9 @@ describe('loadConfig', () => {
       S3_SECRET_ACCESS_KEY: 'minioadmin',
       S3_BUCKET: 'qa-artifacts',
       S3_FORCE_PATH_STYLE: 'true',
+      REDIS_URL: 'redis://127.0.0.1:6379',
+      QUEUE_NAME: 'custom-runs',
+      DATABASE_URL: 'postgresql://postgres:postgres@127.0.0.1:5432/qa_automation',
     });
 
     expect(config.headless).toBe(false);
@@ -44,6 +50,11 @@ describe('loadConfig', () => {
       bucket: 'qa-artifacts',
       forcePathStyle: true,
     });
+    expect(config.redisUrl).toBe('redis://127.0.0.1:6379');
+    expect(config.queueName).toBe('custom-runs');
+    expect(config.databaseUrl).toBe(
+      'postgresql://postgres:postgres@127.0.0.1:5432/qa_automation',
+    );
   });
 
   test('menolak nilai yang tidak valid', () => {
@@ -60,5 +71,7 @@ describe('loadConfig', () => {
         S3_BUCKET: 'bucket',
       }),
     ).toThrow(ConfigError);
+    expect(() => loadConfig({ REDIS_URL: 'http://localhost:6379' })).toThrow(ConfigError);
+    expect(() => loadConfig({ DATABASE_URL: 'mysql://localhost/db' })).toThrow(ConfigError);
   });
 });

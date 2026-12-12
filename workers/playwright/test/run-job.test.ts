@@ -45,6 +45,9 @@ function testConfig(workspaceRoot: string): WorkerConfig {
     concurrency: 1,
     logLevel: 'error',
     s3: null,
+    redisUrl: null,
+    queueName: 'playwright-runs',
+    databaseUrl: null,
   };
 }
 

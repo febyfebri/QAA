@@ -20,6 +20,9 @@ export interface WorkerConfig {
   concurrency: number;
   logLevel: LogLevel;
   s3: S3Config | null;
+  redisUrl: string | null;
+  queueName: string;
+  databaseUrl: string | null;
 }
 
 export class ConfigError extends Error {
@@ -66,6 +69,28 @@ function readBoolean(
     return false;
   }
   throw new ConfigError(`${key} harus true/false atau 1/0`);
+}
+
+function readOptionalUrl(
+  env: Record<string, string | undefined>,
+  key: string,
+  protocols: string[],
+): string | null {
+  const raw = env[key]?.trim();
+  if (raw === undefined || raw === '') {
+    return null;
+  }
+
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new ConfigError(`${key} harus URL yang valid`);
+  }
+  if (!protocols.includes(url.protocol)) {
+    throw new ConfigError(`${key} harus memakai protokol ${protocols.join(' atau ')}`);
+  }
+  return raw;
 }
 
 function readS3Config(env: Record<string, string | undefined>): S3Config | null {
@@ -129,5 +154,8 @@ export function loadConfig(
     concurrency: readInteger(env, 'WORKER_CONCURRENCY', 1, 1, 32),
     logLevel: readLogLevel(env, 'info'),
     s3: readS3Config(env),
+    redisUrl: readOptionalUrl(env, 'REDIS_URL', ['redis:', 'rediss:']),
+    queueName: env.QUEUE_NAME?.trim() || 'playwright-runs',
+    databaseUrl: readOptionalUrl(env, 'DATABASE_URL', ['postgres:', 'postgresql:']),
   };
 }

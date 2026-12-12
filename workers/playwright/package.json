@@ -12,7 +12,10 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1189.0",
+    "@qa/database": "workspace:*",
     "@qa/shared": "workspace:*",
+    "bullmq": "^6.7.14",
+    "ioredis": "^6.1.1",
     "playwright": "^1.66.0"
   },
   "devDependencies": {

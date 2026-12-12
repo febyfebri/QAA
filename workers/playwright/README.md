@@ -2,7 +2,7 @@
 
 Worker terpisah untuk menjalankan test Playwright tanpa menjalankan browser di proses web atau API.
 
-Tahap ini masih lokal dan satu kali jalan (one-shot). Upload artefak ke S3/MinIO sudah tersedia; queue BullMQ dan database belum disambungkan.
+Worker mendukung mode satu kali jalan (one-shot) dan mode queue BullMQ. Upload artefak ke S3/MinIO dan penyimpanan hasil ke PostgreSQL sudah tersedia.
 
 ## Setup
 
@@ -14,9 +14,19 @@ cp .env.example .env
 
 ## Menjalankan job
 
+One-shot dari file:
+
 ```bash
 bun run start /path/to/job.json
 ```
+
+Mode queue (membutuhkan Redis; `DATABASE_URL` mengaktifkan penyimpanan hasil):
+
+```bash
+bun run start --queue
+```
+
+Queue default bernama `playwright-runs`. Worker memvalidasi payload, menjalankan test, lalu menyimpan status dan hasil per test ke tabel `TestRun`/`TestRunResult` jika `DATABASE_URL` diisi.
 
 Job adalah JSON dengan kontrak dari `@qa/shared`:
 
@@ -57,6 +67,16 @@ runs/<runId>/<testCaseId>/trace.zip
 ```
 
 Untuk MinIO lokal: `S3_ENDPOINT=http://127.0.0.1:9000` dan `S3_FORCE_PATH_STYLE=true`.
+
+## Docker
+
+Build dari root repository (konteks harus root agar workspace ikut):
+
+```bash
+docker build -f workers/playwright/Dockerfile -t qa-playwright-worker .
+```
+
+Image memakai Chromium Playwright, berjalan sebagai user non-root, dan default-nya mode queue.
 
 ## Pemeriksaan
 

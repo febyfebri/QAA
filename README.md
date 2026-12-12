@@ -4,13 +4,13 @@ Tool untuk mengelola test case dan automation, dengan bantuan AI untuk menyusun 
 
 ## Status
 
-Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. `packages/shared` berisi kontrak job/result Playwright. `workers/playwright` berisi runner Playwright lokal dengan upload artefak ke S3/MinIO; MinIO tersedia di Docker Compose, tetapi integrasi queue belum dibuat.
+Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. `packages/shared` berisi kontrak job/result Playwright. `workers/playwright` berisi runner Playwright dengan mode queue BullMQ, upload artefak ke S3/MinIO, dan penyimpanan hasil ke PostgreSQL.
 
 ## Perintah
 
 ```bash
 bun install
-docker compose up -d postgres minio   # PostgreSQL + MinIO lokal
+docker compose up -d postgres redis minio   # PostgreSQL + Redis + MinIO lokal
 bun run dev                     # web (Vite)
 bun run dev:api                 # API (NestJS)
 bun run db:generate
@@ -26,7 +26,8 @@ Menjalankan worker dengan file job:
 
 ```bash
 cd workers/playwright
-bun run start /path/to/job.json
+bun run start /path/to/job.json   # one-shot
+bun run start --queue            # konsumen queue BullMQ
 ```
 
 ## Arah Produk
