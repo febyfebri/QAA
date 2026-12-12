@@ -4,7 +4,7 @@ Tool untuk mengelola test case dan automation, dengan bantuan AI untuk menyusun 
 
 ## Status
 
-Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. `packages/shared` berisi kontrak job/result Playwright. `workers/playwright` berisi runner Playwright dengan mode queue BullMQ, upload artefak ke S3/MinIO, dan penyimpanan hasil ke PostgreSQL.
+Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health, CRUD environment, dan CRUD test suite, dan `packages/database` berisi schema Prisma untuk PostgreSQL. `packages/shared` berisi kontrak job/result Playwright dan test suite. `workers/playwright` berisi runner Playwright dengan mode queue BullMQ, upload artefak ke S3/MinIO, dan penyimpanan hasil ke PostgreSQL.
 
 ## Perintah
 

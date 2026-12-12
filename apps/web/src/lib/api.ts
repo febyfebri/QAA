@@ -16,6 +16,7 @@ export async function apiRequest<T>(
   init?: RequestInit,
 ): Promise<T> {
   const response = await fetch(`${API_BASE_URL}${path}`, {
+    cache: 'no-store',
     ...init,
     headers: {
       ...(init?.body ? { 'content-type': 'application/json' } : {}),
