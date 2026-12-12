@@ -160,6 +160,63 @@ Folder dibuat saat tahapnya dikerjakan; jangan membuat placeholder kosong.
 2. `workers/playwright` (runner, reporter, artifacts) dengan Dockerfile.
 3. `docker-compose.yml` untuk web, api, postgres, redis, worker, dan minio.
 
+### 8.7 Rencana Setup `workers/playwright`
+
+Setup dilakukan bertahap. Jangan membuat koneksi queue, object storage, atau database sebelum kontrak dan endpoint terkait tersedia; worker harus bisa dijalankan dan diuji secara lokal lebih dulu.
+
+**Struktur file tahap pertama**
+
+```text
+workers/playwright/
+├── package.json              # @qa/playwright-worker + script dev/build/start/typecheck/test
+├── tsconfig.json             # strict, output dist/
+├── .env.example              # variabel non-secret dan placeholder
+├── README.md                 # cara install browser, run lokal, env, dan batasan
+├── Dockerfile                # ditambahkan setelah runner stabil
+├── src/
+│   ├── index.ts              # entrypoint + graceful shutdown
+│   ├── config.ts             # env tervalidasi, default, batas resource
+│   ├── jobs/
+│   │   ├── consumer.ts       # BullMQ; ditambahkan saat queue tersedia
+│   │   └── schemas.ts        # validasi payload + schemaVersion
+│   ├── runner/
+│   │   ├── run-job.ts        # orkestrasi run, timeout global, cleanup
+│   │   ├── executor.ts       # Playwright context terisolasi
+│   │   ├── reporter.ts       # normalisasi hasil per test
+│   │   └── artifacts.ts      # upload S3/MinIO; ditambahkan saat storage tersedia
+│   └── lib/
+│       ├── browser.ts        # launch/close browser
+│       ├── workspace.ts      # direktori sementara per job + cleanup
+│       └── logger.ts         # log tanpa secret/token
+└── test/
+    ├── config.test.ts
+    ├── schemas.test.ts
+    └── run-job.test.ts
+```
+
+**Checklist setup**
+
+| Urutan | Area | Yang disiapkan | Prasyarat |
+|---|---|---|---|
+| 1 | Package & TypeScript | Package privat `@qa/playwright-worker`, `tsconfig` strict, script `dev`, `build`, `start`, `typecheck`, `test`, serta dependency `playwright` | Tidak ada |
+| 2 | Browser lokal | `bunx playwright install chromium`; versi browser mengikuti versi package `playwright` | Setup package |
+| 3 | Config | Validasi env saat startup dan gagal cepat; variabel awal `PLAYWRIGHT_HEADLESS`, `RUN_TIMEOUT_MS`, `TEST_TIMEOUT_MS`, `WORKSPACE_ROOT`, `WORKER_CONCURRENCY`, `LOG_LEVEL` | Setup package |
+| 4 | Logging | Log terstruktur dengan `runId`/`jobId`, tanpa payload, token, atau secret | Config |
+| 5 | Workspace | Direktori sementara per job, nama unik, dan cleanup di `finally` termasuk saat timeout | Config |
+| 6 | Browser lifecycle | Launch/close yang aman, context terisolasi per job, dan penutupan saat shutdown | Workspace |
+| 7 | Executor | Menjalankan test terkontrol dengan timeout per test dan per run; tidak mengeksekusi shell bebas | Browser lifecycle |
+| 8 | Reporter | Hasil `passed`/`failed`/`skipped`, durasi, error yang sudah disanitasi, dan daftar artefak | Executor |
+| 9 | Validasi job | Schema payload dari `packages/shared`, cek `schemaVersion`, dan tolak payload tidak dikenal sebelum browser dijalankan | Kontrak shared |
+| 10 | Queue consumer | BullMQ worker, konkurensi terbatas, retry, dan graceful shutdown | API producer + Redis |
+| 11 | Artefak | Upload screenshot/video/trace ke S3/MinIO dengan batas ukuran dan nama yang aman | Storage tersedia |
+| 12 | Docker | Image Playwright resmi dengan versi yang sama, user non-root, filesystem read-only kecuali workspace, tmpfs, dan batas CPU/memori | Runner stabil |
+| 13 | Test | Unit test untuk config, validasi payload, timeout, dan cleanup; satu smoke test memakai halaman fixture lokal | Tahap 1–8 |
+
+**Batasan awal**
+- Worker hanya menerima job tervalidasi; kode test pengguna diperlakukan sebagai input tidak tepercaya.
+- Jangan menambahkan Redis, S3, atau Prisma ke worker sebelum integrasinya benar-benar dibutuhkan.
+- `.env.example` hanya berisi placeholder; secret asli tidak boleh masuk repository atau log.
+
 ## 9. Kebutuhan Non-Fungsional
 - Hak akses membatasi data berdasarkan workspace/proyek.
 - Data sensitif dan kredensial AI ditangani dengan aman.

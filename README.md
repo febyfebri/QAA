@@ -4,13 +4,13 @@ Tool untuk mengelola test case dan automation, dengan bantuan AI untuk menyusun 
 
 ## Status
 
-Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. Worker Playwright belum dibuat.
+Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. `packages/shared` berisi kontrak job/result Playwright. `workers/playwright` berisi runner Playwright lokal dengan upload artefak ke S3/MinIO; MinIO tersedia di Docker Compose, tetapi integrasi queue belum dibuat.
 
 ## Perintah
 
 ```bash
 bun install
-docker compose up -d postgres   # PostgreSQL lokal di 127.0.0.1:5432
+docker compose up -d postgres minio   # PostgreSQL + MinIO lokal
 bun run dev                     # web (Vite)
 bun run dev:api                 # API (NestJS)
 bun run db:generate
@@ -18,7 +18,16 @@ bun run db:generate
 
 Dokumentasi API (Scalar) tersedia di `http://localhost:3000/api/docs` dengan spesifikasi OpenAPI di `/api/openapi.json`.
 
-Salin `.env.example` menjadi `.env` di `apps/api` dan `packages/database`, lalu isi `SECRETS_ENCRYPTION_KEY` dengan 32 byte acak dalam base64.
+Salin `.env.example` menjadi `.env` di `apps/api` dan `packages/database`, lalu isi `SECRETS_ENCRYPTION_KEY` dengan 32 byte acak dalam base64. Untuk Docker Compose, salin `.env.example` root menjadi `.env` agar kredensial PostgreSQL/MinIO dapat diganti.
+
+MinIO: API S3 di `http://127.0.0.1:9000`, console di `http://127.0.0.1:9001`, bucket default `qa-artifacts`. Image lokal memakai Bitnami Legacy karena registry MinIO resmi sudah tidak menerima pull tanpa kredensial; versi yang dipakai masih menyertakan Console dan bucket dibuat otomatis saat container mulai.
+
+Menjalankan worker dengan file job:
+
+```bash
+cd workers/playwright
+bun run start /path/to/job.json
+```
 
 ## Arah Produk
 
