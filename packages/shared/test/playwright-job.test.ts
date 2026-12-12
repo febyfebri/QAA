@@ -64,6 +64,47 @@ describe('parsePlaywrightJob', () => {
     expect(() => parsePlaywrightJob(job)).toThrow(JobValidationError);
   });
 
+  test('menerima aksi UI tambahan', () => {
+    const job = validJob();
+    job.tests = [
+      {
+        testCaseId: 'tc-001',
+        name: 'Aksi tambahan',
+        steps: [
+          { action: 'select', selector: '#role', value: 'dev' },
+          { action: 'hover', selector: '#menu' },
+          { action: 'waitFor', selector: '#toast', state: 'hidden' },
+          { action: 'assertUrl', expected: '/checkout' },
+          { action: 'assertCount', selector: 'li', expected: 2 },
+        ],
+      },
+    ];
+
+    const parsed = parsePlaywrightJob(job);
+    expect(parsed.tests[0]?.steps).toHaveLength(5);
+  });
+
+  test('menolak state waitFor dan jumlah assertCount yang tidak valid', () => {
+    const job = validJob();
+    job.tests = [
+      {
+        testCaseId: 'tc-001',
+        name: 'Aksi invalid',
+        steps: [{ action: 'waitFor', selector: '#toast', state: 'detached' }],
+      },
+    ];
+    expect(() => parsePlaywrightJob(job)).toThrow(JobValidationError);
+
+    job.tests = [
+      {
+        testCaseId: 'tc-001',
+        name: 'Aksi invalid',
+        steps: [{ action: 'assertCount', selector: 'li', expected: -1 }],
+      },
+    ];
+    expect(() => parsePlaywrightJob(job)).toThrow(JobValidationError);
+  });
+
   test('menolak testCaseId duplikat', () => {
     const job = validJob();
     job.testCaseIds = ['tc-001', 'tc-001'];

@@ -11,12 +11,19 @@ const MIN_TIMEOUT_MS = 1_000;
 
 export type StepAction = 'navigate' | 'click' | 'type' | 'assertText' | 'assertVisible';
 
+export type WaitForState = 'visible' | 'hidden' | 'attached';
+
 export type TestStep =
   | { action: 'navigate'; url: string }
   | { action: 'click'; selector: string }
   | { action: 'type'; selector: string; value: string }
+  | { action: 'select'; selector: string; value: string }
+  | { action: 'hover'; selector: string }
+  | { action: 'waitFor'; selector: string; state: WaitForState }
   | { action: 'assertText'; selector: string; expected: string }
-  | { action: 'assertVisible'; selector: string };
+  | { action: 'assertVisible'; selector: string }
+  | { action: 'assertUrl'; expected: string }
+  | { action: 'assertCount'; selector: string; expected: number };
 
 export interface TestCaseDefinition {
   testCaseId: string;
@@ -122,6 +129,38 @@ function parseStep(input: unknown, path: string): TestStep {
     case 'click':
     case 'assertVisible':
       return { action, selector: readString(input, 'selector', path, MAX_SELECTOR_LENGTH) };
+    case 'hover':
+      return { action, selector: readString(input, 'selector', path, MAX_SELECTOR_LENGTH) };
+    case 'select':
+      return {
+        action,
+        selector: readString(input, 'selector', path, MAX_SELECTOR_LENGTH),
+        value: readString(input, 'value', path, MAX_VALUE_LENGTH, true),
+      };
+    case 'waitFor': {
+      const state = input.state;
+      if (state !== 'visible' && state !== 'hidden' && state !== 'attached') {
+        fail(`${path}.state`, 'harus visible, hidden, atau attached');
+      }
+      return {
+        action,
+        selector: readString(input, 'selector', path, MAX_SELECTOR_LENGTH),
+        state,
+      };
+    }
+    case 'assertUrl':
+      return { action, expected: readString(input, 'expected', path, MAX_VALUE_LENGTH) };
+    case 'assertCount': {
+      const expected = input.expected;
+      if (typeof expected !== 'number' || !Number.isInteger(expected) || expected < 0) {
+        fail(`${path}.expected`, 'harus bilangan bulat >= 0');
+      }
+      return {
+        action,
+        selector: readString(input, 'selector', path, MAX_SELECTOR_LENGTH),
+        expected,
+      };
+    }
     case 'type':
       return {
         action,

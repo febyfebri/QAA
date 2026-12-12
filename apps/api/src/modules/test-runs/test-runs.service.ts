@@ -194,10 +194,27 @@ function toUiStep(step: { action: string; target: string; value: string; expecte
       return target ? { action: 'click', selector: target } : null;
     case 'type':
       return target ? { action: 'type', selector: target, value: step.value } : null;
+    case 'select':
+      return target ? { action: 'select', selector: target, value: step.value } : null;
+    case 'hover':
+      return target ? { action: 'hover', selector: target } : null;
+    case 'wait':
+    case 'wait for':
+      return target ? { action: 'waitFor', selector: target, state: 'visible' } : null;
     case 'assert text':
       return target ? { action: 'assertText', selector: target, expected: step.expected || step.value } : null;
     case 'assert visible':
       return target ? { action: 'assertVisible', selector: target } : null;
+    case 'assert url': {
+      const expected = step.expected || step.value || target;
+      return expected ? { action: 'assertUrl', expected } : null;
+    }
+    case 'assert count': {
+      const expected = Number(step.value || step.expected);
+      return target && Number.isInteger(expected) && expected >= 0
+        ? { action: 'assertCount', selector: target, expected }
+        : null;
+    }
     default:
       return null;
   }

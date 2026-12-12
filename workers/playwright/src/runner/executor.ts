@@ -29,6 +29,33 @@ async function executeStep(
     case 'type':
       await page.locator(step.selector).fill(step.value, { timeout: timeoutMs });
       return;
+    case 'select':
+      await page.locator(step.selector).selectOption(step.value, { timeout: timeoutMs });
+      return;
+    case 'hover':
+      await page.locator(step.selector).hover({ timeout: timeoutMs });
+      return;
+    case 'waitFor':
+      await page.locator(step.selector).waitFor({ state: step.state, timeout: timeoutMs });
+      return;
+    case 'assertUrl':
+      if (!page.url().includes(step.expected)) {
+        throw new Error(`URL saat ini ${page.url()} tidak mengandung "${step.expected}"`);
+      }
+      return;
+    case 'assertCount': {
+      const locator = page.locator(step.selector);
+      const deadline = Date.now() + timeoutMs;
+      let count = await locator.count();
+      while (count !== step.expected && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        count = await locator.count();
+      }
+      if (count !== step.expected) {
+        throw new Error(`Jumlah elemen ${count}, diharapkan ${step.expected}`);
+      }
+      return;
+    }
     case 'assertVisible':
       await page.locator(step.selector).waitFor({ state: 'visible', timeout: timeoutMs });
       return;
