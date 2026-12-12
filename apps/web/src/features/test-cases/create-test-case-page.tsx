@@ -21,7 +21,7 @@ import { useCreateTestCase, useTestCase, useUpdateTestCase } from './test-cases-
 
 type Step = { id: number; action: string; target: string; value: string; expected: string; enabled: boolean };
 
-const actions = ['Navigate', 'Click', 'Type', 'Select', 'Assert Text', 'Assert Visible', 'Wait', 'Screenshot', 'Custom Script'];
+const actions = ['Navigate', 'Click', 'Type', 'Select', 'Hover', 'Assert Text', 'Assert Visible', 'Assert URL', 'Assert Count', 'Wait', 'Screenshot', 'Custom Script'];
 
 const defaultSettings: TestCaseSettings = {
   browsers: ['Chromium'],
@@ -156,7 +156,15 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
     .map((s) => {
       if (s.action === 'Navigate') return `  await page.goto('${s.target}');`;
       if (s.action === 'Type') return `  await page.locator('${s.target}').fill('${s.value}');`;
+      if (s.action === 'Select') return `  await page.locator('${s.target}').selectOption('${s.value}');`;
+      if (s.action === 'Hover') return `  await page.locator('${s.target}').hover();`;
       if (s.action === 'Assert Text') return `  await expect(page.locator('${s.target}')).toHaveText('${s.value}');`;
+      if (s.action === 'Assert Visible') return `  await expect(page.locator('${s.target}')).toBeVisible();`;
+      if (s.action === 'Assert URL') return `  await expect(page).toHaveURL(/${s.expected || s.value || s.target}/);`;
+      if (s.action === 'Assert Count') return `  await expect(page.locator('${s.target}')).toHaveCount(${Number(s.value || s.expected) || 0});`;
+      if (s.action === 'Wait') return `  await page.locator('${s.target}').waitFor();`;
+      if (s.action === 'Screenshot') return `  await page.screenshot({ path: '${s.target || 'screenshot.png'}' });`;
+      if (s.action === 'Custom Script') return `  // ${s.target}`;
       return `  await page.locator('${s.target}').click();`;
     })
     .join('\n')}\n});`;

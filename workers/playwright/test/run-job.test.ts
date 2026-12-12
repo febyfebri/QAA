@@ -12,8 +12,10 @@ const HTML = `<!doctype html>
   <body>
     <h1>QA Automation</h1>
     <input id="name" />
+    <select id="role"><option value="qa">QA</option><option value="dev">Dev</option></select>
     <button id="submit" type="button">Simpan</button>
     <p id="result">Halo QA</p>
+    <ul id="items"><li>a</li><li>b</li></ul>
   </body>
 </html>`;
 
@@ -89,8 +91,13 @@ describe('runJob', () => {
                   { action: 'navigate', url: '/' },
                   { action: 'assertVisible', selector: 'h1' },
                   { action: 'type', selector: '#name', value: 'QA' },
+                  { action: 'select', selector: '#role', value: 'dev' },
+                  { action: 'hover', selector: '#submit' },
                   { action: 'click', selector: '#submit' },
+                  { action: 'waitFor', selector: '#result', state: 'visible' },
                   { action: 'assertText', selector: '#result', expected: 'Halo QA' },
+                  { action: 'assertUrl', expected: '/' },
+                  { action: 'assertCount', selector: '#items li', expected: 2 },
                 ],
               },
             ],
