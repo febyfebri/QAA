@@ -4,16 +4,21 @@ Tool untuk mengelola test case dan automation, dengan bantuan AI untuk menyusun 
 
 ## Status
 
-Implementasi awal frontend dashboard dan skeleton backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health, dan `packages/database` berisi schema Prisma untuk PostgreSQL. Worker Playwright belum dibuat.
+Implementasi awal frontend dashboard dan backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health dan CRUD environment, dan `packages/database` berisi schema Prisma untuk PostgreSQL. Worker Playwright belum dibuat.
 
 ## Perintah
 
 ```bash
 bun install
-bun run dev        # web (Vite)
-bun run dev:api    # API (NestJS)
+docker compose up -d postgres   # PostgreSQL lokal di 127.0.0.1:5432
+bun run dev                     # web (Vite)
+bun run dev:api                 # API (NestJS)
 bun run db:generate
 ```
+
+Dokumentasi API (Scalar) tersedia di `http://localhost:3000/api/docs` dengan spesifikasi OpenAPI di `/api/openapi.json`.
+
+Salin `.env.example` menjadi `.env` di `apps/api` dan `packages/database`, lalu isi `SECRETS_ENCRYPTION_KEY` dengan 32 byte acak dalam base64.
 
 ## Arah Produk
 
