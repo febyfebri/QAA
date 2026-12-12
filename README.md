@@ -4,7 +4,16 @@ Tool untuk mengelola test case dan automation, dengan bantuan AI untuk menyusun 
 
 ## Status
 
-Implementasi awal frontend dashboard sedang berjalan. Struktur di bawah adalah target arsitektur; backend API, database, dan worker Playwright belum dibuat.
+Implementasi awal frontend dashboard dan skeleton backend sedang berjalan. `apps/api` (NestJS) menyediakan endpoint health, dan `packages/database` berisi schema Prisma untuk PostgreSQL. Worker Playwright belum dibuat.
+
+## Perintah
+
+```bash
+bun install
+bun run dev        # web (Vite)
+bun run dev:api    # API (NestJS)
+bun run db:generate
+```
 
 ## Arah Produk
 

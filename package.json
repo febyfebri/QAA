@@ -5,7 +5,11 @@
   "workspaces": ["apps/*", "workers/*", "packages/*"],
   "scripts": {
     "dev": "bun run --filter @qa/web dev",
-    "build": "bun run --filter '*' build",
-    "typecheck": "bun run --filter '*' typecheck"
+    "dev:api": "bun run --filter @qa/api dev",
+    "build": "bun run --filter @qa/web build && bun run --filter @qa/api build",
+    "typecheck": "bun run --filter @qa/web typecheck && bun run --filter @qa/api typecheck",
+    "db:generate": "bun run --filter @qa/database db:generate",
+    "db:validate": "bun run --filter @qa/database db:validate",
+    "db:migrate": "bun run --filter @qa/database db:migrate"
   }
 }
