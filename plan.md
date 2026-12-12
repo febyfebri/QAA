@@ -69,29 +69,164 @@ Membangun tools untuk mengelola aktivitas QA dan test automation dalam satu temp
 - Ukur waktu pembuatan test, kegunaan hasil kode AI, dan kemudahan pemeliharaan.
 - Prioritaskan perbaikan dari umpan balik sebelum menambah integrasi.
 
-## 8. Kebutuhan Non-Fungsional
+## 8. Arsitektur Eksekusi Playwright (Core)
+
+Eksekusi test adalah inti produk. Browser tidak boleh berjalan di proses API atau web; eksekusi dilakukan worker terpisah yang menerima job dari queue dan mengembalikan status serta artefak.
+
+### 8.1 Komponen
+- **API (NestJS):** memvalidasi permintaan run, menyimpan metadata run, dan mengirim job ke queue.
+- **Queue (BullMQ + Redis):** buffer, retry, dan pembatas konkurensi; payload job bertipe dan tervalidasi.
+- **Worker Playwright:** proses terpisah dengan Chromium; menjalankan test, mengumpulkan hasil, dan mengunggah artefak.
+- **Object storage (S3-compatible/MinIO):** screenshot, video, dan trace.
+- **Database (PostgreSQL + Prisma):** status run, hasil per test, dan tautan artefak.
+
+### 8.2 Struktur Folder Target
+
+```text
+apps/
+├── web/                          # React + Vite
+└── api/                          # NestJS
+    └── src/modules/
+        ├── health/
+        └── test-runs/            # producer queue, status run
+            ├── test-runs.controller.ts
+            ├── test-runs.service.ts
+            └── test-runs.queue.ts
+
+packages/
+├── database/                     # Prisma schema, migrations, akses data
+└── shared/                       # kontrak API ↔ worker
+    └── src/jobs/
+        ├── playwright-job.ts     # payload job
+        └── playwright-result.ts  # hasil run
+
+workers/
+└── playwright/
+    ├── package.json
+    ├── tsconfig.json
+    ├── Dockerfile                # image Playwright + Chromium, non-root
+    └── src/
+        ├── index.ts              # entrypoint, koneksi queue, graceful shutdown
+        ├── config.ts             # env tervalidasi, batas resource
+        ├── jobs/
+        │   ├── consumer.ts       # BullMQ worker, concurrency, retry
+        │   └── schemas.ts        # validasi payload sebelum eksekusi
+        ├── runner/
+        │   ├── run-job.ts        # orkestrasi run + timeout global
+        │   ├── executor.ts       # eksekusi Playwright, context terisolasi
+        │   ├── reporter.ts       # hasil per test: passed/failed/skipped
+        │   └── artifacts.ts      # upload screenshot/video/trace ke S3/MinIO
+        └── lib/
+            ├── browser.ts        # launch/close, sandbox, batas memori
+            ├── workspace.ts      # direktori sementara per job + cleanup
+            └── logger.ts         # tanpa secret/token di log
+
+tests/
+└── e2e/                          # E2E untuk produk QA ini sendiri
+
+docker-compose.yml                # web, api, postgres, redis, worker, minio
+```
+
+Folder dibuat saat tahapnya dikerjakan; jangan membuat placeholder kosong.
+
+### 8.3 Alur Job
+1. QA memicu run dari UI; API memvalidasi input, menyimpan run berstatus queued, lalu mengirim job.
+2. Worker mengambil job, memvalidasi ulang payload, dan menyiapkan workspace sementara.
+3. Worker menjalankan Playwright dengan timeout per test dan per run.
+4. Hasil per test dikumpulkan; artefak yang diizinkan diunggah ke object storage.
+5. Worker memperbarui status run dan hasil di database.
+6. API/UI menampilkan status melalui polling atau WebSocket.
+
+### 8.4 Kontrak Job (`packages/shared`)
+- **Payload:** `runId`, `projectId`, `testCaseIds`, `environment`, `baseUrl`, `timeoutMs`, dan `schemaVersion`.
+- **Result:** `runId`, `status`, `startedAt`, `finishedAt`, serta `tests[]` berisi `testCaseId`, `status`, `durationMs`, `error`, dan `artifacts[]`.
+- Kontrak diberi versi agar API dan worker dapat di-deploy terpisah.
+
+### 8.5 Isolasi dan Batas Resource
+- Container worker non-root, filesystem read-only kecuali workspace sementara.
+- Timeout per test dan per run, batas memori/CPU, serta konkurensi terbatas per worker.
+- Akses jaringan hanya ke target environment yang dikonfigurasi, bukan jaringan host bebas.
+- Kode test diperlakukan sebagai input tidak tepercaya dan hanya dijalankan di worker terisolasi.
+- Secret environment dikirim melalui mekanisme aman; tidak disimpan di payload atau log.
+
+### 8.6 Tahapan Implementasi
+1. `packages/shared` (kontrak job) + modul `test-runs` di API + queue.
+2. `workers/playwright` (runner, reporter, artifacts) dengan Dockerfile.
+3. `docker-compose.yml` untuk web, api, postgres, redis, worker, dan minio.
+
+## 9. Kebutuhan Non-Fungsional
 - Hak akses membatasi data berdasarkan workspace/proyek.
 - Data sensitif dan kredensial AI ditangani dengan aman.
 - Aktivitas penting dan perubahan test case dapat ditelusuri.
 - UI dapat digunakan pada desktop dan perangkat mobile.
 - Kegagalan layanan AI tidak menghilangkan draft atau data yang sudah disimpan.
 
-## 9. Metrik Keberhasilan Awal
+## 10. Metrik Keberhasilan Awal
 - Waktu rata-rata dari requirement menjadi test case yang disetujui.
 - Persentase draft test case AI yang dipakai setelah ditinjau.
 - Persentase draft Playwright yang dapat digunakan setelah sedikit atau tanpa perubahan.
 - Cakupan automation per proyek.
 - Tingkat keberhasilan dan frekuensi penggunaan fitur inti.
 
-## 10. Risiko dan Mitigasi
+## 11. Risiko dan Mitigasi
 - **Kode AI tidak akurat atau rapuh:** tampilkan sebagai draft, sertakan konteks, dan wajibkan review QA.
 - **Biaya atau ketergantungan layanan AI:** pantau penggunaan dan sediakan alur manual yang tetap berfungsi.
 - **Kebocoran requirement atau source code:** minimalkan data yang dikirim, lindungi kredensial, dan jelaskan pemrosesan data.
 - **Ruang lingkup melebar:** tunda integrasi eksternal hingga kebutuhan dasar teruji.
 
-## 11. Keputusan yang Perlu Ditentukan
+## 12. Keputusan yang Perlu Ditentukan
 - Produk akan dipakai internal atau ditawarkan sebagai SaaS multi-tenant?
 - Integrasi awal apa yang paling penting: GitHub/GitLab, Jira, atau Azure DevOps?
 - Apakah hasil run cukup diimpor, atau MVP harus menjalankan Playwright?
 - Model AI apa yang boleh digunakan dan bagaimana kebijakan penyimpanan datanya?
 - Siapa pengguna pilot dan bagaimana cara mengukur keberhasilan MVP?
+
+## 13. Rencana Inisialisasi Backend (`apps/api` + `packages/database`)
+
+Rencana implementasi tahap 1. Arsitektur worker Playwright ada di section 8 dan tidak diduplikasi di sini.
+
+### 13.1 Ruang Lingkup
+- Membuat `apps/api` (NestJS + TypeScript) dan `packages/database` (Prisma + PostgreSQL) sebagai fondasi backend.
+- Frontend web tidak diubah.
+- Auth, modul domain, worker Playwright, Docker Compose, dan CI di luar scope tahap ini.
+
+### 13.2 Interface Awal
+- `GET /api/health` → `200` dengan body `{ "status": "ok", "service": "qa-api", "timestamp": "<ISO-8601>" }`.
+- Global prefix `api`; belum ada endpoint lain.
+- Env API (`apps/api/.env`): `PORT` (default `3000`) dan `CORS_ORIGIN` (default `http://localhost:5173`).
+- Env database (`packages/database/.env`): `DATABASE_URL` (contoh sintetis `postgresql://postgres:postgres@localhost:5432/qa_automation?schema=public`).
+- `ValidationPipe` global (`whitelist`, `forbidNonWhitelisted`, `transform`) dengan `class-validator`/`class-transformer`.
+- Prisma memakai datasource PostgreSQL tanpa model, migration, atau client singleton yang diimpor API.
+
+### 13.3 `apps/api` (package `@qa/api`)
+- Dependency: `@nestjs/common`, `@nestjs/core`, `@nestjs/platform-express`, `@nestjs/config`, `class-validator`, `class-transformer`, `reflect-metadata`, `rxjs`.
+- Dev dependency: `@nestjs/cli`, `@nestjs/schematics`, `@nestjs/testing`, `@types/express`, `@types/jest`, `@types/node`, `@types/supertest`, `jest`, `supertest`, `ts-jest`, `typescript`.
+- Scripts: `dev` (`nest start --watch`), `build` (`nest build`), `start` (`node dist/main`), `typecheck` (`tsc --noEmit`), `test` (Jest), `test:e2e` (Jest config e2e).
+- Konfigurasi: CommonJS, decorator metadata aktif, target ES2023, `strict: true`, output `dist/`, tanpa path alias.
+- File utama: `src/main.ts`, `src/app.setup.ts` (`configureApp` dipakai bersama main dan e2e), `src/app.module.ts`, `src/modules/health/health.module.ts`, `src/modules/health/health.controller.ts`, unit test controller, e2e test health, dan `.env.example`.
+- `configureApp`: set global prefix `api`, ValidationPipe global, CORS dari env, dan shutdown hooks.
+
+### 13.4 `packages/database` (package `@qa/database`)
+- Inisialisasi dengan `bunx prisma init --datasource-provider postgresql`; schema hasil scaffold di-commit tanpa model.
+- Dependency `@prisma/client`; devDependency `prisma`.
+- Scripts: `db:generate`, `db:validate`, `db:migrate`, `db:studio`.
+- `.env.example` berisi `DATABASE_URL` sintetis.
+- Path generated client lokal (jika ada) di-ignore di `.gitignore`.
+
+### 13.5 Root dan Dokumentasi
+- Root `package.json`: pertahankan `dev` untuk web, tambah `dev:api`; `build` dan `typecheck` eksplisit untuk web + API; tambah `db:generate`, `db:validate`, `db:migrate` yang meneruskan ke `@qa/database`.
+- `README.md`: perbarui Status dan tambahkan perintah singkat (`bun install`, `bun run dev`, `bun run dev:api`, `bun run db:generate`).
+
+### 13.6 Verifikasi
+1. `bun install` berhasil dan lockfile berubah.
+2. `bun run typecheck` dan `bun run build` (web + API) lolos.
+3. Unit test dan e2e test API lolos.
+4. `bun run db:validate` dan `bun run db:generate` lolos tanpa koneksi database.
+5. Manual: `curl http://localhost:3000/api/health` mengembalikan `200` sesuai interface; web tetap berjalan.
+6. `git status` bersih dari artifact (`dist`, `.env`, generated client).
+
+### 13.7 Asumsi dan Default
+- Port API `3000`, web Vite `5173`, prefix global `api`.
+- Node 22 tersedia sebagai runtime; Bun 1.4.2 tetap package manager workspace.
+- Dependency memakai versi stabil terakhir yang di-resolve Bun; tidak mengubah pilihan stack.
+- Migration belum dibuat karena belum ada model; `db:migrate` hanya disiapkan.
