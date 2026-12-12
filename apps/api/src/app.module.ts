@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { EnvironmentsModule } from './modules/environments/environments.module';
+import { AiModule } from './modules/ai/ai.module';
 import { HealthModule } from './modules/health/health.module';
 import { TestCasesModule } from './modules/test-cases/test-cases.module';
 import { TestRunsModule } from './modules/test-runs/test-runs.module';
@@ -16,6 +17,7 @@ import { PrismaModule } from './prisma/prisma.module';
     TestSuitesModule,
     TestCasesModule,
     TestRunsModule,
+    AiModule,
   ],
 })
 export class AppModule {}

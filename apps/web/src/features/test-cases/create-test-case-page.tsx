@@ -3,7 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   CircleDot, Crosshair, Globe, GripVertical,
   Library, Link2, Lock, Monitor, MoreVertical, Play, Plus,
-  Smartphone, Tablet, Upload, X,
+  Smartphone, Sparkles, Tablet, Upload, X,
 } from 'lucide-react';
 import type {
   CreateTestCaseInput,
@@ -18,6 +18,7 @@ import { ApiCaseEditor } from './components/api-case-editor';
 import { useTestSuites } from '@/features/test-suites/test-suites-api';
 import { caseOwners } from './test-cases-data';
 import { useCreateTestCase, useTestCase, useUpdateTestCase } from './test-cases-api';
+import { useCreateTestCaseDraft } from './ai-draft-api';
 
 type Step = { id: number; action: string; target: string; value: string; expected: string; enabled: boolean };
 
@@ -57,6 +58,7 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
   const { data: existing } = useTestCase(editId);
   const createTestCase = useCreateTestCase();
   const updateTestCase = useUpdateTestCase();
+  const createDraft = useCreateTestCaseDraft();
   const saving = createTestCase.isPending || updateTestCase.isPending;
 
   const [title, setTitle] = useState('');
@@ -81,6 +83,8 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
   const [codePath, setCodePath] = useState('tests/run.ts');
   const [codeContent, setCodeContent] = useState('');
   const [codeFiles, setCodeFiles] = useState<{ path: string; content: string }[]>([]);
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiError, setAiError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!existing || hydrated) return;
@@ -128,6 +132,40 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
         ? [...new Set([...current.browsers, browser])]
         : current.browsers.filter((item) => item !== browser),
     }));
+
+  const generateDraft = async () => {
+    setAiError(null);
+    if (aiPrompt.trim().length < 10) {
+      setAiError('Tulis permintaan minimal 10 karakter.');
+      return;
+    }
+    try {
+      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'UI' });
+      if (!title.trim()) setTitle(draft.name);
+      if (!description.trim()) setDescription(draft.description);
+      setPriority(draft.priority);
+      if (draft.steps.length > 0) {
+        setSteps(draft.steps.map((step, index) => ({
+          id: index + 1,
+          action: step.action,
+          target: step.target,
+          value: step.value,
+          expected: step.expected,
+          enabled: step.enabled,
+        })));
+        setActiveStepId(draft.steps.length);
+      }
+      if (draft.code) {
+        setCodePath(draft.code.entry);
+        setCodeFiles(draft.code.files);
+        const entryFile = draft.code.files.find((file) => file.path === draft.code?.entry) ?? draft.code.files[0];
+        if (entryFile) setCodeContent(entryFile.content);
+        setEditorMode('code');
+      }
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Gagal membuat draft AI.');
+    }
+  };
 
   const save = async (nextStatus: TestCaseStatus = status) => {
     setSaveError(null);
@@ -334,6 +372,28 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
                     Code
                   </button>
                 </div>
+              </div>
+
+              <div className="flex flex-col gap-2 rounded border border-primary/30 bg-primary/5 p-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-primary">
+                  <Sparkles className="size-3.5" />
+                  AI draft
+                </span>
+                <textarea
+                  aria-label="Permintaan draft AI"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder="Deskripsikan test case yang ingin dibuat..."
+                  className="min-h-16 w-full resize-y rounded border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-primary"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-muted-foreground">Draft tidak disimpan otomatis; review dulu sebelum save.</span>
+                  <Button type="button" size="sm" className="h-7 px-2.5 text-[11px]" onClick={() => void generateDraft()} disabled={createDraft.isPending}>
+                    <Sparkles className="size-3.5" />
+                    {createDraft.isPending ? 'Generating…' : 'Generate'}
+                  </Button>
+                </div>
+                {aiError && <p role="alert" className="text-[11px] text-destructive">{aiError}</p>}
               </div>
 
               {editorMode === 'visual' ? (
