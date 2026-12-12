@@ -1,5 +1,6 @@
 import type { ApiRunJob, ApiStepDefinition, TestResult } from '@qa/shared';
 import type { Logger } from '../lib/logger';
+import { assertAllowedTarget } from '../sandbox/network-guard';
 
 export interface ApiRunDeps {
   logger: Logger;
@@ -34,6 +35,40 @@ function absoluteUrl(rawUrl: string, baseUrl: string): URL {
   const url = new URL(resolved);
   url.pathname = url.pathname.replace(/\/{2,}/g, '/');
   return url;
+}
+
+const REDIRECT_STATUSES = new Set([301, 302, 303, 307, 308]);
+const MAX_REDIRECTS = 5;
+
+async function guardedFetch(
+  initialUrl: URL,
+  init: RequestInit,
+  allowedHosts: string[],
+): Promise<Response> {
+  let url = initialUrl;
+  let method = init.method ?? 'GET';
+  let body = init.body;
+
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop += 1) {
+    assertAllowedTarget(url.toString(), { allowedHosts });
+    const response = await fetch(url, { ...init, method, body, redirect: 'manual' });
+    if (!REDIRECT_STATUSES.has(response.status)) {
+      return response;
+    }
+    const location = response.headers.get('location');
+    if (location === null) {
+      return response;
+    }
+    url = new URL(location, url);
+    if (
+      response.status === 303
+      || ((response.status === 301 || response.status === 302) && method !== 'GET' && method !== 'HEAD')
+    ) {
+      method = 'GET';
+      body = undefined;
+    }
+  }
+  throw new Error('Terlalu banyak redirect');
 }
 
 export function getJsonPath(value: unknown, path: string): unknown {
@@ -152,14 +187,18 @@ async function runStep(
   const timeoutSignal = AbortSignal.timeout(deps.timeoutMs ?? 30_000);
   const signal = deps.signal ? AbortSignal.any([deps.signal, timeoutSignal]) : timeoutSignal;
 
+  const allowedHosts = [new URL(baseUrl).hostname];
   const startedAt = Date.now();
-  const response = await fetch(url, {
-    method: step.method,
-    headers,
-    body,
-    signal,
-    redirect: 'follow',
-  });
+  const response = await guardedFetch(
+    url,
+    {
+      method: step.method,
+      headers,
+      body,
+      signal,
+    },
+    allowedHosts,
+  );
   const bodyText = await response.text();
   const durationMs = Date.now() - startedAt;
   const json = parseJson(bodyText);

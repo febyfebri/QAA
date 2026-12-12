@@ -135,6 +135,16 @@ describe('runApiJob', () => {
     expect(results[0]?.error).toContain('actual: 404');
   });
 
+  test('memblokir target di luar allowlist environment', async () => {
+    const results = await runApiJob(
+      job([step({ name: 'Metadata', url: 'http://169.254.169.254/latest/meta-data' })]),
+      { logger },
+    );
+
+    expect(results[0]?.status).toBe('failed');
+    expect(results[0]?.error).toContain('diblokir');
+  });
+
   test('menandai gagal saat variabel tidak didefinisikan', async () => {
     const results = await runApiJob(
       job([step({ name: 'Unknown var', url: '{{tidakAda}}/x' })]),
