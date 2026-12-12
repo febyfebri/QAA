@@ -1,5 +1,6 @@
 import { jest } from '@jest/globals';
 import { PrismaService } from '../../prisma/prisma.service';
+import { TestRunQueueService } from './test-run-queue.service';
 import { TestRunsService } from './test-runs.service';
 
 const run = {
@@ -58,6 +59,8 @@ describe('TestRunsService', () => {
     testSuite: { findUnique: findSuite },
     testCase: { findMany: findCases },
   } as unknown as PrismaService;
+  const enqueue = jest.fn<(...args: unknown[]) => Promise<boolean>>().mockResolvedValue(true);
+  const queue = { enqueue } as unknown as TestRunQueueService;
 
   const environment = {
     id: 'env-1',
@@ -69,7 +72,8 @@ describe('TestRunsService', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    service = new TestRunsService(prisma);
+    enqueue.mockResolvedValue(true);
+    service = new TestRunsService(prisma, queue);
   });
 
   it('maps list results to response DTOs', async () => {
@@ -106,9 +110,24 @@ describe('TestRunsService', () => {
 
     expect(created.status).toBe('queued');
     expect(created.type).toBe('Mixed');
-    const payload = JSON.parse(String((createRun.mock.calls[0][0] as { data: { jobPayload: string } }).data.jobPayload));
-    expect(payload.baseUrl).toBe('https://staging.example.com');
-    expect(payload.tests).toEqual([
+    expect(createRun.mock.calls[0][0]).toEqual(
+      expect.objectContaining({
+        data: expect.objectContaining({
+          jobPayload: JSON.stringify({
+            kind: 'run',
+            testCaseIds: ['case-1', 'case-2'],
+            uiTestCaseIds: ['case-1'],
+            apiTestCaseIds: ['case-2'],
+          }),
+        }),
+      }),
+    );
+    expect(enqueue).toHaveBeenCalledTimes(1);
+    const [runId, jobs] = enqueue.mock.calls[0] as [string, { name: string; data: Record<string, unknown> }[]];
+    expect(runId).toMatch(/^run_/);
+    const uiJob = jobs.find((job) => job.name === 'run');
+    const apiJob = jobs.find((job) => job.name === 'api-run');
+    expect(uiJob?.data.tests).toEqual([
       {
         testCaseId: 'case-1',
         name: 'Checkout smoke',
@@ -118,9 +137,19 @@ describe('TestRunsService', () => {
         ],
       },
     ]);
-    expect(payload.apiTests).toEqual([
-      { testCaseId: 'case-2', name: 'Apply promo', method: 'POST', url: '{{baseUrl}}/cart' },
-    ]);
+    expect(apiJob?.data).toEqual(
+      expect.objectContaining({
+        kind: 'api',
+        baseUrl: 'https://staging.example.com',
+        variables: [{ key: 'baseURL', value: 'https://staging.example.com' }],
+        apiTests: [
+          expect.objectContaining({
+            testCaseId: 'case-2',
+            steps: [expect.objectContaining({ method: 'POST', url: '{{baseUrl}}/cart' })],
+          }),
+        ],
+      }),
+    );
   });
 
   it('rejects creation when the environment has no baseUrl variable', async () => {

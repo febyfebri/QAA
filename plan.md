@@ -217,6 +217,49 @@ workers/playwright/
 - Jangan menambahkan Redis, S3, atau Prisma ke worker sebelum integrasinya benar-benar dibutuhkan.
 - `.env.example` hanya berisi placeholder; secret asli tidak boleh masuk repository atau log.
 
+### 8.8 Roadmap Eksekusi Bertahap (Deklaratif → Sandbox → Code Mode)
+
+Prinsip: API/web adalah *control plane*, eksekusi hanya di worker. Jalur deklaratif dipertahankan untuk kasus umum, sedangkan kode Playwright asli dibuka belakangan sebagai jalur lanjutan yang terisolasi. Kode test pengguna selalu diperlakukan sebagai input tidak tepercaya.
+
+#### Tahap A — Perluas eksekusi deklaratif (aman, deterministik)
+- UI: tambah aksi `select`, `hover`, `waitFor`, `assertUrl`, `screenshot`, `uploadFile`, dan `assertCount`.
+- API: dukung assertion schema JSON, response time, header, dan chaining variabel antar step.
+- Kontrak `packages/shared` tetap versioned; executor tidak mengeksekusi shell atau kode bebas.
+- Kriteria selesai: test case UI dan API contoh berjalan end-to-end dari UI sampai `TestRunResult` dengan artefak.
+
+#### Tahap B — Fondasi sandbox (wajib sebelum code mode)
+- Eksekusi di subprocess/container ephemeral per run: non-root, root filesystem read-only, workspace `tmpfs`, tanpa Docker socket dan tanpa volume host.
+- Batas keras: timeout per step/run, CPU, memory, jumlah proses, ukuran output, dan ukuran artefak.
+- Egress allowlist hanya ke target environment; blok metadata cloud (`169.254.169.254`), Postgres, Redis, MinIO, dan jaringan internal lain.
+- Env minimal dan scoped: hanya `BASE_URL` dan variabel yang dibutuhkan test; secret diambil sesuai kebutuhan, tidak pernah seluruh isi environment.
+- Reporter JSON yang stabil (stdout/file) agar hasil dapat dipetakan ke `TestRunResult`; error dan artefak disanitasi.
+- Opsi hardening lebih kuat: gVisor/Firecracker atau container sekali pakai.
+- Kriteria selesai: test berisi percobaan akses jaringan terlarang, fork bomb, dan penulisan di luar workspace gagal secara terkendali tanpa memengaruhi host.
+
+#### Tahap C — Code mode (kode Playwright asli)
+- Kontrak job baru `kind: 'code'`: `files[]` (`path`, `content`), `entry`, `timeoutMs`, `environment`, dan variabel scoped. Validasi path (tanpa `..`, absolut, atau symlink keluar workspace).
+- Worker menulis file ke workspace sementara, menjalankan `@playwright/test`/`bun test` sebagai child process di sandbox Tahap B, lalu mem-parse reporter JSON.
+- Kumpulkan trace, screenshot, video, dan log; upload hanya artefak yang diizinkan.
+- Pisahkan pool/antrean worker untuk kode tidak tepercaya bila volume sudah tinggi.
+- Kriteria selesai: satu file spec Playwright buatan user berjalan, menghasilkan passed/failed + trace, dan tidak dapat mengakses DB/Redis/MinIO host.
+
+#### Tahap D — AI-assisted drafting
+- AI hanya membuat draft test case/kode; manusia wajib mereview dan menyetujui sebelum eksekusi.
+- Draft disimpan berversi dan hasil eksekusi diaudit (siapa, kapan, environment, revisi test case).
+- Prompt dan output AI tidak pernah memuat secret environment.
+
+#### Checklist best practice eksekusi
+- Satu browser context per test; `trace: 'on-first-retry'`, screenshot saat gagal, retry terbatas.
+- Selector stabil (`data-testid`), assertion web-first, tanpa sleep tetap.
+- Hasil idempotent: `upsert` per `(runId, testCaseId)`; status run final setelah semua hasil terkumpul.
+- `jobPayload` di DB hanya metadata; secret tidak masuk payload, log, atau artefak.
+- Setiap tahap punya test keamanan dan test fungsional sendiri sebelum tahap berikutnya dibuka.
+
+#### Keputusan yang masih terbuka
+- Strategi sandbox: subprocess + resource limit, container ephemeral, atau microVM.
+- Apakah code mode tersedia untuk semua user atau hanya role tertentu.
+- Kebijakan retensi artefak dan batas ukuran per run.
+
 ## 9. Kebutuhan Non-Fungsional
 - Hak akses membatasi data berdasarkan workspace/proyek.
 - Data sensitif dan kredensial AI ditangani dengan aman.
