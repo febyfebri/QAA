@@ -101,7 +101,7 @@ async function runOneTest(
     await withTimeout(
       executeTest(page, test, baseUrl, timeoutMs),
       timeoutMs,
-      () => page.close(),
+      async () => undefined,
     );
 
     if (tracingStarted) {
@@ -147,7 +147,7 @@ async function runOneTest(
       if (!page.isClosed()) {
         const screenshotPath = join(testDir, 'screenshot.png');
         try {
-          await page.screenshot({ path: screenshotPath, fullPage: true });
+          await page.screenshot({ path: screenshotPath, fullPage: true, timeout: 3_000 });
           artifacts.push(
             await uploadFile(
               store,

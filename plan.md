@@ -336,3 +336,24 @@ Rencana implementasi tahap 1. Arsitektur worker Playwright ada di section 8 dan 
 - Node 22 tersedia sebagai runtime; Bun 1.4.2 tetap package manager workspace.
 - Dependency memakai versi stabil terakhir yang di-resolve Bun; tidak mengubah pilihan stack.
 - Migration belum dibuat karena belum ada model; `db:migrate` hanya disiapkan.
+
+## 14. Status Implementasi dan Pekerjaan Berikutnya
+
+Diperbarui: 13 Desember 2026. Checklist ini disimpan agar konteks tidak hilang antar sesi.
+
+### Sudah selesai
+- [x] CRUD TestRun + integrasi frontend.
+- [x] Queue producer BullMQ dan worker consumer; status run `queued → running → passed/failed`.
+- [x] Executor API steps (`fetch`, expectation, extraction, variabel environment).
+- [x] Aksi UI deklaratif tambahan: `select`, `hover`, `waitFor`, `assertUrl`, `assertCount`.
+- [x] Fondasi sandbox: timeout, kill process group, batas output, env allowlist, path guard, target guard + resolusi DNS anti-rebinding.
+- [x] Code mode: kontrak `CodeRunJob`, executor sandbox, integrasi API/DB/frontend.
+- [x] AI-assisted drafting: endpoint draft, provider OpenAI-compatible, halaman Settings AI provider, rate limit.
+- [x] Artifact viewer: endpoint proxy S3/MinIO dan tampilan screenshot/trace di detail run.
+
+### Berikutnya (prioritas)
+- [ ] Perbaiki test case login `app.kiriminaja.com`: ganti target deskriptif dengan URL dan selector nyata.
+- [ ] Perbaiki test case negatif: expectation `200` padahal respons `404`, dan variabel `{{apiAdminKey}}` yang belum ada di environment.
+- [ ] Live browser view di Docker (Xvfb + x11vnc/noVNC).
+- [ ] Auth/otorisasi API, egress policy di level container, retensi/redaksi artefak.
+- [ ] Draft AI berversi + audit trail.

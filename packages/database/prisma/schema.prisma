@@ -170,3 +170,11 @@ model EnvironmentCredential {
 
   @@index([environmentId])
 }
+
+model AiSetting {
+  id        String   @id @default("default")
+  baseUrl   String   @default("https://api.openai.com/v1")
+  model     String   @default("gpt-4o-mini")
+  apiKey    String   @default("")
+  updatedAt DateTime @updatedAt
+}

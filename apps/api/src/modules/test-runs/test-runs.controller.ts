@@ -8,6 +8,8 @@ import {
   Patch,
   Post,
   Query,
+  Res,
+  StreamableFile,
 } from '@nestjs/common';
 import {
   ApiBadRequestResponse,
@@ -23,12 +25,16 @@ import {
 import { CreateTestRunDto } from './dto/create-test-run.dto';
 import { TestRunResponseDto } from './dto/test-run-response.dto';
 import { UpdateTestRunDto } from './dto/update-test-run.dto';
+import { TestRunArtifactsService } from './test-run-artifacts.service';
 import { TestRunsService } from './test-runs.service';
 
 @ApiTags('test-runs')
 @Controller('test-runs')
 export class TestRunsController {
-  constructor(private readonly testRuns: TestRunsService) {}
+  constructor(
+    private readonly testRuns: TestRunsService,
+    private readonly artifacts: TestRunArtifactsService,
+  ) {}
 
   @Get()
   @ApiOperation({ summary: 'Daftar test run' })
@@ -54,6 +60,25 @@ export class TestRunsController {
   @ApiNotFoundResponse({ description: 'Test run tidak ditemukan' })
   findOne(@Param('id') id: string) {
     return this.testRuns.findOne(id);
+  }
+
+  @Get(':id/results/:resultId/artifacts/:index')
+  @ApiOperation({ summary: 'Ambil artefak hasil test (screenshot, trace, video)' })
+  @ApiNotFoundResponse({ description: 'Run, result, atau artefak tidak ditemukan' })
+  async getArtifact(
+    @Param('id') id: string,
+    @Param('resultId') resultId: string,
+    @Param('index') index: string,
+    @Res({ passthrough: true }) res: { setHeader(name: string, value: string): void },
+  ): Promise<StreamableFile> {
+    const artifact = await this.artifacts.getArtifact(id, resultId, Number(index));
+    res.setHeader('Content-Type', artifact.contentType);
+    res.setHeader(
+      'Content-Disposition',
+      `${artifact.contentType.startsWith('image/') ? 'inline' : 'attachment'}; filename="${artifact.filename}"`,
+    );
+    res.setHeader('Cache-Control', 'private, max-age=300');
+    return new StreamableFile(artifact.body);
   }
 
   @Post()

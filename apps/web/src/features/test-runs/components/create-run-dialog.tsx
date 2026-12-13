@@ -33,7 +33,7 @@ export function CreateRunDialog({ open, onOpenChange, initialMode = 'suite', cas
   const [checkedIds, setCheckedIds] = useState<Set<string>>(() => new Set(cases.map((c) => c.id)));
   const [environmentId, setEnvironmentId] = useState(environments[0]?.id ?? '');
   const [browsers, setBrowsers] = useState<('Chromium' | 'Firefox' | 'WebKit')[]>(['Chromium']);
-  const [apiTimeout, setApiTimeout] = useState(10000);
+  const [apiTimeout, setApiTimeout] = useState(30000);
   const closeButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -218,7 +218,7 @@ export function CreateRunDialog({ open, onOpenChange, initialMode = 'suite', cas
                 </label>
 
                 <label className="flex flex-col gap-1">
-                  <span className="text-[11px] font-medium">Timeout API (ms)</span>
+                  <span className="text-[11px] font-medium">Timeout run (ms)</span>
                   <input
                     type="number"
                     min={1000}

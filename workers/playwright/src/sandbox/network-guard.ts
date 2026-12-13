@@ -52,7 +52,7 @@ export interface TargetGuardOptions {
   allowedHosts: string[];
 }
 
-export function assertAllowedTarget(rawUrl: string, options: TargetGuardOptions): URL {
+function parseTargetUrl(rawUrl: string): URL {
   let url: URL;
   try {
     url = new URL(rawUrl);
@@ -66,11 +66,19 @@ export function assertAllowedTarget(rawUrl: string, options: TargetGuardOptions)
   if (url.username.length > 0 || url.password.length > 0) {
     throw new Error('URL tidak boleh berisi kredensial');
   }
+  return url;
+}
 
-  const host = url.hostname.toLowerCase();
+function assertNotMetadata(host: string): void {
   if (METADATA_HOSTS.has(host)) {
     throw new Error(`Host ${host} diblokir oleh sandbox`);
   }
+}
+
+export function assertAllowedTarget(rawUrl: string, options: TargetGuardOptions): URL {
+  const url = parseTargetUrl(rawUrl);
+  const host = url.hostname.toLowerCase();
+  assertNotMetadata(host);
 
   const allowed = options.allowedHosts.map((item) => item.toLowerCase());
   if (allowed.includes(host)) {
@@ -83,6 +91,22 @@ export function assertAllowedTarget(rawUrl: string, options: TargetGuardOptions)
   throw new Error(`Host ${host} tidak ada di allowlist environment`);
 }
 
+/**
+ * Untuk navigasi UI: host publik apa pun boleh, tetapi alamat privat/link-local
+ * tetap diblokir kecuali memang ada di allowlist environment.
+ */
+export function assertPublicTarget(rawUrl: string, options: TargetGuardOptions): URL {
+  const url = parseTargetUrl(rawUrl);
+  const host = url.hostname.toLowerCase();
+  assertNotMetadata(host);
+
+  const allowed = options.allowedHosts.map((item) => item.toLowerCase());
+  if (!allowed.includes(host) && isBlockedHost(host)) {
+    throw new Error(`Host ${host} diblokir oleh sandbox (alamat privat/lokal)`);
+  }
+  return url;
+}
+
 export type HostResolver = (host: string) => Promise<string[]>;
 
 const defaultResolver: HostResolver = async (host) => {
@@ -92,6 +116,7 @@ const defaultResolver: HostResolver = async (host) => {
 
 export interface ResolvedTargetOptions extends TargetGuardOptions {
   allowPrivateHosts?: boolean;
+  allowAnyPublicHost?: boolean;
   resolver?: HostResolver;
 }
 
@@ -99,7 +124,9 @@ export async function resolveAndAssertTarget(
   rawUrl: string,
   options: ResolvedTargetOptions,
 ): Promise<URL> {
-  const url = assertAllowedTarget(rawUrl, options);
+  const url = options.allowAnyPublicHost === true
+    ? assertPublicTarget(rawUrl, options)
+    : assertAllowedTarget(rawUrl, options);
   if (options.allowPrivateHosts === true) {
     return url;
   }

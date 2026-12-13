@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  CheckCircle2, ChevronDown, GripVertical, Library, Link2, Lock, Play, Plug, Plus, Upload, X,
+  CheckCircle2, ChevronDown, GripVertical, Library, Link2, Lock, Play, Plug, Plus, Sparkles, Upload, X,
 } from 'lucide-react';
 import type {
   CreateTestCaseInput,
@@ -13,6 +13,7 @@ import { useEnvironments } from '@/features/environments/environments-api';
 import { useTestSuites } from '@/features/test-suites/test-suites-api';
 import { caseOwners } from '../test-cases-data';
 import { useCreateTestCase, useTestCase, useUpdateTestCase } from '../test-cases-api';
+import { useCreateTestCaseDraft } from '../ai-draft-api';
 
 type Expectation = { id: number; text: string; actual: string };
 type Extraction = { id: number; path: string; variable: string };
@@ -50,6 +51,7 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
   const { data: existing } = useTestCase(editId);
   const createTestCase = useCreateTestCase();
   const updateTestCase = useUpdateTestCase();
+  const createDraft = useCreateTestCaseDraft();
   const saving = createTestCase.isPending || updateTestCase.isPending;
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
@@ -73,6 +75,40 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
   const [extractPath, setExtractPath] = useState('$.data.');
   const [extractVar, setExtractVar] = useState('');
   const [reqTabByStep, setReqTabByStep] = useState<Record<number, 'params' | 'headers' | 'body'>>({ 1: 'body' });
+  const [aiPrompt, setAiPrompt] = useState('');
+  const [aiError, setAiError] = useState<string | null>(null);
+
+  const generateDraft = async () => {
+    setAiError(null);
+    if (aiPrompt.trim().length < 10) {
+      setAiError('Tulis permintaan minimal 10 karakter.');
+      return;
+    }
+    try {
+      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'API' });
+      if (!title.trim()) setTitle(draft.name);
+      if (!description.trim()) setDescription(draft.description);
+      setPriority(draft.priority);
+      if (draft.apiSteps.length > 0) {
+        setSteps(draft.apiSteps.map((step, index) => ({
+          id: index + 1,
+          name: step.name,
+          method: step.method,
+          url: step.url,
+          params: step.params.map((row, rowIndex) => ({ id: rowIndex + 1, key: row.key, value: row.value, enabled: row.enabled })),
+          headers: step.headers.map((row, rowIndex) => ({ id: rowIndex + 1, key: row.key, value: row.value, enabled: row.enabled })),
+          bodyType: step.bodyType,
+          body: step.body,
+          formFields: step.formFields.map((field, fieldIndex) => ({ id: fieldIndex + 1, key: field.key, kind: field.kind, value: field.value, fileName: field.fileName })),
+          statusText: '',
+          expectations: step.expectations.map((expectation, expectationIndex) => ({ id: expectationIndex + 1, text: expectation.text, actual: expectation.actual })),
+          extractions: step.extractions.map((extraction, extractionIndex) => ({ id: extractionIndex + 1, path: extraction.path, variable: extraction.variable })),
+        })));
+      }
+    } catch (error) {
+      setAiError(error instanceof Error ? error.message : 'Gagal membuat draft AI.');
+    }
+  };
 
   const updateStep = (id: number, patch: Partial<ApiStep>) =>
     setSteps((current) => current.map((s) => (s.id === id ? { ...s, ...patch } : s)));
@@ -374,6 +410,28 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
 
           {centerTab === 'steps' && (
             <div className="flex flex-1 flex-col gap-3 overflow-y-auto p-5">
+              <div className="flex flex-col gap-2 rounded border border-success/30 bg-success/5 p-2.5">
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-success">
+                  <Sparkles className="size-3.5" />
+                  AI draft
+                </span>
+                <textarea
+                  aria-label="Permintaan draft AI"
+                  value={aiPrompt}
+                  onChange={(e) => setAiPrompt(e.target.value)}
+                  placeholder="Deskripsikan test case API yang ingin dibuat..."
+                  className="min-h-16 w-full resize-y rounded border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-success"
+                />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-muted-foreground">Draft tidak disimpan otomatis; review dulu sebelum save.</span>
+                  <Button type="button" size="sm" className="h-7 bg-success px-2.5 text-[11px] text-white hover:bg-success/90" onClick={() => void generateDraft()} disabled={createDraft.isPending}>
+                    <Sparkles className="size-3.5" />
+                    {createDraft.isPending ? 'Generating…' : 'Generate'}
+                  </Button>
+                </div>
+                {aiError && <p role="alert" className="text-[11px] text-destructive">{aiError}</p>}
+              </div>
+
               {steps.map((step, idx) => {
                 const availableVars = steps.slice(0, idx).flatMap((prev) => prev.extractions);
                 const reqTab = reqTabByStep[step.id] ?? 'params';

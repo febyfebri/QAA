@@ -1,4 +1,4 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Post, UseGuards } from '@nestjs/common';
 import {
   ApiBadGatewayResponse,
   ApiOkResponse,
@@ -6,10 +6,12 @@ import {
   ApiServiceUnavailableResponse,
   ApiTags,
 } from '@nestjs/swagger';
+import { AiRateLimitGuard } from './ai-rate-limit.guard';
 import { AiService } from './ai.service';
 import { CreateTestCaseDraftDto } from './dto/create-test-case-draft.dto';
 
 @ApiTags('ai')
+@UseGuards(AiRateLimitGuard)
 @Controller('ai')
 export class AiController {
   constructor(private readonly ai: AiService) {}

@@ -7,6 +7,7 @@ import { TestCasesModule } from './modules/test-cases/test-cases.module';
 import { TestRunsModule } from './modules/test-runs/test-runs.module';
 import { TestSuitesModule } from './modules/test-suites/test-suites.module';
 import { PrismaModule } from './prisma/prisma.module';
+import { SettingsModule } from './modules/settings/settings.module';
 
 @Module({
   imports: [
@@ -18,6 +19,7 @@ import { PrismaModule } from './prisma/prisma.module';
     TestCasesModule,
     TestRunsModule,
     AiModule,
+    SettingsModule,
   ],
 })
 export class AppModule {}

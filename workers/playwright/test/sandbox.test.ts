@@ -2,7 +2,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, test } from 'bun:test';
-import { assertAllowedTarget, isBlockedHost, resolveAndAssertTarget } from '../src/sandbox/network-guard';
+import { assertAllowedTarget, assertPublicTarget, isBlockedHost, resolveAndAssertTarget } from '../src/sandbox/network-guard';
 import { buildSandboxEnv, canIsolateFilesystem, runSandboxed } from '../src/sandbox/run-process';
 import { resolveWorkspacePath } from '../src/sandbox/workspace-path';
 
@@ -84,6 +84,13 @@ describe('network-guard', () => {
     await expect(
       resolveAndAssertTarget('http://localhost:3000', { allowedHosts: ['localhost'], resolver }),
     ).resolves.toBeInstanceOf(URL);
+  });
+
+  test('navigasi UI mengizinkan host publik tetapi tetap memblokir alamat privat', () => {
+    expect(assertPublicTarget('https://google.com', { allowedHosts: ['api.example.com'] }).hostname).toBe('google.com');
+    expect(() => assertPublicTarget('http://10.0.0.1', { allowedHosts: ['api.example.com'] })).toThrow('diblokir');
+    expect(() => assertPublicTarget('http://169.254.169.254', { allowedHosts: ['api.example.com'] })).toThrow('diblokir');
+    expect(assertPublicTarget('http://127.0.0.1:3000', { allowedHosts: ['127.0.0.1'] }).hostname).toBe('127.0.0.1');
   });
 
   test('menolak kredensial dan protokol selain http(s)', () => {

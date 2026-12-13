@@ -20,6 +20,7 @@ async function executeStep(
       }
       await resolveAndAssertTarget(target.toString(), {
         allowedHosts: [new URL(baseUrl).hostname],
+        allowAnyPublicHost: true,
       });
       await page.goto(target.toString(), {
         waitUntil: 'domcontentloaded',

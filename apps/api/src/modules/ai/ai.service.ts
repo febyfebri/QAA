@@ -28,7 +28,7 @@ Keluarkan HANYA JSON valid tanpa markdown, dengan bentuk:
   "type": "UI" | "API",
   "priority": "Low" | "Medium" | "High" | "Critical",
   "steps": [{ "action": string, "target": string, "value": string, "expected": string }],
-  "apiSteps": [{ "name": string, "method": "GET" | "POST" | "PUT" | "PATCH" | "DELETE", "url": string, "expectations": [string], "extractions": [{ "path": string, "variable": string }] }],
+  "apiSteps": [{ "name": string, "method": "GET" | "POST" | "PUT" | "PATCH" | "DELETE", "url": string, "params": [{ "key": string, "value": string }], "headers": [{ "key": string, "value": string }], "bodyType": "json" | "multipart" | "none", "body": string, "expectations": [string], "extractions": [{ "path": string, "variable": string }] }],
   "code": { "entry": string, "files": [{ "path": string, "content": string }] } | null,
   "notes": string
 }
@@ -36,7 +36,9 @@ Keluarkan HANYA JSON valid tanpa markdown, dengan bentuk:
 Aturan:
 - Jangan pernah menulis secret, token, password, atau API key nyata. Gunakan placeholder seperti {{baseUrl}}, {{username}}, atau {{token}}.
 - Untuk UI, isi "steps" dengan aksi: Navigate, Click, Type, Select, Hover, Assert Text, Assert Visible, Assert URL, Assert Count, Wait.
-- Untuk API, isi "apiSteps" dengan URL yang memakai {{baseUrl}}.
+- Untuk API, isi "apiSteps" dengan URL yang memakai {{baseUrl}}, serta params, headers, bodyType, dan body sesuai permintaan user.
+- Expectation API hanya boleh memakai format yang didukung: "Status code equals N", "Response time less than N ms", "JSON $.path exists", "JSON $.path equals <nilai>", atau "Body contains <teks>". Jangan memakai format lain.
+- Extraction memakai JSONPath, misalnya "$.id"."
 - Isi "code" hanya jika user meminta kode Playwright; entry harus path relatif.
 - Jangan mengarang nama modul atau endpoint yang tidak diberikan user.`;
 

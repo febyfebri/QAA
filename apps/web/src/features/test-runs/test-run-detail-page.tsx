@@ -5,6 +5,7 @@ import {
   Search, Server, SkipForward, Timer, User, Workflow, XCircle,
 } from 'lucide-react';
 import { AppShell } from '@/components/layout/app-shell';
+import { API_BASE_URL } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import { formatDateTime, toRunItem, toRunResultItem, type RunResultItem } from './test-runs-data';
 import { useCancelTestRun, useTestRun } from './test-runs-api';
@@ -319,10 +320,24 @@ export function TestRunDetailPage() {
                     {selected.artifacts.length === 0 ? (
                       <span className="text-[11px] text-muted-foreground">Belum ada artifact yang tersimpan untuk test ini.</span>
                     ) : (
-                      <ul className="flex flex-col gap-1 font-mono text-[11px]">
-                        {selected.artifacts.map((artifact) => (
-                          <li key={artifact} className="truncate text-primary">{artifact}</li>
-                        ))}
+                      <ul className="flex flex-col gap-2 font-mono text-[11px]">
+                        {selected.artifacts.map((artifact, index) => {
+                          const href = `${API_BASE_URL}/test-runs/${run.id}/results/${selected.id}/artifacts/${index}`;
+                          const filename = artifact.split('/').at(-1) ?? artifact;
+                          const isImage = /\.(png|jpe?g|webp|gif)$/i.test(filename);
+                          return (
+                            <li key={artifact} className="flex flex-col gap-1">
+                              <a href={href} target="_blank" rel="noreferrer" className="truncate text-primary hover:underline">
+                                {filename}
+                              </a>
+                              {isImage && (
+                                <a href={href} target="_blank" rel="noreferrer">
+                                  <img src={href} alt={`Screenshot ${filename}`} className="max-h-48 rounded border border-border" />
+                                </a>
+                              )}
+                            </li>
+                          );
+                        })}
                       </ul>
                     )}
                   </div>

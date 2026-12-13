@@ -1,14 +1,16 @@
-import { useState } from 'react';
-import { Bell, CheckCircle2, Eye, EyeOff, KeyRound, Plus, Settings, ShieldAlert } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Bell, CheckCircle2, Eye, EyeOff, KeyRound, Plus, Settings, ShieldAlert, Sparkles } from 'lucide-react';
 import { AppShell } from '@/components/layout/app-shell';
 import { Button } from '@/components/ui/button';
+import { useAiSetting, useUpdateAiSetting } from './settings-api';
 
-type SettingsTab = 'workspace' | 'notifications' | 'tokens' | 'danger';
+type SettingsTab = 'workspace' | 'notifications' | 'tokens' | 'ai' | 'danger';
 
 const navTabs: { id: SettingsTab; label: string; Icon: typeof Settings }[] = [
   { id: 'workspace', label: 'Workspace', Icon: Settings },
   { id: 'notifications', label: 'Notifications', Icon: Bell },
   { id: 'tokens', label: 'API Keys & CI', Icon: KeyRound },
+  { id: 'ai', label: 'AI Provider', Icon: Sparkles },
   { id: 'danger', label: 'Danger Zone', Icon: ShieldAlert },
 ];
 
@@ -27,6 +29,44 @@ export function SettingsPage() {
   ]);
   const [revealed, setRevealed] = useState<Set<number>>(() => new Set());
   const [saved, setSaved] = useState(false);
+  const aiSetting = useAiSetting();
+  const updateAiSetting = useUpdateAiSetting();
+  const [aiBaseUrl, setAiBaseUrl] = useState('');
+  const [aiModel, setAiModel] = useState('');
+  const [aiApiKey, setAiApiKey] = useState('');
+  const [aiNotice, setAiNotice] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!aiSetting.data) return;
+    setAiBaseUrl(aiSetting.data.baseUrl);
+    setAiModel(aiSetting.data.model);
+  }, [aiSetting.data]);
+
+  const saveAi = async () => {
+    setAiNotice(null);
+    try {
+      await updateAiSetting.mutateAsync({
+        baseUrl: aiBaseUrl.trim(),
+        model: aiModel.trim(),
+        ...(aiApiKey.trim() ? { apiKey: aiApiKey.trim() } : {}),
+      });
+      setAiApiKey('');
+      setAiNotice('Konfigurasi AI disimpan.');
+    } catch (error) {
+      setAiNotice(error instanceof Error ? error.message : 'Gagal menyimpan konfigurasi AI.');
+    }
+  };
+
+  const clearAiKey = async () => {
+    setAiNotice(null);
+    try {
+      await updateAiSetting.mutateAsync({ clearApiKey: true });
+      setAiApiKey('');
+      setAiNotice('API key AI dihapus.');
+    } catch (error) {
+      setAiNotice(error instanceof Error ? error.message : 'Gagal menghapus API key.');
+    }
+  };
 
   const save = () => {
     setSaved(true);
@@ -221,6 +261,80 @@ export function SettingsPage() {
                     </tbody>
                   </table>
                 </div>
+              </div>
+            )}
+
+            {tab === 'ai' && (
+              <div className="flex max-w-xl flex-col gap-4">
+                <div>
+                  <h2 className="text-sm font-semibold">AI Provider</h2>
+                  <p className="mt-1 text-muted-foreground">
+                    Dipakai untuk AI draft test case. API key disimpan terenkripsi dan tidak pernah ditampilkan kembali.
+                  </p>
+                </div>
+
+                {aiSetting.isLoading ? (
+                  <p className="text-muted-foreground">Loading…</p>
+                ) : (
+                  <>
+                    <label className="flex flex-col gap-1">
+                      <span className="font-medium">Base URL</span>
+                      <input
+                        aria-label="AI base URL"
+                        value={aiBaseUrl}
+                        onChange={(e) => setAiBaseUrl(e.target.value)}
+                        placeholder="https://api.openai.com/v1"
+                        className="h-8 rounded border border-input bg-background px-2.5 outline-none focus:border-primary"
+                      />
+                    </label>
+
+                    <label className="flex flex-col gap-1">
+                      <span className="font-medium">Model</span>
+                      <input
+                        aria-label="AI model"
+                        value={aiModel}
+                        onChange={(e) => setAiModel(e.target.value)}
+                        placeholder="gpt-4o-mini"
+                        className="h-8 rounded border border-input bg-background px-2.5 outline-none focus:border-primary"
+                      />
+                    </label>
+
+                    <label className="flex flex-col gap-1">
+                      <span className="font-medium">API Key</span>
+                      <input
+                        aria-label="AI API key"
+                        type="password"
+                        value={aiApiKey}
+                        onChange={(e) => setAiApiKey(e.target.value)}
+                        placeholder={aiSetting.data?.hasApiKey ? `Tersimpan: ${aiSetting.data.apiKeyHint ?? '••••'}` : 'Masukkan API key'}
+                        className="h-8 rounded border border-input bg-background px-2.5 outline-none focus:border-primary"
+                      />
+                      <span className="text-[11px] text-muted-foreground">
+                        Kosongkan untuk mempertahankan key lama.
+                      </span>
+                    </label>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
+                        aiSetting.data?.hasApiKey ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground'
+                      }`}>
+                        {aiSetting.data?.hasApiKey ? 'Configured' : 'Not configured'}
+                      </span>
+                      <span className="text-[11px] text-muted-foreground">source: {aiSetting.data?.source ?? 'environment'}</span>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button type="button" size="sm" onClick={() => void saveAi()} disabled={updateAiSetting.isPending}>
+                        {updateAiSetting.isPending ? 'Saving…' : 'Save AI settings'}
+                      </Button>
+                      <Button type="button" size="sm" variant="outline" onClick={() => void clearAiKey()} disabled={updateAiSetting.isPending || !aiSetting.data?.hasApiKey}>
+                        Clear API key
+                      </Button>
+                    </div>
+
+                    {aiNotice && <p className="text-[11px] text-muted-foreground">{aiNotice}</p>}
+                  </>
+                )}
               </div>
             )}
 
