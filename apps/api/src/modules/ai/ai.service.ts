@@ -36,6 +36,10 @@ Keluarkan HANYA JSON valid tanpa markdown, dengan bentuk:
 Aturan:
 - Jangan pernah menulis secret, token, password, atau API key nyata. Gunakan placeholder seperti {{baseUrl}}, {{username}}, atau {{token}}.
 - Untuk UI, isi "steps" dengan aksi: Navigate, Click, Type, Select, Hover, Assert Text, Assert Visible, Assert URL, Assert Count, Wait.
+- Selector harus nyata: prioritaskan data-testid, id, name, aria-label, atau role. Jangan memakai deskripsi seperti "Input email" atau "Tombol Login" sebagai target.
+- Jika user memberikan konteks HTML/DOM atau daftar selector, ambil selector dari konteks itu. Jangan mengarang selector yang tidak ada di konteks.
+- Untuk Navigate, target harus URL nyata (diawali http:// atau https://), bukan kata seperti "Browser".
+- Untuk Assert URL, isi value dengan fragmen URL yang diharapkan (misalnya "/dashboard"), bukan "Browser URL".
 - Untuk API, isi "apiSteps" dengan URL yang memakai {{baseUrl}}, serta params, headers, bodyType, dan body sesuai permintaan user.
 - Expectation API hanya boleh memakai format yang didukung: "Status code equals N", "Response time less than N ms", "JSON $.path exists", "JSON $.path equals <nilai>", atau "Body contains <teks>". Jangan memakai format lain.
 - Extraction memakai JSONPath, misalnya "$.id"."

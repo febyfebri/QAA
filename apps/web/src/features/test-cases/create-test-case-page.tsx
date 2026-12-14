@@ -84,6 +84,7 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
   const [codeContent, setCodeContent] = useState('');
   const [codeFiles, setCodeFiles] = useState<{ path: string; content: string }[]>([]);
   const [aiPrompt, setAiPrompt] = useState('');
+  const [aiContext, setAiContext] = useState('');
   const [aiError, setAiError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -140,7 +141,7 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
       return;
     }
     try {
-      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'UI' });
+      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'UI', context: aiContext.trim() || undefined });
       if (!title.trim()) setTitle(draft.name);
       if (!description.trim()) setDescription(draft.description);
       setPriority(draft.priority);
@@ -385,6 +386,13 @@ function UiTestCaseEditor({ editId }: { editId?: string }) {
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder="Deskripsikan test case yang ingin dibuat..."
                   className="min-h-16 w-full resize-y rounded border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-primary"
+                />
+                <textarea
+                  aria-label="Konteks halaman untuk AI"
+                  value={aiContext}
+                  onChange={(e) => setAiContext(e.target.value)}
+                  placeholder="Opsional: tempel HTML/DOM atau daftar selector halaman target..."
+                  className="min-h-12 w-full resize-y rounded border border-border bg-muted/40 px-2 py-1.5 font-mono text-[11px] outline-none focus:border-primary"
                 />
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] text-muted-foreground">Draft tidak disimpan otomatis; review dulu sebelum save.</span>

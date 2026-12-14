@@ -76,6 +76,7 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
   const [extractVar, setExtractVar] = useState('');
   const [reqTabByStep, setReqTabByStep] = useState<Record<number, 'params' | 'headers' | 'body'>>({ 1: 'body' });
   const [aiPrompt, setAiPrompt] = useState('');
+  const [aiContext, setAiContext] = useState('');
   const [aiError, setAiError] = useState<string | null>(null);
 
   const generateDraft = async () => {
@@ -85,7 +86,7 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
       return;
     }
     try {
-      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'API' });
+      const draft = await createDraft.mutateAsync({ prompt: aiPrompt.trim(), type: 'API', context: aiContext.trim() || undefined });
       if (!title.trim()) setTitle(draft.name);
       if (!description.trim()) setDescription(draft.description);
       setPriority(draft.priority);
@@ -421,6 +422,13 @@ export function ApiCaseEditor({ editId }: { editId?: string }) {
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder="Deskripsikan test case API yang ingin dibuat..."
                   className="min-h-16 w-full resize-y rounded border border-border bg-card px-2 py-1.5 text-xs outline-none focus:border-success"
+                />
+                <textarea
+                  aria-label="Konteks halaman untuk AI"
+                  value={aiContext}
+                  onChange={(e) => setAiContext(e.target.value)}
+                  placeholder="Opsional: tempel HTML/DOM, contoh response, atau daftar field..."
+                  className="min-h-12 w-full resize-y rounded border border-border bg-muted/40 px-2 py-1.5 font-mono text-[11px] outline-none focus:border-success"
                 />
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[11px] text-muted-foreground">Draft tidak disimpan otomatis; review dulu sebelum save.</span>

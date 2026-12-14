@@ -352,8 +352,8 @@ Diperbarui: 13 Desember 2026. Checklist ini disimpan agar konteks tidak hilang a
 - [x] Artifact viewer: endpoint proxy S3/MinIO dan tampilan screenshot/trace di detail run.
 
 ### Berikutnya (prioritas)
-- [ ] Perbaiki test case login `app.kiriminaja.com`: ganti target deskriptif dengan URL dan selector nyata.
-- [ ] Perbaiki test case negatif: expectation `200` padahal respons `404`, dan variabel `{{apiAdminKey}}` yang belum ada di environment.
+- [x] Perbaiki target/selector test case login `app.kiriminaja.com` (`#email`, `#password`, `button[type=submit]`). Masih perlu variabel `username`/`password` di environment agar login benar-benar berhasil.
+- [x] Perbaiki test case negatif: expectation diubah ke `404`; run verifikasi 3/3 passed. `apiAdminKey` sudah tidak dipakai test case mana pun.
 - [ ] Live browser view di Docker (Xvfb + x11vnc/noVNC).
 - [ ] Auth/otorisasi API, egress policy di level container, retensi/redaksi artefak.
 - [ ] Draft AI berversi + audit trail.
